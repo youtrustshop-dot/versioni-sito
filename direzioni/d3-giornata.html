@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giuseppe Zuccaro, siti web in Versilia (direzione 3: Giornata)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7c9a9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ink:#2a1a1f; --ease:cubic-bezier(.22,1,.36,1); --expo:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(20px,4vw,56px);
+  --sea:#0e5f8f; --sky:#e9f5fc; --sun:#f08a4b; --night:#0b1530;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 "Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"opsz" 16;color:#14202b;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid #0e5f8f;outline-offset:3px;border-radius:6px}
+.proto{font-size:13px;background:#14202b;color:#b9c3cc;padding:9px var(--pad);display:flex;gap:16px;flex-wrap:wrap}
+.proto a{color:#fff}
+.disp{font-variation-settings:"opsz" 96,"wdth" 88;font-weight:700;letter-spacing:-.035em;line-height:.95}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;background:#14202b;color:#fff;text-decoration:none;font-weight:600;padding:16px 26px;font-size:17px;transition:transform 140ms var(--ease),background-color .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn.light{background:#fff;color:#14202b}
+.wrap{width:min(1200px,100% - 2*var(--pad));margin-inline:auto}
+
+/* the day */
+.day{height:460vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);color:var(--ink);transition:color .3s ease;font-weight:600}
+.top a.btn{padding:11px 18px;font-size:15px;background:var(--ink);color:var(--inkr,#fff);transition:background-color .3s,color .3s,transform 140ms var(--ease)}
+.intro{position:absolute;inset:0;z-index:4;display:grid;align-content:center;justify-items:center;text-align:center;padding:0 var(--pad) 18vh;color:var(--ink)}
+.intro h1{font-size:clamp(48px,8.6vw,124px);max-width:11ch;text-wrap:balance}
+.intro p{margin-top:22px;font-size:clamp(18px,1.8vw,22px);max-width:34ch}
+.intro .btn{margin-top:28px}
+.hint{margin-top:26px;font-size:15px;opacity:.75}
+.caps{position:absolute;left:var(--pad);top:clamp(90px,16vh,170px);z-index:4;width:min(540px,100% - 2*var(--pad));color:var(--ink)}
+.cap{position:absolute;top:0;left:0;width:100%;transition:opacity .5s ease,transform .7s var(--expo)}
+.cap:not(.on){opacity:0;transform:translateY(16px)}
+.cap .h{font-size:clamp(54px,7vw,104px)}
+.cap p{font-size:clamp(19px,1.8vw,24px);margin-top:12px;font-weight:500;line-height:1.35}
+@media (max-width:700px){.caps{top:84px}.cap p{max-width:26ch}}
+
+/* chapters after the day */
+.ch{padding:clamp(90px,11vw,150px) 0}
+.ch h2{font-size:clamp(42px,6vw,88px);max-width:14ch;text-wrap:balance}
+.ch .lead{font-size:clamp(19px,1.8vw,23px);margin-top:20px;max-width:38ch}
+.c-morning{background:var(--sky);color:#0d2233}
+.c-sea{background:var(--sea);color:#fff}
+.c-white{background:#fff;color:#14202b}
+.c-sunset{background:var(--sun);color:#1a0d08}
+.c-night{background:var(--night);color:#eef1f8}
+
+.gets{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 48px;margin-top:56px}
+.gets b{display:block;font-size:24px;font-variation-settings:"opsz" 40,"wdth" 92;font-weight:700;letter-spacing:-.02em}
+.gets span{display:block;margin-top:6px;color:#33495a}
+@media (max-width:760px){.gets{grid-template-columns:1fr;gap:26px}}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:60px}
+.steps .n{font-size:clamp(70px,8vw,120px)}
+.steps .n small{font-size:.3em;font-weight:600;letter-spacing:-.01em;margin-left:6px}
+.steps h3{font-size:24px;margin-top:14px;font-weight:700;letter-spacing:-.02em}
+.steps p{margin-top:8px;color:#d6e7f2;max-width:30ch}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:48px}}
+
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:min(380px,78vw);gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px var(--pad) 40px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.post{scroll-snap-align:center;background:#fff;padding:14px 14px 22px;box-shadow:0 18px 40px -18px rgba(20,32,43,.45),0 0 0 1px rgba(20,32,43,.06);transform:rotate(var(--r,0deg));transition:transform .45s var(--ease)}
+.post:nth-child(odd){--r:-2deg}.post:nth-child(even){--r:1.6deg}
+@media (hover:hover){.post:hover{transform:rotate(0) translateY(-6px)}}
+.post .pic{aspect-ratio:4/5;overflow:hidden;background:#e9eef2}
+.post .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.post h3{font-size:22px;margin-top:16px;font-weight:700;letter-spacing:-.02em;font-variation-settings:"opsz" 40}
+.post p{font-size:16px;margin-top:6px;color:#4a5865}
+.post .where{font-size:15px;margin-top:10px;font-weight:600}
+
+.about{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.about img{border-radius:28px;width:100%;max-width:420px}
+.about ul{margin-top:24px;padding-left:20px;display:grid;gap:8px;font-weight:500}
+@media (max-width:760px){.about{grid-template-columns:1fr}.about img{max-width:260px}}
+
+.faq{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 56px;margin-top:48px}
+.faq h3{font-size:21px;font-weight:700;letter-spacing:-.015em}
+.faq p{margin-top:6px;color:#4a5865}
+@media (max-width:760px){.faq{grid-template-columns:1fr}}
+
+.contact{text-align:center;position:relative;overflow:hidden}
+.contact svg{width:90px;height:90px;margin:0 auto 30px}
+.contact h2{margin-inline:auto}
+.contact .lead{margin-inline:auto}
+.contact .row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:34px;align-items:center}
+footer{background:var(--night);color:#8c97b3;padding:0 var(--pad) 50px;font-size:15px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:no-preference){
+  .js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--expo)}
+  .js [data-r].in{opacity:1;transform:none}
+  .js .gets [data-r]:nth-child(even){transition-delay:.07s}
+  .js .intro h1,.js .intro p,.js .intro .btn{opacity:0;transform:translateY(18px);animation:up .9s var(--expo) forwards}
+  .js .intro p{animation-delay:.12s}.js .intro .btn{animation-delay:.22s}
+}
+@keyframes up{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="proto">Direzione 3 di 5: Giornata <a href="d2-manifesto.html">precedente</a> <a href="index.html">tutte le direzioni</a> <a href="d4-saracinesca.html">successiva</a></div>
+<main>
+<section class="day" id="day" aria-label="Una giornata in Versilia">
+  <div class="stage">
+    <svg id="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#f7c9a9"/><stop id="s2" offset="1" stop-color="#fde8d4"/></linearGradient>
+        <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#skyg)"/>
+      <g id="stars" opacity="0" fill="#fff"></g>
+      <circle id="sun" cx="200" cy="600" r="58" fill="#ffe6a8"/>
+      <g id="moon" opacity="0"><circle cx="0" cy="0" r="34" fill="#f4f1e6"/><circle cx="14" cy="-8" r="30" id="moonbite"/></g>
+      <path id="far" d="M0 640 L0 470 L90 432 L150 456 L230 362 L290 410 L350 332 L420 300 L470 346 L530 282 L600 330 L660 302 L720 360 L800 322 L870 380 L950 342 L1030 402 L1110 372 L1200 432 L1290 412 L1380 462 L1480 442 L1600 482 L1600 640 Z" fill="#c79aa0"/>
+      <path id="near" d="M0 640 L0 548 L120 526 L240 548 L360 508 L480 534 L620 502 L760 542 L900 522 L1040 556 L1200 532 L1360 562 L1600 546 L1600 640 Z" fill="#9b7486"/>
+      <rect id="sea" y="638" width="1600" height="180" fill="#e4b6a6"/>
+      <g id="glint" fill="#fff" opacity=".45"><rect x="-60" y="652" width="120" height="3" rx="1.5"/><rect x="-44" y="668" width="88" height="3" rx="1.5"/><rect x="-28" y="686" width="56" height="3" rx="1.5"/><rect x="-14" y="706" width="28" height="3" rx="1.5"/></g>
+      <g id="village" opacity="0" fill="#ffd36b"></g>
+      <g id="pier"><rect id="pierdeck" x="930" y="758" width="600" height="7" fill="#5a4048"/><g id="posts"></g><g id="pierlights"></g></g>
+      <path id="sand" d="M0 800 Q800 780 1600 806 L1600 900 L0 900 Z" fill="#f1d9bf"/>
+      <g id="cabins"></g>
+            <g id="umbrellas"></g>
+    </svg>
+    <div class="top"><span>Giuseppe Zuccaro</span><a class="btn" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi</a></div>
+    <div class="intro" id="intro">
+      <h1 class="disp">Il tuo locale chiude, il tuo sito resta aperto.</h1>
+      <p>Siti web per le attività della Versilia. Fatti per il telefono, intestati a te, online in 10 giorni lavorativi.</p>
+      <a class="btn" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp</a>
+      <span class="hint">Scorri: una giornata in Versilia</span>
+    </div>
+    <div class="caps" aria-live="polite">
+      <div class="cap"><div class="h disp">Ore 7:30</div><p>Il bar alza la serranda. Qualcuno cerca dove fare colazione a Viareggio.</p></div>
+      <div class="cap"><div class="h disp">Ore 12:40</div><p>Una famiglia in spiaggia cerca un posto per pranzo e apre il primo risultato su Google.</p></div>
+      <div class="cap"><div class="h disp">Ore 18:15</div><p>Un turista vuole sapere se stasera c'è un tavolo. Scrive su WhatsApp dal sito.</p></div>
+      <div class="cap"><div class="h disp">Ore 23:10</div><p>Il locale è chiuso. Sul sito ci sono ancora orari, menù e la strada per arrivare.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch c-morning" aria-labelledby="g">
+  <div class="wrap">
+    <h2 class="disp" id="g" data-r>Cosa ricevi</h2>
+    <p class="lead" data-r>Ti servono 20 minuti e le foto che hai già.</p>
+    <div class="gets">
+      <div data-r><b>Un sito fatto per il telefono</b><span>Da tre a cinque pagine: chi siete, cosa offrite, orari, foto, dove trovarvi.</span></div>
+      <div data-r><b>WhatsApp, chiamata e mappa</b><span>Un tocco e chi ti trova ti scrive o arriva da te.</span></div>
+      <div data-r><b>Il dominio intestato a te</b><span>Il primo anno è compreso, poi si rinnova da solo: circa 10-15 euro l'anno.</span></div>
+      <div data-r><b>Google, Facebook e Instagram</b><span>Aggiorno il link ovunque e sistemo il profilo Google.</span></div>
+      <div data-r><b>Il QR per la vetrina</b><span>Chi passa davanti apre il sito con la fotocamera.</span></div>
+      <div data-r><b>Nessun canone</b><span>Hosting gratis e intestato a te: il sito resta online anche senza di me.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch c-sea" aria-labelledby="c">
+  <div class="wrap">
+    <h2 class="disp" id="c" data-r>Come lavoro</h2>
+    <div class="steps">
+      <div data-r><div class="n disp">20<small>minuti</small></div><h3>Ci vediamo nel tuo locale</h3><p>Mi racconti cosa fai e mi passi le foto che hai già.</p></div>
+      <div data-r><div class="n disp">10<small>giorni</small></div><h3>Il sito va online</h3><p>In 10 giorni lavorativi da testi e foto, o l'acconto torna indietro.</p></div>
+      <div data-r><div class="n disp">30<small>giorni</small></div><h3>Ritocchi compresi</h3><p>Paghi il saldo quando è online. Per 30 giorni cambio quello che vuoi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch c-white" aria-labelledby="l" style="padding-bottom:60px">
+  <div class="wrap"><h2 class="disp" id="l" data-r>Lavori</h2><p class="lead" data-r>Cartoline da progetti veri. I modelli hanno un nome di fantasia.</p></div>
+  <div class="cards" tabindex="0" aria-label="Lavori, scorri di lato">
+    <article class="post"><div class="pic"><img src="img/korteno-m.webp" width="780" height="1688" alt="Korteno sul telefono" loading="lazy"></div><h3>Korteno</h3><p>Prenotazioni e pagamenti con carta per una scuola di tennis.</p><p class="where">Varsavia, <a href="https://korteno.pl/it">korteno.pl</a></p></article>
+    <article class="post"><div class="pic"><img src="img/suppor-m.webp" width="780" height="1688" alt="Il sito di Alessandra Suppor Studio sul telefono" loading="lazy"></div><h3>Alessandra Suppor Studio</h3><p>Il sito di uno studio di trucco permanente, con richieste su WhatsApp.</p><p class="where">Palermo, in uscita</p></article>
+    <article class="post"><div class="pic"><img src="img/vocario-m.webp" width="780" height="1688" alt="Vocario sul telefono" loading="lazy"></div><h3>Vocario</h3><p>Un'assistente vocale che risponde alle richieste delle agenzie immobiliari. In prova pubblica.</p><p class="where">Palermo, <a href="https://vocario.ai/">vocario.ai</a></p></article>
+    <article class="post"><div class="pic"><img src="img/modello-spiaggia.webp" width="780" height="1688" alt="Modello di sito per uno stabilimento balneare" loading="lazy"></div><h3>Modello per un bagno</h3><p>Servizi, abbonamento della stagione e foto. Nome di fantasia.</p><p class="where">Modello</p></article>
+    <article class="post"><div class="pic"><img src="img/modello-ristorazione.webp" width="780" height="1688" alt="Modello di sito per un ristorante" loading="lazy"></div><h3>Modello per un ristorante</h3><p>Menù, orari e prenotazione del tavolo. Nome di fantasia.</p><p class="where">Modello</p></article>
+  </div>
+</section>
+
+<section class="ch c-sunset" aria-labelledby="a">
+  <div class="wrap about">
+    <img src="img/giuseppe.webp" width="512" height="512" alt="Giuseppe Zuccaro" loading="lazy" data-r>
+    <div data-r>
+      <h2 class="disp" id="a">Sono Giuseppe.</h2>
+      <p class="lead">Faccio siti per le attività della zona. Li costruisco io, dall'inizio alla fine, e vengo a trovarti di persona.</p>
+      <ul><li>Ingegnere gestionale, iscritto all'Ordine degli Ingegneri di Palermo</li><li>Doppia laurea magistrale tra Palermo e Lisbona</li><li>Lavoro nello sviluppo di nuovi prodotti</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="ch c-white" aria-labelledby="q">
+  <div class="wrap">
+    <h2 class="disp" id="q" data-r>Domande</h2>
+    <div class="faq">
+      <div data-r><h3>Quanto costa?</h3><p>Dipende da cosa ti serve. Te lo dico di persona, dopo aver visto la tua attività: un prezzo chiaro, detto prima, senza canoni.</p></div>
+      <div data-r><h3>Di chi è il sito?</h3><p>Tuo. Dominio e hosting sono intestati a te.</p></div>
+      <div data-r><h3>Quanto tempo mi serve?</h3><p>Circa 20 minuti, più le foto che hai già sul telefono.</p></div>
+      <div data-r><h3>E dopo la consegna?</h3><p>Per 30 giorni i ritocchi sono compresi. Dopo, le modifiche si fanno quando le chiedi, con il prezzo detto prima.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch c-night contact" aria-labelledby="k">
+  <div class="wrap">
+    <svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="34" fill="#f4f1e6"/><circle cx="60" cy="36" r="30" fill="#0b1530"/></svg>
+    <h2 class="disp" id="k" data-r>Scrivimi quando vuoi.</h2>
+    <p class="lead" data-r>Anche a locale chiuso. Ti rispondo e fissiamo un giorno per vederci.</p>
+    <div class="row" data-r><a class="btn light" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp</a><a href="tel:+393928125451">392 812 5451</a></div>
+  </div>
+</section>
+</main>
+<footer><span>Giuseppe Zuccaro, siti web</span><span>Viareggio, Torre del Lago, Lido di Camaiore, Massarosa</span></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-r]').forEach(el => io.observe(el));
+
+  const NS = 'http://www.w3.org/2000/svg', $ = id => document.getElementById(id);
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent.appendChild(el); return el; };
+  // stars
+  for (let i = 0; i < 70; i++) mk('circle', { cx: (i * 337) % 1600, cy: 30 + (i * 97) % 420, r: i % 5 ? 1.4 : 2.2 }, $('stars'));
+  // beach cabins, the striped huts of the Versilia bagni
+  const cols = ['#2f7fbf', '#e2533a', '#2f9e6e', '#f2b33d', '#2f7fbf', '#e2533a', '#f2b33d', '#2f9e6e', '#2f7fbf', '#e2533a'];
+  cols.forEach((c, i) => {
+    const x = 300 + i * 52, g = mk('g', {}, $('cabins'));
+    mk('rect', { x, y: 790, width: 40, height: 34, fill: '#fff' }, g);
+    for (let s = 0; s < 4; s++) mk('rect', { x: x + s * 10, y: 790, width: 5, height: 34, fill: c }, g);
+    mk('path', { d: `M${x - 3} 790 L${x + 20} 778 L${x + 43} 790 Z`, fill: c }, g);
+  });
+  // umbrellas
+  for (let i = 0; i < 17; i++) {
+    const x = 240 + i * 70, y = 846 + (i % 2) * 14, c = i % 3 === 0 ? '#e2533a' : i % 3 === 1 ? '#2f7fbf' : '#2f9e6e', g = mk('g', {}, $('umbrellas'));
+    mk('line', { x1: x, y1: y, x2: x, y2: y + 30, stroke: '#5a4a3f', 'stroke-width': 3 }, g);
+    mk('path', { d: `M${x - 26} ${y} Q${x} ${y - 30} ${x + 26} ${y} Z`, fill: c }, g);
+    mk('path', { d: `M${x - 9} ${y} Q${x} ${y - 28} ${x + 9} ${y} Z`, fill: '#fff' }, g);
+  }
+  // the pier, with lamps that light up in the evening
+  const lights = [], posts = [];
+  for (let i = 0; i < 20; i++) posts.push(mk('rect', { x: 940 + i * 30, y: 765, width: 3, height: 34, fill: '#5a4048' }, $('posts')));
+  for (let i = 0; i < 6; i++) {
+    const x = 980 + i * 100;
+    posts.push(mk('rect', { x: x - 1.5, y: 728, width: 3, height: 30, fill: '#5a4048' }, $('posts')));
+    lights.push(mk('circle', { cx: x, cy: 726, r: 6, fill: '#ffd36b', opacity: 0 }, $('pierlights')));
+  }
+  // lights of the villages on the hills, at night
+  [[140,560],[180,548],[262,560],[300,552],[410,532],[455,540],[520,520],[560,528],[700,530],[742,538],[880,540],[930,548],[1010,560],[1080,552],[1180,546],[1230,552],[1330,566],[1420,560],[1500,556],[640,516]].forEach(([x, y]) => mk('circle', { cx: x, cy: y, r: 2.2 }, $('village')));
+
+  // day palette at four moments, blended by scroll
+  const K = [
+    { t: 0,   s1: '#f7c9a9', s2: '#fde8d4', far: '#c79aa0', near: '#9b7486', sea: '#e4b6a6', sand: '#f1d9bf', sun: '#ffe6a8', ink: '#2a1a1f' },
+    { t: .34, s1: '#5db7ec', s2: '#c4e8fb', far: '#8fb3c9', near: '#5b8199', sea: '#2f8fc4', sand: '#f3e2c3', sun: '#fff6d6', ink: '#0d2233' },
+    { t: .62, s1: '#e8643c', s2: '#fbb36a', far: '#b65a5f', near: '#7d3a4f', sea: '#d9714f', sand: '#e9b98f', sun: '#ffd27a', ink: '#2a0f12' },
+    { t: .88, s1: '#0b1530', s2: '#22386a', far: '#1b2a4d', near: '#121d38', sea: '#0f2147', sand: '#2a3350', sun: '#ffd27a', ink: '#eef1f8' }
+  ];
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',')})`; };
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const day = $('day'), intro = $('intro'), caps = [...document.querySelectorAll('.cap')], top = document.querySelector('.top');
+  let lastCap = -2, ticking = false;
+
+  function paint(p) {
+    let i = 0; while (i < K.length - 2 && p > K[i + 1].t) i++;
+    const a = K[i], b = K[i + 1], k = clamp((p - a.t) / (b.t - a.t));
+    $('s1').setAttribute('stop-color', mix(a.s1, b.s1, k)); $('s2').setAttribute('stop-color', mix(a.s2, b.s2, k));
+    ['far', 'near', 'sea', 'sand'].forEach(n => $(n).setAttribute('fill', mix(a[n], b[n], k)));
+    $('sun').setAttribute('fill', mix(a.sun, b.sun, k));
+    $('moonbite').setAttribute('fill', mix(a.s1, b.s1, k));
+    const ink = mix(a.ink, b.ink, k), dark = p > .76;
+    document.documentElement.style.setProperty('--ink', ink);
+    top.style.setProperty('--inkr', dark ? '#0b1530' : '#fff');
+    // sun path, kept inside what this screen can see
+    const vis = Math.min(1600, 900 * innerWidth / innerHeight), x0 = 800 - vis / 2 + 70, x1 = 800 + vis / 2 - 70;
+    const s = clamp(p / .78), sx = x0 + (x1 - x0) * s, sy = 650 - Math.sin(Math.PI * s) * (innerWidth < 700 ? 300 : 470);
+    $('sun').setAttribute('cx', sx); $('sun').setAttribute('cy', sy);
+    $('glint').setAttribute('transform', `translate(${sx} 0)`); $('glint').setAttribute('opacity', p > .74 ? 0 : .45);
+    const night = clamp((p - .72) / .14);
+    $('stars').setAttribute('opacity', night); $('moon').setAttribute('opacity', night);
+    $('moon').setAttribute('transform', `translate(${x1 - 90} ${170 - night * 30})`);
+    lights.forEach(l => l.setAttribute('opacity', clamp((p - .56) / .12)));
+    const pc = mix('#5a4048', '#0a1226', night); $('pierdeck').setAttribute('fill', pc); posts.forEach(e => e.setAttribute('fill', pc));
+    $('village').setAttribute('opacity', night);
+  }
+
+  function frame() {
+    ticking = false;
+    const r = day.getBoundingClientRect(), total = r.height - innerHeight;
+    let p = clamp(-r.top / total);
+    const introOut = clamp((p - .02) / .06);
+    intro.style.opacity = 1 - introOut; intro.style.visibility = introOut >= 1 ? 'hidden' : 'visible';
+    if (!reduce) intro.style.transform = `translateY(${-introOut * 30}px)`;
+    // the day runs on what is left after the title
+    const q = clamp((p - .08) / .92);
+    paint(reduce ? [0, .34, .62, .9][Math.min(3, Math.floor(q * 4))] : q);
+    const c = p < .08 ? -1 : Math.min(3, Math.floor(q * 4));
+    if (c !== lastCap) { caps.forEach((el, j) => el.classList.toggle('on', j === c)); lastCap = c; }
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame); frame();
+})();
+</script>
+</body>
+</html>

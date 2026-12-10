@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giuseppe Zuccaro, siti web in Versilia (direzione 4: Saracinesca)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24282c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --wall:#24282c; --green:#0f3b2c; --gold:#f2c14e; --gold-dim:#6d5a2c; --light:#ffcf70; --ink:#14181b; --paper:#ffffff; --mute:#5b6168;
+  --ease:cubic-bezier(.22,1,.36,1); --expo:cubic-bezier(.16,1,.3,1); --inout:cubic-bezier(.76,0,.24,1);
+  --pad:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 "Figtree",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.proto{font-size:12px;background:#000;color:#aaa;padding:8px var(--pad);display:flex;gap:12px;flex-wrap:wrap}
+.proto a{color:#fff}
+.sign-font{font-family:"Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:.9}
+.wrap{width:min(1180px,100% - 2*var(--pad));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;padding:16px 24px;border-radius:12px;font-size:17px;box-shadow:0 4px 0 #b48a26;transition:transform 140ms var(--ease),box-shadow 140ms var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b48a26}
+
+/* the storefront */
+.front{height:280vh;position:relative;background:var(--wall)}
+.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,2.4vh,24px);padding:clamp(14px,3vh,30px) var(--pad) clamp(18px,3.5vh,34px);color:#fff}
+.sign{background:var(--green);border-radius:6px;padding:clamp(12px,2.2vh,22px) clamp(16px,3vw,36px);display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 0 0 4px #0a2a1f,0 0 0 6px #3c4a44,0 18px 30px -12px rgba(0,0,0,.6);max-width:1180px;width:100%;justify-self:center}
+.sign h1{font-weight:900;font-size:clamp(34px,6.4vw,92px);color:var(--gold-dim);display:flex;flex-wrap:wrap;column-gap:.28em}
+.sign h1 .l{transition:color .25s ease}
+.sign h1 .l.on{color:var(--gold)}
+.sign .sub{display:block;font-weight:600;font-size:clamp(13px,1.5vw,20px);letter-spacing:.12em;color:#9fb5aa;margin-top:8px;flex-basis:100%}
+.open-sign{font:800 clamp(14px,1.6vw,20px)/1 "Big Shoulders Display",sans-serif;letter-spacing:.14em;border:3px solid #3e5a4e;color:#3e5a4e;padding:8px 12px 7px;border-radius:6px;transition:color .3s ease,border-color .3s ease;white-space:nowrap}
+.open-sign.on{color:#7dffb0;border-color:#7dffb0}
+@media (max-width:600px){.open-sign{display:none}}
+
+.window{position:relative;justify-self:center;width:min(1180px,100%);border-radius:4px;overflow:hidden;background:#1a1408;box-shadow:inset 0 0 0 10px #3a3f44,inset 0 0 0 12px #15181a}
+.box{position:absolute;top:0;left:0;right:0;height:18px;background:linear-gradient(#5a6168,#3a3f44);z-index:6}
+.inside{position:absolute;inset:12px;background:radial-gradient(120% 90% at 50% 0%,#ffe2a6 0%,#f6b955 38%,#7a4a17 100%);display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,3vw,48px);padding:0 4% 0}
+.shelf{position:absolute;left:12px;right:12px;bottom:12px;height:clamp(16px,2.6vh,26px);background:linear-gradient(#6b4320,#4a2c13);z-index:2}
+.item{position:relative;z-index:3;margin-bottom:clamp(16px,2.6vh,26px);display:flex;flex-direction:column;align-items:center}
+.mini{height:clamp(150px,40vh,400px);aspect-ratio:390/845;border-radius:18px;border:5px solid #15181a;overflow:hidden;background:#fff;box-shadow:0 18px 30px -12px rgba(0,0,0,.55)}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tag-s{position:absolute;bottom:18%;right:-14px;background:#fff;color:var(--ink);font:700 12px/1 "Figtree",sans-serif;padding:6px 8px;border-radius:4px;transform:rotate(6deg);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.item:nth-child(2) .mini{height:clamp(180px,47vh,470px)}
+@media (max-width:600px){.item:nth-child(3){display:none}}
+
+.shutter{position:absolute;inset:0;z-index:5;will-change:transform;background:
+  repeating-linear-gradient(to bottom,#a9b0b7 0 5px,#c3c9cf 5px 9px,#8d949b 9px 17px,#6f767d 17px 19px);
+  box-shadow:inset 0 -26px 0 #4b5157}
+.shutter::after{content:"";position:absolute;left:50%;bottom:8px;width:64px;height:10px;margin-left:-32px;border-radius:5px;background:#2e3236}
+.note{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-3deg);background:#fffdf7;color:#22262a;font:600 clamp(22px,3vw,34px)/1.1 "Caveat",cursive;padding:16px 22px 14px;box-shadow:0 8px 20px -6px rgba(0,0,0,.45);text-align:center;max-width:78%}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,255,255,.55);transform:rotate(2deg)}
+.note small{display:block;font:500 14px/1.3 "Figtree",sans-serif;color:#5b6168;margin-top:6px}
+
+.below{display:flex;justify-content:space-between;align-items:center;gap:24px;max-width:1180px;width:100%;justify-self:center}
+.below p{font-size:clamp(16px,1.6vw,20px);max-width:46ch;color:#e5e7e9}
+@media (max-width:760px){.below{flex-direction:column;align-items:flex-start;gap:12px}.below .btn{width:100%;justify-content:center}}
+
+/* sections */
+.sec{padding:clamp(90px,11vw,150px) 0}
+.h2{font-size:clamp(52px,8vw,120px);font-weight:900}
+.lead{font-size:clamp(19px,1.7vw,22px);color:var(--mute);margin-top:14px;max-width:44ch}
+
+/* price tags without prices */
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:56px 34px;margin-top:70px}
+.tag{position:relative;background:#fff;border-radius:6px 6px 14px 14px;padding:42px 22px 24px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 16px 30px -18px rgba(20,24,27,.45),inset 0 0 0 1px #ececec;transform-origin:50% -34px;transform:rotate(var(--r,0deg))}
+.tag:nth-child(3n+1){--r:-1.6deg}.tag:nth-child(3n+2){--r:1.2deg}.tag:nth-child(3n){--r:-.6deg}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 3px #d9d9d9}
+.tag::after{content:"";position:absolute;top:-34px;left:50%;width:2px;height:50px;background:#b9b2a6;transform:translateX(-1px)}
+.tag b{display:block;font:800 28px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.tag span{display:block;margin-top:10px;color:var(--mute);font-size:16px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.tag:hover{animation:swing 1.6s var(--ease)}}
+@keyframes swing{0%{transform:rotate(var(--r))}15%{transform:rotate(7deg)}35%{transform:rotate(-4.5deg)}55%{transform:rotate(2.5deg)}75%{transform:rotate(-1deg)}100%{transform:rotate(var(--r))}}
+
+/* opening hours board */
+.board{margin-top:56px;background:#141414;border-radius:10px;padding:clamp(24px,4vw,48px);box-shadow:0 0 0 10px #6b4a2b,0 30px 50px -20px rgba(0,0,0,.5);background-image:repeating-linear-gradient(#141414 0 9px,#1d1d1d 9px 10px)}
+.board h3{color:#fff;font:900 clamp(26px,3vw,40px)/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:center;margin-bottom:28px}
+.board dl{display:grid;grid-template-columns:auto 1fr;gap:18px 30px;color:#f1f1f1;font:700 clamp(17px,2vw,26px)/1.2 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.board dt{color:var(--gold)}
+.board dd{margin:0}
+.board dd small{display:block;font:400 15px/1.4 "Figtree",sans-serif;text-transform:none;letter-spacing:0;color:#bdbdbd;margin-top:6px}
+@media (max-width:600px){.board dl{grid-template-columns:1fr;gap:6px}.board dd{margin-bottom:18px}}
+
+/* shop windows with awnings */
+.shops{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 36px;margin-top:70px}
+.shop{position:relative}
+.awning{height:46px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,var(--a) 0 36px,#fff 36px 72px);transform-origin:50% 0;position:relative}
+.awning::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 18px 0,var(--a) 13px,transparent 14px) 0 0/72px 14px repeat-x,radial-gradient(circle at 54px 0,#fff 13px,transparent 14px) 0 0/72px 14px repeat-x}
+.pane{background:#20262b;padding:24px 18px 0;overflow:hidden;height:300px;border-radius:0 0 6px 6px;position:relative}
+.pane img{border-radius:8px 8px 0 0;width:100%;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.pane .three{display:flex;justify-content:center;gap:4%}
+.pane .three img{width:28%;border-radius:14px 14px 0 0}
+.shop h3{font:900 34px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin-top:20px;letter-spacing:.01em}
+.shop p{color:var(--mute);margin-top:8px;max-width:46ch}
+.shop .meta{font-weight:600;color:var(--ink);margin-top:10px}
+@media (max-width:760px){.shops{grid-template-columns:1fr}.pane{height:230px}}
+
+.about{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.frame{background:#fff;padding:14px;box-shadow:0 0 0 8px #6b4a2b,0 20px 40px -16px rgba(0,0,0,.45);transform:rotate(-1.5deg);width:min(300px,70vw)}
+.about ul{margin-top:22px;padding-left:20px;display:grid;gap:8px;font-weight:500}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+
+.faq{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 56px;margin-top:50px}
+.faq h3{font:800 26px/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase}
+.faq p{color:var(--mute);margin-top:8px}
+@media (max-width:760px){.faq{grid-template-columns:1fr}}
+
+.door{background:var(--green);color:#fff;text-align:center}
+.door .h2{color:var(--gold)}
+.door .lead{color:#c6d6ce;margin-inline:auto}
+.bell{margin:46px auto 0;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe08a,#e2a92a);display:grid;place-items:center;color:var(--ink);font:900 22px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;box-shadow:0 0 0 12px #0a2a1f,0 0 0 15px #3c4a44,0 10px 0 15px #082219;transition:transform 140ms var(--ease)}
+.bell:active{transform:scale(.94)}
+.door .alt{margin-top:40px;color:#c6d6ce}
+footer{background:#0a2a1f;color:#86a596;padding:28px var(--pad) 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
+
+@media (prefers-reduced-motion:no-preference){
+  .js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--expo)}
+  .js [data-r].in{opacity:1;transform:none}
+  .js .tag[data-r]{transform:translateY(-30px) rotate(var(--r));transition:opacity .6s var(--ease),transform 1s var(--expo)}
+  .js .tag[data-r].in{transform:rotate(var(--r))}
+  .js .tags .tag:nth-child(2){transition-delay:.06s}.js .tags .tag:nth-child(3){transition-delay:.12s}
+  .js .awning{transform:scaleY(0);transition:transform .9s var(--expo)}
+  .js .shop.in .awning{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.shutter{transition:opacity .3s ease}}
+</style>
+</head>
+<body>
+<div class="proto">Direzione 4 di 5: Saracinesca <a href="d3-giornata.html">precedente</a> <a href="index.html">tutte le direzioni</a> <a href="d5-conversazione.html">successiva</a></div>
+<main>
+<section class="front" id="front" aria-label="La vetrina">
+  <div class="stage">
+    <div class="sign">
+      <h1 class="sign-font" id="signh"><span class="l">Giuseppe</span> <span class="l">Zuccaro</span><span class="sub">Siti web per le attività della Versilia</span></h1>
+      <span class="open-sign" id="open">Aperto</span>
+    </div>
+    <div class="window">
+      <div class="box"></div>
+      <div class="inside">
+        <div class="item"><div class="mini"><img src="img/modello-spiaggia.webp" width="780" height="1688" alt="Modello di sito per uno stabilimento balneare"></div><span class="tag-s">Bagno</span></div>
+        <div class="item"><div class="mini"><img src="img/modello-ristorazione.webp" width="780" height="1688" alt="Modello di sito per un ristorante"></div><span class="tag-s">Ristorante</span></div>
+        <div class="item"><div class="mini"><img src="img/modello-ospitalita.webp" width="780" height="1688" alt="Modello di sito per un B&amp;B"></div><span class="tag-s">B&amp;B</span></div>
+      </div>
+      <div class="shelf"></div>
+      <div class="shutter" id="shutter"><div class="note">Il sito è chiuso.<small>Scorri e lo riapriamo.</small></div></div>
+    </div>
+    <div class="below">
+      <p>Per chi ti cerca su Google, un sito morto è una saracinesca abbassata. Lo rimetto online in 10 giorni lavorativi, fatto per il telefono e intestato a te.</p>
+      <a class="btn" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="g">
+  <div class="wrap">
+    <h2 class="h2 sign-font" id="g" data-r>Cosa trovi dentro</h2>
+    <p class="lead" data-r>Il prezzo te lo dico di persona. Intanto, ecco cosa c'è nel pacchetto.</p>
+    <div class="tags">
+      <div class="tag" data-r><b>Sito per il telefono</b><span>Da tre a cinque pagine: chi siete, cosa offrite, orari, foto, dove trovarvi.</span></div>
+      <div class="tag" data-r><b>WhatsApp e chiamata</b><span>Pulsanti sempre in fondo allo schermo, più la mappa per arrivare.</span></div>
+      <div class="tag" data-r><b>Dominio a tuo nome</b><span>Il primo anno è compreso. Poi si rinnova da solo, circa 10-15 euro l'anno.</span></div>
+      <div class="tag" data-r><b>Google in ordine</b><span>Profilo Google sistemato e link aggiornato su Facebook e Instagram.</span></div>
+      <div class="tag" data-r><b>QR per la vetrina</b><span>Chi passa davanti apre il sito con la fotocamera.</span></div>
+      <div class="tag" data-r><b>Nessun canone</b><span>Hosting gratis e intestato a te. Il sito resta online anche senza di me.</span></div>
+      <div class="tag" data-r><b>30 giorni di ritocchi</b><span>Dopo la consegna cambio quello che vuoi.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="c" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2 sign-font" id="c" data-r>Come lavoro</h2>
+    <div class="board" data-r>
+      <h3>Orari del cantiere</h3>
+      <dl>
+        <dt>Primo incontro</dt><dd>20 minuti nel tuo locale<small>Mi racconti cosa fai e mi passi le foto che hai già.</small></dd>
+        <dt>Entro 10 giorni</dt><dd>Il sito è online<small>Giorni lavorativi, da testi e foto. Se non succede, l'acconto torna indietro.</small></dd>
+        <dt>Alla consegna</dt><dd>Paghi il saldo<small>Metà all'inizio, metà quando lo vedi online sul tuo telefono.</small></dd>
+        <dt>Per 30 giorni</dt><dd>Ritocchi compresi<small>Dopo, le modifiche si fanno quando le chiedi, con il prezzo detto prima.</small></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="l" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2 sign-font" id="l" data-r>Vetrine già aperte</h2>
+    <p class="lead" data-r>Lavori veri. I modelli hanno un nome di fantasia e lo dicono.</p>
+    <div class="shops">
+      <article class="shop" data-r style="--a:#1f6b4f"><div class="awning"></div><div class="pane"><img src="img/korteno-d.webp" width="1440" height="900" alt="Home di korteno.pl" loading="lazy"></div><h3>Korteno, Varsavia</h3><p>Prenotazioni per livello, pacchetti, pagamenti con carta e liste d'attesa per una scuola di tennis.</p><p class="meta"><a href="https://korteno.pl/it">korteno.pl</a></p></article>
+      <article class="shop" data-r style="--a:#121212"><div class="awning"></div><div class="pane"><img src="img/suppor-d.webp" width="1440" height="900" alt="Home del sito di Alessandra Suppor Studio" loading="lazy"></div><h3>Alessandra Suppor, Palermo</h3><p>Il sito di uno studio di trucco permanente, con foto dei lavori e richieste su WhatsApp.</p><p class="meta">In uscita</p></article>
+      <article class="shop" data-r style="--a:#0e7c6b"><div class="awning"></div><div class="pane"><img src="img/vocario-d.webp" width="1440" height="900" alt="Home di vocario.ai" loading="lazy"></div><h3>Vocario</h3><p>Un'assistente vocale che risponde alle richieste delle agenzie immobiliari. In prova pubblica.</p><p class="meta"><a href="https://vocario.ai/">vocario.ai</a></p></article>
+      <article class="shop" data-r style="--a:#c8402b"><div class="awning"></div><div class="pane"><div class="three"><img src="img/modello-ristorazione.webp" width="780" height="1688" alt="Modello per un ristorante" loading="lazy"><img src="img/modello-auto_moto.webp" width="780" height="1688" alt="Modello per un'officina" loading="lazy"><img src="img/modello-bellezza_salute.webp" width="780" height="1688" alt="Modello per un parrucchiere" loading="lazy"></div></div><h3>Modelli per la zona</h3><p>Ristorante, officina, parrucchiere. Li riempio con i tuoi testi e le tue foto.</p><p class="meta">Modelli dimostrativi</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="a" style="padding-top:0">
+  <div class="wrap about">
+    <div class="frame" data-r><img src="img/giuseppe.webp" width="512" height="512" alt="Giuseppe Zuccaro" loading="lazy"></div>
+    <div data-r>
+      <h2 class="h2 sign-font" id="a">Al bancone</h2>
+      <p class="lead">Sono Giuseppe. Faccio siti per le attività della zona: li costruisco io, dall'inizio alla fine, e vengo a trovarti di persona.</p>
+      <ul><li>Ingegnere gestionale, iscritto all'Ordine degli Ingegneri di Palermo</li><li>Doppia laurea magistrale tra Palermo e Lisbona</li><li>Lavoro nello sviluppo di nuovi prodotti</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="q" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2 sign-font" id="q" data-r>Domande</h2>
+    <div class="faq">
+      <div data-r><h3>Quanto costa?</h3><p>Dipende da cosa ti serve. Te lo dico di persona, dopo aver visto la tua attività: un prezzo chiaro, detto prima, senza canoni.</p></div>
+      <div data-r><h3>Di chi è il sito?</h3><p>Tuo. Dominio e hosting sono intestati a te.</p></div>
+      <div data-r><h3>Quanto tempo mi serve?</h3><p>Circa 20 minuti, più le foto che hai già sul telefono.</p></div>
+      <div data-r><h3>E dopo la consegna?</h3><p>Per 30 giorni i ritocchi sono compresi. Dopo, le modifiche si fanno quando le chiedi, con il prezzo detto prima.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec door" aria-labelledby="k">
+  <div class="wrap">
+    <h2 class="h2 sign-font" id="k" data-r>Passo io da te</h2>
+    <p class="lead" data-r>Suona qui: mi scrivi su WhatsApp e fissiamo un giorno.</p>
+    <a class="bell" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito" aria-label="Scrivimi su WhatsApp">Suona</a>
+    <p class="alt">oppure chiama il <a href="tel:+393928125451">392 812 5451</a></p>
+  </div>
+</section>
+</main>
+<footer><span>Giuseppe Zuccaro, siti web</span><span>Viareggio, Torre del Lago, Lido di Camaiore, Massarosa</span></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-r]').forEach(el => io.observe(el));
+
+  // the sign lights up letter by letter
+  const h1 = document.getElementById('signh');
+  h1.querySelectorAll('.l').forEach(w => { w.innerHTML = [...w.textContent].map(c => `<span class="ch">${c}</span>`).join(''); });
+  const chars = [...h1.querySelectorAll('.ch')];
+  chars.forEach(c => c.style.transition = 'color .25s ease');
+  const front = document.getElementById('front'), shutter = document.getElementById('shutter'), open = document.getElementById('open');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const r = front.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+    const up = clamp(p / .55);
+    if (reduce) shutter.style.opacity = up > .5 ? 0 : 1;
+    else shutter.style.transform = `translateY(${-up * 101}%)`;
+    const lit = clamp((p - .5) / .25);
+    const n = Math.round(lit * chars.length);
+    chars.forEach((c, i) => c.style.color = i < n ? 'var(--gold)' : '');
+    open.classList.toggle('on', lit >= 1);
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame); frame();
+})();
+</script>
+</body>
+</html>

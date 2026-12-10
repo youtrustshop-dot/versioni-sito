@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Direzioni del sito di Giuseppe Zuccaro</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0c;--card:#161614;--ink:#f3f1ec;--dim:#8f8b84;--line:rgba(243,241,236,.1);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,100% - 2*max(20px,env(safe-area-inset-left,0px)));margin:0 auto;padding:72px 0 90px}
+h1{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(38px,5vw,68px);line-height:1.03;letter-spacing:-.025em;max-width:16ch}
+h1 span{color:var(--dim)}
+h2{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:28px;letter-spacing:-.02em;margin:64px 0 22px}
+.lead{color:#c9c5bd;margin-top:18px;max-width:52ch;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.card{display:block;background:var(--card);border-radius:18px;overflow:hidden;transition:transform 220ms var(--ease)}
+.card:active{transform:scale(.985)}
+.shot{aspect-ratio:16/10;overflow:hidden;background:#1d1d1b}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .9s var(--ease)}
+@media (hover:hover){.card:hover .shot img{transform:scale(1.03)}}
+.txt{padding:18px 20px 22px}
+.txt b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:24px;letter-spacing:-.015em}
+.txt p{color:var(--dim);margin-top:6px;font-size:15px}
+.txt .tag{display:inline-block;margin-top:12px;font-size:12.5px;color:#cfcbc3;background:rgba(243,241,236,.07);padding:4px 10px;border-radius:99px}
+.note{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;max-width:70ch}
+.note a{text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Il tuo sito, in nove versioni. <span>Scegli la tua o un mix.</span></h1>
+  <p class="lead">Stessi testi e stessi lavori. Cambiano il modo in cui il sito si muove e si presenta. Aprile dal telefono e scorri fino in fondo.</p>
+
+  <h2>Il sito di adesso</h2>
+  <div class="grid">
+    <a class="card" href="../prototipo/index.html"><div class="shot"><img src="miniature/attuale.webp" alt="Apertura del sito attuale" loading="lazy"></div><div class="txt"><b>Il tuo nome</b><p>Il titolare scrive il nome della sua attività e vede il suo sito sul telefono. Poi la Versilia con l'ora vera.</p><span class="tag">Pubblicato su claude.ai</span></div></a>
+    <a class="card" href="../prototipo/prima-versione.html"><div class="shot"><img src="miniature/prima.webp" alt="Apertura della prima versione" loading="lazy"></div><div class="txt"><b>Prima versione</b><p>Siti web per chi lavora in Versilia: la foto di Viareggio che si allarga allo scroll.</p><span class="tag">Da details.so, Center Expand Scroll</span></div></a>
+  </div>
+
+  <h2>Quattro da details.so</h2>
+  <div class="grid">
+    <a class="card" href="vetro/index.html"><div class="shot"><img src="miniature/vetro.webp" alt="Apertura della direzione Vetro" loading="lazy"></div><div class="txt"><b>Vetro</b><p>Gocce di vetro che piegano la foto e seguono il dito, l'ora di Viareggio scritta nel vetro, i comandi come su iPhone.</p><span class="tag">Nuova, Liquid Glass</span></div></a>
+    <a class="card" href="onda/index.html"><div class="shot"><img src="miniature/onda.webp" alt="Apertura della direzione Onda" loading="lazy"></div><div class="txt"><b>Onda</b><p>Un tramonto che si muove dietro al titolo, vetro liquido, strisce di foto che si aprono.</p><span class="tag">Wave Gradient, Liquid Glass</span></div></a>
+    <a class="card" href="alone/index.html"><div class="shot"><img src="miniature/alone.webp" alt="Apertura della direzione Alone" loading="lazy"></div><div class="txt"><b>Alone</b><p>Un anello di luce sopra l'orizzonte del mare. Migliaia di particelle diventano le Apuane, il numero 10, un messaggio.</p><span class="tag">Hero Section 4, Orb, Dot Shapes</span></div></a>
+    <a class="card" href="retino/index.html"><div class="shot"><img src="miniature/retino.webp" alt="Apertura della direzione Retino" loading="lazy"></div><div class="txt"><b>Retino</b><p>Il mare a punti che si increspa al tocco, foto che escono dal retino, i lavori su un cilindro che gira.</p><span class="tag">ASCII Cursor, Dither, Cylindrical Carousel</span></div></a>
+  </div>
+
+  <h2>Tre dai siti più belli delle altre gallerie</h2>
+  <div class="grid">
+    <a class="card" href="collage/index.html"><div class="shot"><img src="miniature/collage.webp" alt="Apertura della direzione Collage" loading="lazy"></div><div class="txt"><b>Collage</b><p>Foto della Versilia che fluttuano su più piani e seguono il movimento. I lavori come un indice di nomi.</p><span class="tag">Da recent.design</span></div></a>
+    <a class="card" href="bottega/index.html"><div class="shot"><img src="miniature/bottega.webp" alt="Apertura della direzione Bottega" loading="lazy"></div><div class="txt"><b>Bottega</b><p>Calore locale, colori pieni, lettere spaziate e un selettore per il tuo tipo di attività.</p><span class="tag">Da landdding.com, Don Molinico</span></div></a>
+    <a class="card" href="parete/index.html"><div class="shot"><img src="miniature/parete.webp" alt="Apertura della direzione Parete" loading="lazy"></div><div class="txt"><b>Parete</b><p>Foto a ventaglio che si raccolgono, una parete che scorre di lato, il metodo che si costruisce passo dopo passo.</p><span class="tag">Da motionin.design e scrolltide</span></div></a>
+  </div>
+
+  <p class="note">Le prime cinque direzioni di stasera restano in archivio: <a href="../direzioni/index.html">vedi le prime cinque</a>. Foto della Versilia da Unsplash, salvate nel sito; i crediti sono in prototipo/img/foto/CREDITI.md.</p>
+</div>
+</body>
+</html>

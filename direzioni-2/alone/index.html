@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giuseppe Zuccaro, siti web in Versilia (direzione: Alone)</title>
+<meta name="description" content="Siti web per ristoranti, bagni, B&B, officine e negozi della Versilia. Fatti per il telefono, online in 10 giorni lavorativi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050506">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Layout: black page lit by one halo; light is the motif (a site that stays on). Serif display, sans UI. */
+:root{
+  --bg:#050506; --bg2:#0d0d0f; --ink:#f3f2ee; --dim:#8e8b86; --faint:#4d4b48; --line:rgba(243,242,238,.1);
+  --warm:#ffcf8a; --cool:#9cc8ff;
+  --serif:"Fraunces","Iowan Old Style",Georgia,serif; --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --expo:cubic-bezier(.16,1,.3,1); --inout:cubic-bezier(.76,0,.24,1);
+  --gut:max(20px, env(safe-area-inset-left, 0px)); --wrap:min(1200px, 100% - 2*var(--gut));
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--warm);outline-offset:4px;border-radius:8px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.h2{font-size:clamp(36px,5vw,68px);line-height:1.02;max-width:18ch;text-wrap:balance}
+.dim{color:var(--dim)}
+
+.pill{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:#0a0a0a;font-weight:500;font-size:15px;transition:transform 140ms var(--ease),box-shadow .3s ease}
+.pill:active{transform:scale(.97)}
+.pill svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+@media (hover:hover){.pill:hover{box-shadow:0 0 0 6px rgba(255,207,138,.14),0 0 40px rgba(255,207,138,.25)}.pill:hover svg{transform:translateX(3px)}}
+
+/* header */
+.bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) var(--gut) 14px;pointer-events:none}
+.bar > *{pointer-events:auto}
+.mark{font-weight:500;font-size:15px;letter-spacing:-.01em}
+.bar .pill{height:40px;padding:0 16px;font-size:14px;background:rgba(243,242,238,.1);color:var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(243,242,238,.14)}
+
+/* hero: the halo and the horizon, drawn in WebGL */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(60% 50% at 50% 34%,rgba(255,207,138,.22),transparent 60%),radial-gradient(40% 30% at 50% 60%,rgba(156,200,255,.12),transparent 70%),var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-copy{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,96px);z-index:2;text-align:center;padding:0 var(--gut)}
+.hero h1{font-size:clamp(44px,7.4vw,112px);line-height:.98;max-width:12ch;margin:0 auto;text-wrap:balance;text-shadow:0 2px 30px rgba(5,5,6,.6)}
+.hero h1 .ln{display:block;overflow:clip;padding-bottom:.08em}
+.hero h1 .ln > span{display:inline-block}
+.hero p{margin:18px auto 0;max-width:40ch;color:#d4d1cb;font-size:clamp(15px,1.3vw,18px)}
+.hero .pill{margin-top:26px}
+@media (prefers-reduced-motion:no-preference){
+  .js .hero h1 .ln > span{transform:translateY(105%);animation:rise 1.2s var(--expo) .2s forwards}
+  .js .hero h1 .ln:nth-child(2) > span{animation-delay:.3s}
+  .js .hero p,.js .hero .pill{opacity:0;animation:fade .9s var(--ease) .6s forwards}
+  .js .hero .pill{animation-delay:.72s}
+  .js #gl{opacity:0;animation:fade 1.6s var(--ease) forwards}
+}
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+
+/* particles that change shape as you scroll */
+.dots{position:relative;height:420vh}
+.dots .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#pc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.caps{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);width:min(440px,40vw);z-index:2}
+.cap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);transition:opacity .6s ease,transform .8s var(--expo)}
+.cap:not(.on){opacity:0;transform:translateY(calc(-50% + 18px));pointer-events:none}
+.cap p{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.4vw,50px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.cap span{display:block;margin-top:14px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+@media (max-width:860px){
+  .caps{left:var(--gut);right:var(--gut);width:auto;top:calc(86px + env(safe-area-inset-top,0px));transform:none;height:150px}
+  .cap{top:0;transform:none}
+  .cap:not(.on){transform:translateY(14px)}
+  .cap p{font-size:clamp(28px,8vw,36px)}
+}
+
+/* sections */
+.sec{padding:clamp(100px,12vw,170px) 0}
+.sec + .sec{padding-top:0}
+
+/* what you get: rows lit by the pointer */
+.gets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:56px}
+.get{position:relative;border-radius:22px;padding:30px 30px 32px;background:var(--bg2);overflow:hidden;isolation:isolate}
+.get::before,.work::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,207,138,.13),transparent 45%)}
+@media (hover:hover){.get:hover::before,.work:hover::before{opacity:1}}
+.get h3{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.2vw,30px);letter-spacing:-.015em;line-height:1.12}
+.get p{color:var(--dim);margin-top:10px;max-width:42ch}
+@media (max-width:760px){.gets{grid-template-columns:minmax(0,1fr)}.get{padding:24px}}
+
+/* work */
+.works{display:grid;gap:18px;margin-top:56px}
+.work{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;border-radius:26px;background:var(--bg2);padding:clamp(22px,3vw,40px);overflow:hidden;isolation:isolate}
+.work h3{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.2vw,46px);letter-spacing:-.02em;line-height:1.02}
+.work .place{color:var(--dim);font-size:14px;margin-top:8px}
+.work p{color:#c9c6c0;margin-top:16px;max-width:40ch}
+.work a.lk{display:inline-block;margin-top:18px;font-weight:500;border-bottom:1px solid rgba(243,242,238,.35);padding-bottom:2px}
+.shot{border-radius:14px;overflow:hidden;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(243,242,238,.08)}
+.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media (max-width:860px){.work{grid-template-columns:minmax(0,1fr)}.work .shot{order:-1}}
+
+/* how I work: a line of light connects the three steps */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:70px;padding-top:44px}
+.signal{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--warm) 20%,var(--cool) 80%,transparent);transform-origin:0 50%;box-shadow:0 0 18px rgba(255,207,138,.6)}
+.steps .big{font-family:var(--serif);font-weight:300;font-size:clamp(52px,5.6vw,84px);line-height:1;letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.steps .big small{font-size:.32em;margin-left:8px;color:#cfccc6;letter-spacing:0}
+.steps h3{font-size:17px;font-weight:500;margin-top:20px}
+.steps p{color:var(--dim);margin-top:6px;max-width:32ch}
+@media (max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:46px}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,6vw,90px);align-items:center}
+.ring{position:relative;width:min(360px,72vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.ring::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:conic-gradient(from 0deg,var(--warm),var(--cool),transparent 60%,var(--warm));filter:blur(28px);opacity:.55}
+.ring.run::before{animation:spin 22s linear infinite}
+.ring img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about .lead{font-size:clamp(18px,1.5vw,20px);color:#d1cec8;margin-top:20px;max-width:44ch}
+.facts{list-style:none;padding:0;margin-top:28px;max-width:560px}
+.facts li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:15px}
+.facts li span{color:var(--dim)}
+@media (max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.facts li{grid-template-columns:92px 1fr}}
+
+/* questions */
+.qs{margin-top:44px;max-width:860px}
+.q{border-top:1px solid var(--line)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;text-align:left;font-family:var(--serif);font-weight:300;font-size:clamp(22px,2vw,28px);letter-spacing:-.015em}
+.q button i{position:relative;width:14px;height:14px;flex:0 0 auto}
+.q button i::before,.q button i::after{content:"";position:absolute;left:0;right:0;top:6.25px;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
+.q button i::after{transform:rotate(90deg)}
+.q.open button i::after{transform:rotate(0)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.q.open .a{grid-template-rows:1fr}
+.q .a > div{overflow:hidden}
+.q .a p{color:var(--dim);padding:0 0 24px;max-width:60ch}
+
+/* contact: the halo comes back, small */
+.end{position:relative;text-align:center;padding:clamp(140px,16vw,220px) 0 clamp(90px,10vw,130px);overflow-x:clip}
+.end::before{content:"";position:absolute;left:50%;top:50%;width:min(760px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,207,138,.26),rgba(156,200,255,.09) 45%,transparent 100%);pointer-events:none}
+.end > *{position:relative}
+.end h2{font-size:clamp(64px,12vw,180px);line-height:.9;letter-spacing:-.04em}
+.end p{color:#d1cec8;margin:22px auto 0;max-width:36ch;font-size:clamp(16px,1.4vw,19px)}
+.end .row{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:32px}
+.end .tel{font-variant-numeric:tabular-nums;color:#e7e4de}
+footer{border-top:1px solid var(--line);padding:24px var(--gut) calc(30px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+
+/* entrances */
+@media (prefers-reduced-motion:no-preference){
+  .js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform 1s var(--expo)}
+  .js [data-r].in{opacity:1;transform:none}
+  .js .gets .get:nth-child(even)[data-r]{transition-delay:.07s}
+  .js .signal{transform:scaleX(0);transition:transform 1.6s var(--expo)}
+  .js .steps.in .signal{transform:scaleX(1)}
+}
+@media (prefers-reduced-motion:reduce){.cap{transition:opacity .2s ease!important;transform:none!important}.shot{transform:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#">Giuseppe Zuccaro</a>
+  <a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi</a>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-labelledby="t">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 class="serif" id="t"><span class="ln"><span>Siti web per chi</span></span><span class="ln"><span>lavora in Versilia.</span></span></h1>
+      <p>Fatti per il telefono, online in 10 giorni lavorativi.</p>
+      <a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+
+  <section class="dots" id="dots" aria-label="Come funziona, in quattro immagini">
+    <div class="stage">
+      <canvas id="pc" aria-hidden="true"></canvas>
+      <div class="caps">
+        <div class="cap on"><p>Chi ti cerca su Google deve trovarti aperto.</p><span>1 di 4</span></div>
+        <div class="cap"><p>Lavoro in Versilia, tra il mare e le Apuane.</p><span>2 di 4</span></div>
+        <div class="cap"><p>Il tuo sito è online in 10 giorni lavorativi.</p><span>3 di 4</span></div>
+        <div class="cap"><p>Chi lo apre ti scrive su WhatsApp con un tocco.</p><span>4 di 4</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="g">
+    <div class="wrap">
+      <h2 class="h2 serif" id="g" data-r>Cosa ricevi.</h2>
+      <div class="gets">
+        <div class="get" data-r><h3>Un sito per il telefono</h3><p>Da tre a cinque pagine: chi siete, cosa offrite, orari, foto e dove trovarvi.</p></div>
+        <div class="get" data-r><h3>WhatsApp e chiamata a un tocco</h3><p>I pulsanti restano in fondo allo schermo, con la strada per arrivare.</p></div>
+        <div class="get" data-r><h3>Il dominio a tuo nome</h3><p>Il primo anno è compreso. Poi si rinnova da solo, circa 10-15 euro l'anno.</p></div>
+        <div class="get" data-r><h3>Google in ordine</h3><p>Profilo Google sistemato e link aggiornati su Facebook e Instagram.</p></div>
+        <div class="get" data-r><h3>Il QR per la vetrina</h3><p>Chi passa davanti apre il sito con la fotocamera, anche a serranda abbassata.</p></div>
+        <div class="get" data-r><h3>Nessun canone</h3><p>L'hosting è gratis e intestato a te. Il sito resta online anche senza di me.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lavori" aria-labelledby="l">
+    <div class="wrap">
+      <h2 class="h2 serif" id="l" data-r>Lavori.</h2>
+      <div class="works">
+        <article class="work" data-r>
+          <div><h3>Korteno</h3><p class="place">Varsavia</p><p>Prenotazioni e pagamenti con carta per una scuola di tennis, con la gestione dal telefono per l'allenatore.</p><a class="lk" href="https://korteno.pl/it" target="_blank" rel="noopener">korteno.pl</a></div>
+          <div class="shot"><img src="../../prototipo/img/korteno-d.webp" width="1440" height="900" alt="Home di korteno.pl" loading="lazy"></div>
+        </article>
+        <article class="work" data-r>
+          <div><h3>Alessandra Suppor Studio</h3><p class="place">Palermo</p><p>Il sito di uno studio di trucco permanente, con le richieste su WhatsApp. In uscita.</p></div>
+          <div class="shot"><img src="../../prototipo/img/suppor-d.webp" width="1440" height="900" alt="Home del sito di Alessandra Suppor Studio" loading="lazy"></div>
+        </article>
+        <article class="work" data-r>
+          <div><h3>Vocario</h3><p class="place">Palermo</p><p>Un'assistente vocale che risponde alle richieste delle agenzie immobiliari. In prova pubblica.</p><a class="lk" href="https://vocario.ai/" target="_blank" rel="noopener">vocario.ai</a></div>
+          <div class="shot"><img src="../../prototipo/img/vocario-d.webp" width="1440" height="900" alt="Home di vocario.ai" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="c">
+    <div class="wrap">
+      <h2 class="h2 serif" id="c" data-r>Come lavoro.</h2>
+      <div class="steps" data-r id="steps">
+        <span class="signal" aria-hidden="true"></span>
+        <div><div class="big">20<small>minuti</small></div><h3>Il primo incontro</h3><p>Ci vediamo nel tuo locale. Mi racconti cosa fai e mi passi le foto che hai.</p></div>
+        <div><div class="big">10<small>giorni lavorativi</small></div><h3>Il sito online</h3><p>Metà all'inizio, metà a sito online. Se tardo, l'acconto torna indietro.</p></div>
+        <div><div class="big">30<small>giorni</small></div><h3>I ritocchi</h3><p>Compresi dopo la consegna. Poi ogni modifica ha un prezzo detto prima.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="a">
+    <div class="wrap about">
+      <div class="ring" id="ring" data-r><img src="../../prototipo/img/giuseppe.webp" width="512" height="512" alt="Giuseppe Zuccaro" loading="lazy"></div>
+      <div data-r>
+        <h2 class="h2 serif" id="a">Sono Giuseppe Zuccaro.</h2>
+        <p class="lead">Faccio i siti da solo, dall'inizio alla fine. Vengo nel tuo locale e, dopo, rispondo io.</p>
+        <ul class="facts">
+          <li><span>Titolo</span>Ingegnere gestionale, iscritto all'Ordine degli Ingegneri di Palermo</li>
+          <li><span>Studi</span>Doppia laurea magistrale tra Palermo e Lisbona</li>
+          <li><span>Lavoro</span>Sviluppo di nuovi prodotti</li>
+          <li><span>Zona</span>Viareggio, Torre del Lago, Lido di Camaiore, Massarosa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="q">
+    <div class="wrap">
+      <h2 class="h2 serif" id="q" data-r>Domande.</h2>
+      <div class="qs">
+        <div class="q"><button type="button" aria-expanded="false">Quanto costa?<i aria-hidden="true"></i></button><div class="a"><div><p>Dipende da cosa ti serve. Te lo dico di persona, dopo aver visto la tua attività, prima di cominciare.</p></div></div></div>
+        <div class="q"><button type="button" aria-expanded="false">Avevo già un dominio: lo perdo?<i aria-hidden="true"></i></button><div class="a"><div><p>Se è ancora libero lo recupero e resta tuo. Se l'ha preso qualcun altro, ne scegliamo uno nuovo e aggiorno i link su Google e sui social.</p></div></div></div>
+        <div class="q"><button type="button" aria-expanded="false">Si può avere anche in inglese?<i aria-hidden="true"></i></button><div class="a"><div><p>Sì, per i turisti si aggiunge la versione in inglese. Il prezzo te lo dico insieme al resto.</p></div></div></div>
+        <div class="q"><button type="button" aria-expanded="false">Le foto chi le fa?<i aria-hidden="true"></i></button><div class="a"><div><p>Si parte da quelle che hai già. Se vuoi foto nuove, ti metto in contatto con un fotografo e il costo lo sai prima.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="k">
+    <h2 class="serif" id="k" data-r>Scrivimi.</h2>
+    <p data-r>Due righe bastano. Ti rispondo e fissiamo un giorno.</p>
+    <div class="row" data-r><a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="tel" href="tel:+393928125451">392 812 5451</a></div>
+  </section>
+</main>
+<footer><span>Giuseppe Zuccaro, siti web per le attività della Versilia</span><a href="mailto:giuseppezuccaro21@gmail.com">giuseppezuccaro21@gmail.com</a></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const DPR = Math.min(1.5, window.devicePixelRatio || 1);
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  // entrances
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-r]').forEach(el => io.observe(el));
+
+  // pointer (shared by the halo)
+  let mx = 0, my = 0, tx = 0, ty = 0, hasPointer = false;
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; hasPointer = true; tx = (e.clientX / innerWidth) * 2 - 1; ty = -((e.clientY / innerHeight) * 2 - 1); }, { passive: true });
+
+  /* ---------- HALO: hand-written WebGL ---------- */
+  const gl = (() => { const c = $('gl'); try { return c.getContext('webgl', { antialias: false, premultipliedAlpha: false, alpha: false }); } catch (e) { return null; } })();
+  let haloVisible = true, haloDraw = null;
+  if (!gl) $('gl').style.display = 'none';
+  if (gl) {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision mediump float;
+uniform vec2 uR;uniform float uT;uniform vec2 uM;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+float horizon(float x,float t){return -.1+.018*sin(x*3.2+t*.5)+.010*sin(x*7.1-t*.8)+.005*sin(x*13.+t*1.3);}
+vec3 halo(vec2 q,vec2 c,float t){
+  vec2 p=q-c;float r=length(p);float a=atan(p.y,p.x);
+  float R=.2+.007*sin(t*.7);
+  float w=fbm(vec2(cos(a),sin(a))*1.3+vec2(t*.07,t*.05)+r*2.5);
+  float d=abs(r-R-(w-.5)*.032);
+  float ring=.0042/(d+.0026);
+  float glow=.02/(r*r*7.+.05)*smoothstep(R+.32,0.,r);
+  vec3 warm=vec3(1.,.74,.47),cool=vec3(.55,.76,1.);
+  vec3 rc=mix(cool,warm,.5+.5*sin(a*1.+t*.18));
+  return rc*ring*.85+mix(warm,cool,.35)*glow*.22;
+}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*uR)/uR.y;float t=uT;
+  float asp=uR.x/uR.y;
+  vec2 c=vec2(0.,.17)+uM*vec2(.07,.05);
+  float yl=horizon(uv.x,t);
+  vec3 col=vec3(0.);
+  if(uv.y>=yl){col+=halo(uv,c,t);}
+  else{vec2 m=vec2(uv.x,2.*yl-uv.y);float rip=.004*sin(uv.y*90.+t*2.);col+=halo(m+vec2(rip,0.),c,t)*.22;col*=smoothstep(-.5,yl,uv.y)*.9+.1;}
+  float dl=abs(uv.y-yl);
+  float fade=smoothstep(1.,.15,abs(uv.x)/(asp*.5));
+  col+=vec3(.78,.9,1.)*(.0016/(dl+.0011))*fade*.75;
+  col+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.025;
+  col=1.-exp(-col*1.25);
+  col*=smoothstep(1.25,.25,length(uv*vec2(.75,1.05)));
+  gl_FragColor=vec4(col,1.);
+}`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+    const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
+    if (v && f) {
+      const prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+      if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        gl.useProgram(prog);
+        const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const uR = gl.getUniformLocation(prog, 'uR'), uT = gl.getUniformLocation(prog, 'uT'), uM = gl.getUniformLocation(prog, 'uM');
+        const cv = $('gl');
+        // if the browser takes the GPU away, hide the canvas: the dark page and the CSS glow stay
+        cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cv.style.display = 'none'; haloDraw = null; });
+        const size = () => { const s = innerWidth < 760 ? Math.min(DPR, 1.25) : DPR; cv.width = Math.round(cv.clientWidth * s); cv.height = Math.round(cv.clientHeight * s); gl.viewport(0, 0, cv.width, cv.height); };
+        size(); addEventListener('resize', size);
+        const t0 = performance.now();
+        haloDraw = now => {
+          const t = reduce ? 6 : (now - t0) / 1000;
+          if (!hasPointer && !reduce) { tx = Math.sin(t * .23) * .5; ty = Math.cos(t * .19) * .35; }
+          mx += (tx - mx) * .045; my += (ty - my) * .045;
+          gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t); gl.uniform2f(uM, mx, my);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        };
+        new IntersectionObserver(es => es.forEach(e => haloVisible = e.isIntersecting)).observe($('hero'));
+      }
+    }
+  }
+
+  /* ---------- DOT SHAPES: particles in one 2D canvas ---------- */
+  const pc = $('pc'), ctx = pc.getContext('2d');
+  const dots = $('dots'), caps = [...document.querySelectorAll('.cap')];
+  let W = 0, H = 0, N = 0, X, Y, TX, TY, R, G, shapes = [], dotsVisible = false;
+  const lowEnd = (navigator.hardwareConcurrency || 4) <= 4;
+  function area() {
+    const mob = W < 860;
+    return mob ? { x: W * .06, y: H * .36, w: W * .88, h: H * .54 } : { x: W * .44, y: H * .18, w: W * .52, h: H * .64 };
+  }
+  function sample(draw) {
+    const off = document.createElement('canvas'); off.width = Math.max(1, Math.round(W)); off.height = Math.max(1, Math.round(H));
+    const o = off.getContext('2d'); o.fillStyle = '#fff'; o.strokeStyle = '#fff'; draw(o, area());
+    const d = o.getImageData(0, 0, off.width, off.height).data, pts = [], step = 2;
+    for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step) if (d[(y * off.width + x) * 4 + 3] > 120) pts.push(x, y);
+    const out = new Float32Array(N * 2);
+    for (let i = 0; i < N; i++) { const k = (Math.random() * (pts.length / 2)) | 0; out[i * 2] = pts[k * 2] + Math.random() * step; out[i * 2 + 1] = pts[k * 2 + 1] + Math.random() * step; }
+    return out;
+  }
+  const drawHorizon = (o, a) => { o.lineWidth = Math.max(3, a.h * .018); o.beginPath(); for (let i = 0; i <= 200; i++) { const x = a.x + a.w * i / 200, u = i / 200 * Math.PI * 2; const y = a.y + a.h * .55 + Math.sin(u * 1.6) * a.h * .05 + Math.sin(u * 3.7) * a.h * .022; i ? o.lineTo(x, y) : o.moveTo(x, y); } o.stroke(); };
+  const drawApuane = (o, a) => { const P = [0, .9, .06, .62, .13, .7, .22, .38, .3, .52, .38, .2, .46, .4, .53, .1, .6, .34, .68, .22, .76, .5, .84, .36, .92, .6, 1, .55, 1, .9]; o.beginPath(); for (let i = 0; i < P.length; i += 2) { const x = a.x + P[i] * a.w, y = a.y + P[i + 1] * a.h * .95; i ? o.lineTo(x, y) : o.moveTo(x, y); } o.closePath(); o.fill(); o.globalCompositeOperation = 'destination-out'; o.fillRect(a.x, a.y + a.h * .78, a.w, a.h); o.globalCompositeOperation = 'source-over'; o.fillRect(a.x, a.y + a.h * .8, a.w, Math.max(2, a.h * .012)); };
+  const drawTen = (o, a) => { const s = Math.min(a.h * .95, a.w * (W < 860 ? .9 : .62)); o.font = `300 ${s}px Fraunces, Georgia, serif`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText('10', a.x + a.w / 2, a.y + a.h * .52); };
+  const drawBubble = (o, a) => { const w = Math.min(a.w * .78, a.h * 1.25), h = w * .56, x = a.x + (a.w - w) / 2, y = a.y + (a.h - h) / 2 - a.h * .04, r = h * .36; o.beginPath(); o.moveTo(x + r, y); o.arcTo(x + w, y, x + w, y + h, r); o.arcTo(x + w, y + h, x, y + h, r); o.lineTo(x + w * .32, y + h); o.lineTo(x + w * .1, y + h + h * .3); o.lineTo(x + w * .16, y + h); o.arcTo(x, y + h, x, y, r); o.arcTo(x, y, x + w, y, r); o.closePath(); o.fill(); o.globalCompositeOperation = 'destination-out'; for (let i = -1; i <= 1; i++) { o.beginPath(); o.arc(x + w / 2 + i * w * .17, y + h / 2, h * .11, 0, Math.PI * 2); o.fill(); } o.globalCompositeOperation = 'source-over'; };
+  function build() {
+    W = pc.clientWidth; H = pc.clientHeight;
+    pc.width = Math.round(W * DPR); pc.height = Math.round(H * DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    N = Math.round((W < 860 ? 1500 : 3400) * (lowEnd ? .65 : 1));
+    X = new Float32Array(N); Y = new Float32Array(N); R = new Float32Array(N); G = new Uint8Array(N);
+    for (let i = 0; i < N; i++) { R[i] = Math.random(); G[i] = Math.random() < .14 ? 1 : Math.random() < .2 ? 2 : 0; }
+    shapes = [sample(drawHorizon), sample(drawApuane), sample(drawTen), sample(drawBubble)];
+  }
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  let lastCap = -1;
+  function drawDots(now) {
+    const r = dots.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+    const S = shapes.length; let s = p * (S - 1);
+    if (reduce) s = Math.round(s);
+    const i0 = Math.min(S - 2, Math.floor(s)), f = s - i0;
+    const A = shapes[i0], B = shapes[i0 + 1], t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+    const cols = ['rgba(243,242,238,.9)', 'rgba(255,207,138,.95)', 'rgba(156,200,255,.9)'];
+    for (let g = 0; g < 3; g++) {
+      ctx.fillStyle = cols[g]; ctx.beginPath();
+      for (let k = 0; k < N; k++) {
+        if (G[k] !== g) continue;
+        const fk = ease(clamp((f - R[k] * .3) / .7));
+        let x = A[k * 2] + (B[k * 2] - A[k * 2]) * fk, y = A[k * 2 + 1] + (B[k * 2 + 1] - A[k * 2 + 1]) * fk;
+        if (!reduce) { x += Math.sin(t * 1.1 + R[k] * 40) * .7; y += Math.cos(t * .9 + R[k] * 30) * .7; }
+        const sz = g ? 1.9 : 1.5; ctx.rect(x, y, sz, sz);
+      }
+      ctx.fill();
+    }
+    const c = Math.round(s);
+    if (c !== lastCap) { caps.forEach((el, j) => el.classList.toggle('on', j === c)); lastCap = c; }
+  }
+  const startDots = () => { build(); };
+  if (document.fonts && document.fonts.load) document.fonts.load('300 100px Fraunces').then(startDots, startDots); else startDots();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+  new IntersectionObserver(es => es.forEach(e => dotsVisible = e.isIntersecting)).observe(dots);
+
+  /* ---------- one loop, paused when nothing moving is on screen ---------- */
+  let staticDone = false;
+  function loop(now) {
+    if (!document.hidden) {
+      if (haloDraw && haloVisible && (!reduce || !staticDone)) { haloDraw(now); if (reduce) staticDone = true; }
+      if (dotsVisible && shapes.length) drawDots(now);
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  if (reduce) addEventListener('scroll', () => { staticDone = false; }, { passive: true });
+
+  /* ---------- pointer light on cards, tilt on screenshots ---------- */
+  if (fine && !reduce) {
+    document.querySelectorAll('.get,.work').forEach(el => el.addEventListener('pointermove', e => { const b = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - b.left) + 'px'); el.style.setProperty('--my', (e.clientY - b.top) + 'px'); }));
+    document.querySelectorAll('.work').forEach(el => { const sh = el.querySelector('.shot');
+      el.addEventListener('pointermove', e => { const b = sh.getBoundingClientRect(); const x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; sh.style.setProperty('--ry', (x * 6) + 'deg'); sh.style.setProperty('--rx', (-y * 5) + 'deg'); });
+      el.addEventListener('pointerleave', () => { sh.style.setProperty('--ry', '0deg'); sh.style.setProperty('--rx', '0deg'); }); });
+  }
+
+  // ring behind the portrait turns only while visible
+  const ring = $('ring');
+  if (!reduce) new IntersectionObserver(es => es.forEach(e => ring.classList.toggle('run', e.isIntersecting))).observe(ring);
+
+  // questions
+  document.querySelectorAll('.q button').forEach(b => b.addEventListener('click', () => { const q = b.parentElement, open = !q.classList.contains('open'); q.classList.toggle('open', open); b.setAttribute('aria-expanded', open); }));
+})();
+</script>
+</body>
+</html>

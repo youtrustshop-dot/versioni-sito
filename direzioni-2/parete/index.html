@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giuseppe Zuccaro, siti web in Versilia (direzione Parete)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Layout: a dark wall of prints. Lens Bloom opening, a wall that pans with the scroll, a pinned panel that builds in three steps */
+:root{
+  color-scheme:dark;
+  --bg:#0e0d0b; --bg2:#171612; --ink:#f2ede4; --dim:#a39c90; --faint:#5f5a52; --paper:#f4efe6; --paper-ink:#1b1915; --acc:#e0663f;
+  --serif:"Playfair Display","Iowan Old Style",Georgia,serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --expo:cubic-bezier(.16,1,.3,1); --inout:cubic-bezier(.76,0,.24,1);
+  --gut:max(20px, env(safe-area-inset-left, 0px)); --wrap:min(1240px, 100% - 2*var(--gut));
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+.h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-size:clamp(38px,5vw,72px);line-height:1.02;text-wrap:balance}
+.dim{color:var(--dim)}
+.pill{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:#141210;font-weight:600;font-size:15px;transition:transform 140ms var(--ease),background-color .2s}
+.pill:active{transform:scale(.97)}
+.pill svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+@media (hover:hover){.pill:hover{background:#fff}.pill:hover svg{transform:translateX(3px)}}
+
+/* header */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) var(--gut) 16px;pointer-events:none}
+.top > *{pointer-events:auto}
+.mark{font-weight:600;font-size:15px;letter-spacing:-.01em;mix-blend-mode:difference;color:#fff}
+.top .pill{height:40px;padding:0 16px;font-size:14px}
+
+/* opening: the title opens and the fan of photos collects into one card */
+.bloom{position:relative;height:250vh}
+.bloom .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.deck{position:absolute;z-index:5;left:50%;top:50%;width:var(--dw);height:var(--dh);margin-left:calc(var(--dw) / -2);margin-top:calc(var(--dh) / -2);border-radius:14px;overflow:hidden;transform-origin:50% 50%;will-change:transform,clip-path;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.slice{position:absolute;inset:0;will-change:clip-path}
+.slice img{width:100%;height:100%;object-fit:cover}
+.slice::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,0) 2.4%);pointer-events:none}
+.slice.lead{z-index:20}
+.slice.lead::after{background:linear-gradient(180deg,rgba(14,13,11,0) 50%,rgba(14,13,11,.7));opacity:var(--scrim,0)}
+.word{position:absolute;top:50%;font-family:var(--serif);font-weight:400;letter-spacing:-.025em;font-size:clamp(40px,5vw,96px);line-height:1;white-space:nowrap;will-change:transform,opacity}
+.word.w1{right:50%}
+.word.w2{left:50%}
+.bloom-sub{position:absolute;z-index:1;left:0;right:0;bottom:clamp(28px,7vh,72px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:0 var(--gut);will-change:opacity,transform}
+.bloom-sub p{color:#d3cdc2;max-width:40ch;font-size:clamp(15px,1.25vw,17px)}
+.card-cap{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(36px,9vh,90px);z-index:30;display:flex;justify-content:space-between;align-items:end;gap:20px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .8s var(--expo);pointer-events:none}
+.card-cap.on{opacity:1;transform:none}
+.card-cap h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,74px);line-height:1.02;letter-spacing:-.02em;max-width:13ch;text-wrap:balance}
+.card-cap span{font-size:13px;color:#ded8cc}
+@media (max-width:760px){
+  .word{font-size:clamp(40px,11.5vw,60px)}
+  .word.w1,.word.w2{left:50%;right:auto;top:calc(76px + env(safe-area-inset-top,0px))}
+  .word.w2{top:calc(76px + 1.02em + env(safe-area-inset-top,0px))}
+  .slice.xm{display:none}
+  .bloom-sub{bottom:max(22px,3.5svh);gap:14px}
+  .bloom-sub p{font-size:15px;max-width:30ch}
+  .card-cap{flex-direction:column;align-items:flex-start}
+}
+
+/* statement */
+.say{padding:clamp(110px,15vw,210px) 0 clamp(80px,11vw,150px)}
+.say p{font-family:var(--serif);font-size:clamp(30px,4vw,56px);line-height:1.14;letter-spacing:-.02em;max-width:24ch}
+.say .w{transition:color .3s linear}
+.js .say .w{color:var(--faint)}
+.js .say .w.lit{color:var(--ink)}
+.js .say .d .w.lit{color:var(--dim)}
+
+/* the wall: prints pan sideways, the big word drifts slower */
+.wall{position:relative}
+.wall .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.wall-head{position:absolute;left:var(--gut);top:clamp(90px,14vh,140px);z-index:3;max-width:min(380px,30vw)}
+.wall-head p{color:var(--dim);margin-top:14px;max-width:30ch}
+.giant{position:absolute;left:0;bottom:-.17em;font-family:var(--serif);font-weight:400;font-size:min(34vw,62vh);line-height:1;letter-spacing:-.04em;color:var(--acc);opacity:.9;white-space:nowrap;will-change:transform;pointer-events:none;z-index:1}
+.track{position:absolute;left:0;top:55%;display:flex;align-items:center;gap:clamp(40px,5vw,90px);padding:0 10vw 0 max(36vw,420px);transform:translateY(-40%);will-change:transform;z-index:2}
+.print{flex:0 0 auto;width:clamp(230px,min(22vw,34vh),330px);background:var(--paper);color:var(--paper-ink);padding:12px 12px 18px;box-shadow:0 30px 50px -24px rgba(0,0,0,.75),0 2px 0 rgba(255,255,255,.4) inset;transform-origin:50% -12px;position:relative}
+.print::before{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f7d0bf,#c6532f 60%,#7a2d16);box-shadow:0 3px 5px rgba(0,0,0,.45);z-index:2}
+.print .ph{aspect-ratio:4/5;overflow:hidden;background:#2a2723}
+.print img{width:100%;height:100%;object-fit:cover;transition:filter 1.6s var(--ease)}
+.js .print:not(.dev) img{filter:sepia(.55) saturate(.35) brightness(.55) contrast(.9) blur(5px)}
+.print h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.15;letter-spacing:-.01em;margin-top:14px}
+.print p{font-size:13.5px;line-height:1.5;color:#55504a;margin-top:6px}
+.wall-m{display:none}
+@media (max-width:860px){
+  .wall .stage{display:none}
+  .wall-m{display:block;padding:clamp(70px,14vw,110px) 0 40px;position:relative;overflow:hidden}
+  .wall-m .giant{position:relative;display:block;bottom:auto;font-size:28vw;margin:6px 0 -4vw var(--gut);opacity:.9}
+  .swipe{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px var(--gut) 30px;scrollbar-width:none;position:relative;z-index:2}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe .print{width:74vw;scroll-snap-align:center}
+  .swipe-hint{color:var(--dim);font-size:13px;padding:0 var(--gut)}
+}
+
+/* work */
+.work{padding:clamp(100px,12vw,170px) 0}
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,34px);margin-top:54px}
+.wk .shot{border-radius:12px;overflow:hidden;background:var(--bg2);aspect-ratio:16/10;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.wk .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:filter 1.4s var(--ease),transform .7s var(--ease)}
+.js .wk:not(.dev) .shot img{filter:grayscale(1) brightness(.5) blur(4px)}
+@media (hover:hover){.wk:hover .shot img{transform:scale(1.03)}}
+.wk h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,30px);margin-top:20px;letter-spacing:-.015em}
+.wk p{color:var(--dim);margin-top:6px;max-width:40ch}
+.wk .lk{display:inline-block;margin-top:10px;color:var(--ink);font-weight:500;border-bottom:1px solid rgba(242,237,228,.35)}
+@media (max-width:860px){.work-grid{grid-template-columns:minmax(0,1fr);gap:40px}}
+
+/* how I work: a pinned panel that builds in three layers */
+.build{position:relative;height:320vh}
+.build .stage{position:sticky;top:0;height:100svh;display:grid;align-items:center}
+.build-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,90px);align-items:center}
+.steps{list-style:none;padding:0;margin-top:36px;display:grid;gap:26px}
+.steps li{transition:opacity .45s ease}
+.js .steps li{opacity:.4}
+.js .steps li.on{opacity:1}
+.steps .big{font-family:var(--serif);font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.03em}
+.steps .big small{font-family:var(--sans);font-size:15px;letter-spacing:0;margin-left:8px;color:var(--dim)}
+.steps h3{font-size:17px;font-weight:600;margin-top:10px}
+.steps p{color:var(--dim);margin-top:4px;max-width:40ch;font-size:15.5px}
+.count{margin-top:28px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.plate{position:relative;height:min(560px,70svh);border-radius:24px;background:radial-gradient(120% 90% at 50% 0%,#24211c,#121110);overflow:hidden}
+.plate::after{content:"";position:absolute;left:12%;right:12%;bottom:10%;height:16px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(10px)}
+.layer{position:absolute;left:50%;transform:translateX(-50%)}
+/* layer 1: your photos */
+.l1{bottom:15%;width:72%;height:44%}
+.l1 .pp{position:absolute;bottom:0;left:50%;width:42%;aspect-ratio:4/5;background:var(--paper);padding:7px 7px 20px;box-shadow:0 20px 30px -14px rgba(0,0,0,.8);transition:transform 1s var(--expo),opacity .5s ease}
+.l1 .pp img{width:100%;height:100%;object-fit:cover}
+.js .l1 .pp{opacity:0;transform:translate(-50%,-120%) rotate(0deg)}
+.build.s1 .l1 .pp{opacity:1}
+.build.s1 .l1 .pp:nth-child(1){transform:translate(-118%,6%) rotate(-9deg)}
+.build.s1 .l1 .pp:nth-child(2){transform:translate(-50%,0) rotate(1deg);transition-delay:.08s}
+.build.s1 .l1 .pp:nth-child(3){transform:translate(18%,6%) rotate(8deg);transition-delay:.16s}
+/* layer 2: ten working days */
+.l2{top:21%;width:min(78%,420px);background:rgba(244,239,230,.96);color:var(--paper-ink);border-radius:16px;padding:16px 18px 18px;box-shadow:0 30px 50px -20px rgba(0,0,0,.85);transition:transform .9s var(--expo),opacity .5s ease}
+.js .l2{opacity:0;transform:translate(-50%,-60px)}
+.build.s2 .l2{opacity:1;transform:translate(-50%,0)}
+.l2 b{display:block;font-size:13.5px;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:10px}
+.days span{display:grid;place-items:center;aspect-ratio:1;border-radius:7px;background:#e3dccf;font-size:11px;font-weight:600;color:#6d665b;transition:background-color .3s ease,color .3s ease}
+.build.s2 .days span{background:var(--acc);color:#fff}
+.days span:nth-child(1){transition-delay:.35s}.days span:nth-child(2){transition-delay:.45s}.days span:nth-child(3){transition-delay:.55s}.days span:nth-child(4){transition-delay:.65s}.days span:nth-child(5){transition-delay:.75s}.days span:nth-child(6){transition-delay:.85s}.days span:nth-child(7){transition-delay:.95s}.days span:nth-child(8){transition-delay:1.05s}.days span:nth-child(9){transition-delay:1.15s}.days span:nth-child(10){transition-delay:1.25s}
+/* layer 3: thirty days of touch-ups, a stamp */
+.l3{top:auto;bottom:9%;left:auto;right:6%;width:min(30%,160px);aspect-ratio:1;transform:none;transition:transform .5s var(--expo),opacity .25s ease}
+.js .l3{opacity:0;transform:scale(1.6) rotate(-30deg)}
+.build.s3 .l3{opacity:1;transform:scale(1) rotate(-12deg)}
+.l3 svg{width:100%;height:100%}
+@media (max-width:860px){
+  .build{height:300vh}
+  .build-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .build .stage{align-items:start;padding-top:76px}
+  .plate{height:36svh;order:-1}
+  .steps{margin-top:16px;gap:12px}
+  .steps .big{font-size:34px}
+  .steps p{font-size:14.5px}
+  .js .steps li:not(.on){display:none}
+  .build .h2{font-size:34px}
+  .count{margin-top:12px}
+}
+
+/* about */
+.about{padding:clamp(100px,12vw,170px) 0}
+.about-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(36px,7vw,110px);align-items:center}
+.about .print{width:min(340px,80%);margin:0 auto;transform:rotate(-3deg)}
+.about .print .ph{aspect-ratio:1}
+.about .lead{font-size:clamp(17px,1.4vw,19px);color:#d3cdc2;margin-top:20px;max-width:46ch}
+.facts{list-style:none;padding:0;margin-top:28px;max-width:560px}
+.facts li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:13px 0;border-top:1px solid rgba(242,237,228,.1);font-size:15px}
+.facts li span{color:var(--dim)}
+@media (max-width:860px){.about-grid{grid-template-columns:minmax(0,1fr)}.facts li{grid-template-columns:92px 1fr}}
+
+/* questions */
+.faq{padding-bottom:clamp(100px,12vw,160px)}
+.qs{margin-top:40px;max-width:860px}
+.qs details{border-top:1px solid rgba(242,237,228,.12)}
+.qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--serif);font-size:clamp(21px,2vw,27px);letter-spacing:-.01em}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary i{position:relative;width:14px;height:14px;flex:0 0 auto}
+.qs summary i::before,.qs summary i::after{content:"";position:absolute;left:0;right:0;top:6.25px;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
+.qs summary i::after{transform:rotate(90deg)}
+.qs details[open] summary i::after{transform:rotate(0)}
+.qs details p{color:var(--dim);padding:0 0 24px;max-width:60ch}
+
+/* contact */
+.end{padding:clamp(80px,10vw,140px) 0 calc(40px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.end .big{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(84px,19vw,300px);line-height:.92;letter-spacing:-.04em;white-space:nowrap;will-change:transform}
+.end .big b{font-weight:400;color:var(--acc)}
+.end-row{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-top:40px}
+.end-row p{color:#d3cdc2;max-width:30ch;font-size:18px}
+.end-row .act{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.end-row .act a.num{font-size:17px;border-bottom:1px solid rgba(242,237,228,.35)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:70px;padding-top:20px;border-top:1px solid rgba(242,237,228,.1);font-size:13px;color:var(--dim)}
+
+/* phone bar */
+.dock{position:fixed;left:var(--gut);right:var(--gut);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;display:none}
+.dock .pill{width:100%;justify-content:center;height:52px;box-shadow:0 16px 40px -12px rgba(0,0,0,.7)}
+@media (max-width:760px){.dock{display:block;transform:translateY(160%);transition:transform .45s var(--ease)}.dock.on{transform:none}}
+
+/* entrances */
+@media (prefers-reduced-motion:no-preference){
+  .js [data-r]{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform 1s var(--expo)}
+  .js [data-r].in{opacity:1;transform:none}
+}
+/* reduced motion: every moving scene becomes its finished state */
+@media (prefers-reduced-motion:reduce){
+  .bloom{height:auto}
+  .bloom .stage{position:relative;height:100svh}
+  .build{height:auto}
+  .build .stage{position:relative;height:auto;padding:110px 0}
+  .js .steps li{opacity:1}
+  .js .steps li:not(.on){display:block}
+  .js .l1 .pp,.js .l2,.js .l3{transition:none}
+  .js .print:not(.dev) img,.js .wk:not(.dev) .shot img{filter:none}
+  .wall .stage{display:none}
+  .wall-m{display:block;padding:110px 0 40px;position:relative;overflow:hidden}
+  .wall-m .giant{position:relative;display:block;bottom:auto;font-size:min(28vw,280px);margin:6px 0 -3vw var(--gut)}
+  .swipe{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px var(--gut) 30px}
+  .swipe .print{width:min(74vw,320px);scroll-snap-align:start}
+  .swipe-hint{color:var(--dim);font-size:13px;padding:0 var(--gut)}
+  .dock{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#">Giuseppe Zuccaro</a>
+  <a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi</a>
+</header>
+
+<main>
+  <section class="bloom" id="bloom" aria-labelledby="t">
+    <div class="stage" id="bstage">
+      <h1 class="serif" id="t"><span class="word w1" id="w1">Siti web</span><span class="word w2" id="w2">in Versilia.</span></h1>
+      <div class="deck" id="deck" aria-hidden="true">
+        <div class="slice lead"><img src="../../prototipo/img/foto/viareggio-spiaggia-apuane-1600.webp" srcset="../../prototipo/img/foto/viareggio-spiaggia-apuane-800.webp 800w, ../../prototipo/img/foto/viareggio-spiaggia-apuane-1600.webp 1600w, ../../prototipo/img/foto/viareggio-spiaggia-apuane-2400.webp 2400w" sizes="(max-width: 760px) 300vw, 100vw" alt="" fetchpriority="high"></div>
+        <div class="slice"><img src="../../prototipo/img/foto/bagno-ombrelloni-700.webp" alt=""></div>
+        <div class="slice"><img src="../../prototipo/img/foto/pontile-tramonto-600.webp" alt=""></div>
+        <div class="slice"><img src="../../prototipo/img/foto/liberty-600.webp" alt=""></div>
+        <div class="slice"><img src="../../prototipo/img/foto/versilia-notte-800.webp" alt=""></div>
+        <div class="slice"><img src="../../prototipo/img/foto/viareggio-canale-600.webp" alt=""></div>
+        <div class="slice xm"><img src="../../prototipo/img/foto/bagno-nettuno-1200.webp" alt=""></div>
+        <div class="slice xm"><img src="../../prototipo/img/foto/ombrelloni-gialli-400.webp" alt=""></div>
+        <div class="slice xm"><img src="../../prototipo/img/foto/principe-di-piemonte-1200.webp" alt=""></div>
+        <div class="slice xm"><img src="../../prototipo/img/foto/porta-1200.webp" alt=""></div>
+      </div>
+      <div class="bloom-sub" id="bsub">
+        <p>Siti web per le attività della Versilia, online in 10 giorni lavorativi.</p>
+        <a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+      </div>
+      <div class="card-cap" id="cap"><h2>Chi ti cerca deve trovarti aperto.</h2><span>Viareggio</span></div>
+    </div>
+  </section>
+
+  <section class="say wrap" id="say" aria-label="Il problema">
+    <p id="sayp">Un sito che non si apre è una saracinesca abbassata con la tua insegna sopra. <span class="d">Succede quando il dominio scade e nessuno se ne accorge.</span></p>
+  </section>
+
+  <section class="wall" id="wall" aria-labelledby="cosa-t">
+    <div class="stage" id="wstage">
+      <div class="wall-head"><h2 class="h2" id="cosa-t">Cosa ricevi.</h2><p>Sei cose in un solo pacchetto. Scorri.</p></div>
+      <div class="giant" id="giant" aria-hidden="true">aperto.</div>
+      <div class="track" id="track"></div>
+    </div>
+    <div class="wall-m" id="wallm">
+      <h2 class="h2 wrap">Cosa ricevi.</h2>
+      <div class="giant" aria-hidden="true">aperto</div>
+      <div class="swipe" id="swipe" tabindex="0" aria-label="Cosa ricevi, scorri di lato"></div>
+      <p class="swipe-hint">Scorri di lato con il dito.</p>
+    </div>
+  </section>
+
+  <section class="work wrap" id="lavori" aria-labelledby="lav-t">
+    <h2 class="h2" id="lav-t" data-r>Lavori.</h2>
+    <div class="work-grid">
+      <article class="wk"><div class="shot"><img src="../../prototipo/img/korteno-d.webp" width="1440" height="900" alt="Home di korteno.pl" loading="lazy"></div><h3>Korteno</h3><p>Varsavia. Prenotazioni e pagamenti online per una scuola di tennis, con la gestione dal telefono per l'allenatore.</p><a class="lk" href="https://korteno.pl/it" target="_blank" rel="noopener">korteno.pl</a></article>
+      <article class="wk"><div class="shot"><img src="../../prototipo/img/suppor-d.webp" width="1440" height="900" alt="Home del sito di Alessandra Suppor Studio" loading="lazy"></div><h3>Alessandra Suppor Studio</h3><p>Palermo. Il sito di uno studio di trucco permanente, con i lavori, le recensioni e le richieste su WhatsApp. In uscita.</p></article>
+      <article class="wk"><div class="shot"><img src="../../prototipo/img/vocario-d.webp" width="1440" height="900" alt="Home di vocario.ai" loading="lazy"></div><h3>Vocario</h3><p>Un'assistente vocale per agenzie immobiliari: risponde alle richieste e manda all'agente un riepilogo. In prova pubblica.</p><a class="lk" href="https://vocario.ai/" target="_blank" rel="noopener">vocario.ai</a></article>
+    </div>
+  </section>
+
+  <section class="build" id="build" aria-labelledby="come-t">
+    <div class="stage">
+      <div class="wrap build-grid">
+        <div>
+          <h2 class="h2" id="come-t">Come lavoro.</h2>
+          <ol class="steps" id="steps">
+            <li class="on"><div class="big">20<small>minuti</small></div><h3>Il primo incontro</h3><p>Ci vediamo nel tuo locale. Mi racconti cosa fai e mi passi le foto che hai già.</p></li>
+            <li><div class="big">10<small>giorni</small></div><h3>Il sito online</h3><p>Lavorativi, da quando ho testi e foto. Metà all'inizio, metà a sito online. Se tardo, ti restituisco l'acconto.</p></li>
+            <li><div class="big">30<small>giorni</small></div><h3>I ritocchi</h3><p>Compresi dopo la consegna. Poi ogni modifica ha un prezzo detto prima.</p></li>
+          </ol>
+          <p class="count" id="count" aria-hidden="true">1 di 3</p>
+        </div>
+        <div class="plate" aria-hidden="true">
+          <div class="layer l1">
+            <div class="pp"><img src="../../prototipo/img/foto/bagno-ombrelloni-700.webp" alt=""></div>
+            <div class="pp"><img src="../../prototipo/img/foto/porta-1200.webp" alt=""></div>
+            <div class="pp"><img src="../../prototipo/img/foto/liberty-600.webp" alt=""></div>
+          </div>
+          <div class="layer l2"><b>10 giorni lavorativi</b><div class="days"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span></div></div>
+          <div class="layer l3"><svg viewBox="0 0 200 200"><defs><path id="ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs><circle cx="100" cy="100" r="96" fill="#e0663f"/><circle cx="100" cy="100" r="86" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 5"/><text fill="#fff" font-family="Manrope, sans-serif" font-size="15" font-weight="600" letter-spacing="2.4"><textPath href="#ring" textLength="452">RITOCCHI COMPRESI · RITOCCHI COMPRESI · </textPath></text><text x="100" y="112" text-anchor="middle" fill="#fff" font-family="Playfair Display, serif" font-size="58">30</text><text x="100" y="138" text-anchor="middle" fill="#fff" font-family="Manrope, sans-serif" font-size="14" font-weight="600">giorni</text></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="chi" aria-labelledby="chi-t">
+    <div class="wrap about-grid">
+      <div class="print" id="me" data-r><div class="ph"><img src="../../prototipo/img/giuseppe.webp" width="512" height="512" alt="Giuseppe Zuccaro" loading="lazy"></div><h3>Giuseppe Zuccaro</h3></div>
+      <div data-r>
+        <h2 class="h2" id="chi-t">Sono Giuseppe. <span class="dim">I siti li faccio io, dall'inizio alla fine.</span></h2>
+        <p class="lead">Vengo nel tuo locale, scriviamo i testi insieme e ti consegno il sito. Per qualsiasi cosa, scrivi a me.</p>
+        <ul class="facts">
+          <li><span>Titolo</span>Ingegnere gestionale, iscritto all'Ordine degli Ingegneri di Palermo</li>
+          <li><span>Studi</span>Doppia laurea magistrale tra Palermo e Lisbona</li>
+          <li><span>Lavoro</span>Sviluppo di nuovi prodotti</li>
+          <li><span>Zona</span>Viareggio, Torre del Lago, Lido di Camaiore, Massarosa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq wrap" aria-labelledby="dom-t">
+    <h2 class="h2" id="dom-t" data-r>Domande.</h2>
+    <div class="qs">
+      <details><summary>Quanto costa?<i aria-hidden="true"></i></summary><p>Dipende da cosa ti serve. Te lo dico di persona, prima di cominciare.</p></details>
+      <details><summary>Avevo già un dominio: lo perdo?<i aria-hidden="true"></i></summary><p>Se è libero lo recupero e resta tuo. Altrimenti ne scegliamo uno nuovo e aggiorno i link su Google e sui social.</p></details>
+      <details><summary>Si può avere anche in inglese?<i aria-hidden="true"></i></summary><p>Sì, per i turisti si aggiunge la versione in inglese.</p></details>
+      <details><summary>Le foto chi le fa?<i aria-hidden="true"></i></summary><p>Si parte da quelle che hai già. Per foto nuove ti presento un fotografo, con il costo detto prima.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="end" aria-labelledby="ft">
+  <div class="wrap">
+    <a class="big" id="bigw" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito" aria-label="Scrivimi su WhatsApp">Scrivimi<b>.</b></a>
+    <div class="end-row">
+      <p id="ft">Fissiamo un giorno e passo da te.</p>
+      <div class="act"><a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="num" href="tel:+393928125451">392 812 5451</a></div>
+    </div>
+    <div class="legal"><span>Giuseppe Zuccaro, siti web per le attività della Versilia</span><span>Foto della Versilia da Unsplash</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp</a></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const $ = id => document.getElementById(id);
+  const P = '../../prototipo/img/foto/';
+
+  // the six things you get, as prints on a wall (desktop) and in a swipe row (phone)
+  const ITEMS = [
+    ['bagno-ombrelloni-700', 'Un sito fatto per il telefono', 'Da tre a cinque pagine: chi siete, cosa offrite, orari, foto, dove trovarvi.'],
+    ['pontile-tramonto-600', 'WhatsApp e chiamata a un tocco', 'Sempre in fondo allo schermo, con le indicazioni per arrivare.'],
+    ['porta-1200', 'Il dominio intestato a te', "Se il vecchio è libero lo recupero. Il primo anno è compreso, poi si rinnova da solo: circa 10-15 euro l'anno."],
+    ['bagno-nettuno-1200', 'Google, Facebook e Instagram in ordine', 'Sistemo il profilo Google e aggiorno il link ovunque.'],
+    ['principe-di-piemonte-1200', 'Il QR per la vetrina', 'Chi passa davanti, anche a serranda abbassata, apre il sito con la fotocamera.'],
+    ['ombrelloni-chiusi-1200', 'Nessun canone', 'Hosting gratuito e intestato a te. Il sito resta online anche senza di me.']
+  ];
+  const TILT = [-3, 2.2, -1.6, 3, -2.4, 1.4];
+  const printHTML = (it, i) => `<article class="print" style="--r:${TILT[i]}deg;transform:rotate(${TILT[i]}deg)"><div class="ph"><img src="${P}${it[0]}.webp" alt="" loading="lazy"></div><h3>${it[1]}</h3><p>${it[2]}</p></article>`;
+  $('track').innerHTML = ITEMS.map(printHTML).join('');
+  $('swipe').innerHTML = ITEMS.map(printHTML).join('');
+  const prints = [...$('track').querySelectorAll('.print')];
+
+  // entrances and "developing" prints
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in', 'dev'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-r], .wk, #me').forEach(el => io.observe(el));
+  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('dev'); sio.unobserve(e.target); } }), { root: $('swipe'), threshold: .5 });
+  $('swipe').querySelectorAll('.print').forEach(p => sio.observe(p));
+  if (reduce) document.querySelectorAll('.print, .wk').forEach(p => p.classList.add('dev'));
+
+  // statement: words light up as it rises
+  const sayp = $('sayp');
+  const wrapW = t => t.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+  const d = sayp.querySelector('.d');
+  sayp.setAttribute('aria-label', sayp.textContent.replace(/\s+/g, ' ').trim());
+  sayp.innerHTML = wrapW(sayp.firstChild.textContent) + ' <span class="d">' + wrapW(d.textContent) + '</span>';
+  const words = [...sayp.querySelectorAll('.w')];
+  words.forEach(w => w.setAttribute('aria-hidden', 'true'));
+
+  // opening sizes
+  const deck = $('deck'), slices = [...deck.querySelectorAll('.slice')], w1 = $('w1'), w2 = $('w2'), bsub = $('bsub'), cap = $('cap');
+  const bloom = $('bloom');
+  let dw = 0, dh = 0, s0 = .5, mobile = false;
+  function sizeDeck() {
+    mobile = innerWidth <= 760;
+    dw = mobile ? innerWidth : Math.min(innerWidth, 1800);
+    dh = innerHeight;
+    deck.style.setProperty('--dw', dw + 'px'); deck.style.setProperty('--dh', dh + 'px');
+    // the closed fan: a wide strip in the middle of the screen
+    s0 = mobile ? .5 : Math.min(.42, 600 / dw);
+  }
+  sizeDeck();
+
+  let b = reduce ? 1 : 0;
+
+  // wall travel
+  const wall = $('wall'), track = $('track'), giant = $('giant');
+  let travel = 0;
+  function sizeWall() {
+    if (getComputedStyle($('wstage')).display === 'none') { wall.style.height = ''; return; }
+    travel = Math.max(0, track.scrollWidth - innerWidth);
+    wall.style.height = (innerHeight + travel * 1.05) + 'px';
+  }
+
+  // building panel
+  const build = $('build'), stepsEl = [...$('steps').children], count = $('count');
+  let lastStep = -1;
+  function setStep(n) {
+    if (n === lastStep) return; lastStep = n;
+    build.classList.toggle('s1', n >= 1); build.classList.toggle('s2', n >= 2); build.classList.toggle('s3', n >= 3);
+    stepsEl.forEach((li, i) => li.classList.toggle('on', i === n - 1));
+    count.textContent = `${n} di 3`;
+  }
+  if (reduce) { build.classList.add('s1', 's2', 's3'); stepsEl.forEach(li => li.classList.add('on')); count.hidden = true; }
+
+  let lastY = scrollY, vel = 0, swing = 0, ticking = false;
+  const dock = $('dock'), bigw = $('bigw');
+  function frame() {
+    ticking = false;
+    const vh = innerHeight, vw = innerWidth;
+    // opening
+    const r = bloom.getBoundingClientRect();
+    const p = reduce ? 0 : clamp(-r.top / (r.height - vh));
+    const k = clamp((p - .05) / .7), e = k * k * (3 - 2 * k);
+    const sc = s0 + (1 - s0) * e;
+    const n = mobile ? 6 : slices.length, L0 = (mobile ? .5 : .42) * dw, s = (dw - L0) / (n - 1);
+    const Lw = L0 + (dw - L0) * e;
+    slices[0].style.clipPath = `inset(0 ${dw - Lw}px 0 0)`;
+    for (let i = 1; i < n; i++) {
+      const x = Lw + (i - 1) * s * (1 - e), w = s * (1 - .6 * e);
+      slices[i].style.clipPath = `inset(0 ${Math.max(0, dw - x - w)}px 0 ${Math.min(dw, x)}px)`;
+    }
+    const open = b; // 0 closed, 1 open
+    deck.style.clipPath = `inset(0 ${(1 - open) * 50}% 0 ${(1 - open) * 50}% round ${18 * (1 - e) / sc}px)`;
+    deck.style.transform = mobile ? `translateY(${(1 - e) * vh * .075}px) scale(${sc})` : `scale(${sc})`;
+    slices[0].style.setProperty('--scrim', clamp((e - .7) / .3));
+    const half = (dw * sc) / 2 * open, gap = mobile ? 0 : 28;
+    if (mobile) {
+      w1.style.transform = `translate(-50%, ${-e * 40 + (1 - open) * 20}px)`;
+      w2.style.transform = `translate(-50%, ${-e * 40 + (1 - open) * 20}px)`;
+    } else {
+      w1.style.transform = `translate(${-(half + gap + e * vw * .25)}px, -50%)`;
+      w2.style.transform = `translate(${half + gap + e * vw * .25}px, -50%)`;
+    }
+    const wo = clamp(1 - e * 1.8); w1.style.opacity = wo; w2.style.opacity = wo;
+    bsub.style.opacity = clamp(1 - e * 2.2) * open; bsub.style.transform = `translateY(${e * 30}px)`;
+    bsub.style.visibility = e > .5 ? 'hidden' : 'visible';
+    cap.classList.toggle('on', e > .94);
+
+    // statement
+    const sr = sayp.getBoundingClientRect();
+    const sp = reduce ? 1 : clamp((vh * .85 - sr.top) / (vh * .6));
+    const lit = Math.round(sp * words.length);
+    words.forEach((w, i) => w.classList.toggle('lit', i < lit));
+
+    // wall: prints faster, big word slower, a small swing from the scroll speed
+    if (travel > 0) {
+      const wr = wall.getBoundingClientRect();
+      const wp = clamp(-wr.top / (wr.height - vh));
+      track.style.transform = `translate(${-wp * travel}px, -40%)`;
+      giant.style.transform = `translateX(${vw * .05 - wp * travel * .42}px)`;
+      const y = scrollY; vel = y - lastY; lastY = y;
+      swing += (clamp(vel * .06, -4, 4) - swing) * .2;
+      prints.forEach((pr, i) => {
+        pr.style.transform = `rotate(${TILT[i] + swing * (i % 2 ? 1 : -1)}deg)`;
+        if (!pr.classList.contains('dev') && pr.getBoundingClientRect().left < vw * .82) pr.classList.add('dev');
+      });
+      if (Math.abs(swing) > .05) requestTick();
+    }
+
+    // building panel
+    if (!reduce) {
+      const br = build.getBoundingClientRect();
+      const bp = clamp(-br.top / (br.height - vh));
+      setStep(bp < .3 ? 1 : bp < .62 ? 2 : 3);
+    }
+
+    // last word drifts a little
+    if (!reduce) { const er = bigw.getBoundingClientRect(); const q = clamp((vh - er.top) / (vh + er.height)); bigw.style.transform = `translateX(${(0.5 - q) * 8}%)`; }
+
+    dock.classList.toggle('on', r.bottom < vh * .4 && document.documentElement.scrollHeight - scrollY - vh > 500);
+  }
+  function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', requestTick, { passive: true });
+  addEventListener('resize', () => { sizeDeck(); sizeWall(); frame(); });
+  addEventListener('load', () => { sizeWall(); frame(); });
+  if (document.fonts) document.fonts.ready.then(() => { sizeWall(); frame(); });
+  sizeWall(); frame();
+  // the bloom on load: the deck opens from the centre and the words part
+  if (!reduce) { const t0 = performance.now(); const go = t => { const q = Math.min(1, (t - t0) / 1500); b = 1 - Math.pow(1 - q, 4); frame(); if (q < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }
+})();
+</script>
+</body>
+</html>
