@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giuseppe Zuccaro, siti web in Versilia</title>
+<meta name="description" content="Siti web per le attività della Versilia, online in 10 giorni lavorativi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Tabellone: il sito come un tabellone di stazione a palette. Bodoni Moda per i titoli, Archivo (largo e stretto) per testo e palette. */
+:root{
+  color-scheme:dark;
+  --bg:#0f0e0c; --bg2:#151411; --ink:#f2eee6; --dim:#9b968c; --faint:#5e5a53; --line:rgba(242,238,230,.11);
+  --yel:#f4c244; --bone:#eadfc6;
+  --serif:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif; --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --expo:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1240px,100% - 2*max(20px,env(safe-area-inset-left,0px)));margin:0 auto}
+.serif{font-family:var(--serif);font-weight:400;font-optical-sizing:auto}
+.h2{font-size:clamp(42px,5.6vw,86px);line-height:1;letter-spacing:-.02em}
+.dim{color:var(--dim)}
+:focus-visible{outline:2px solid var(--yel);outline-offset:3px;border-radius:6px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:#12110f;font-weight:600;font-size:15px;transition:transform 140ms var(--ease),background-color .2s}
+.pill:active{transform:scale(.97)}
+.pill svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+@media (hover:hover){.pill:hover{background:#fff}.pill:hover svg{transform:translateX(3px)}}
+
+/* ---------- palette (split-flap) ---------- */
+.fl{display:inline-flex;gap:var(--g,3px)}
+.c{position:relative;display:inline-block;flex:0 0 auto;width:var(--w);height:var(--h);perspective:calc(var(--h) * 5);font-family:var(--sans);font-weight:600;font-stretch:72%;font-size:calc(var(--h) * .64);line-height:1;color:var(--fc,#f1ede4)}
+.c .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.c .t,.c .ft{top:0;border-radius:var(--r,3px) var(--r,3px) 0 0;background:linear-gradient(#272623,#201f1c)}
+.c .b,.c .fb{top:50%;border-radius:0 0 var(--r,3px) var(--r,3px);background:linear-gradient(#1c1b18,#181714)}
+.c .ft{transform-origin:50% 100%;visibility:hidden;z-index:2}
+.c .fb{transform-origin:50% 0;transform:rotateX(90deg);visibility:hidden;z-index:3}
+.c b{position:relative;top:calc(var(--h) * .03);display:block;height:var(--h);line-height:var(--h);text-align:center;font-weight:inherit;white-space:pre}
+.c .b b,.c .fb b{margin-top:calc(var(--h) / -2)}
+.c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.75);z-index:5}
+.c::before{content:"";position:absolute;left:-1px;right:-1px;top:50%;height:3px;margin-top:-1.5px;z-index:6;background:linear-gradient(90deg,rgba(255,255,255,.1) 0 1.5px,transparent 1.5px calc(100% - 1.5px),rgba(255,255,255,.1) calc(100% - 1.5px))}
+
+/* ---------- bar e menu ---------- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+.bar>*{pointer-events:auto}
+.chip-glass{background:rgba(18,17,15,.66);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(242,238,230,.1)}
+.mark{height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;font-weight:500;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.bar-r{display:flex;align-items:center;gap:8px}
+.clock{height:40px;display:inline-flex;align-items:center;padding:0 10px;border-radius:99px}
+.clock .fl{--w:13px;--h:21px;--g:2px;--fc:var(--yel);--r:2px}
+.menu-btn{height:40px;padding:0 16px;border-radius:99px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:10px}
+.menu-btn i{position:relative;width:14px;height:8px}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;border-radius:2px;transition:transform .35s var(--ease)}
+.menu-btn i::before{top:0}.menu-btn i::after{bottom:0}
+.menu-btn[aria-expanded="true"] i::before{transform:translateY(3.25px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i::after{transform:translateY(-3.25px) rotate(-45deg)}
+.panel{position:fixed;top:64px;right:max(16px,env(safe-area-inset-right,0px));z-index:59;width:min(320px,calc(100% - 32px));padding:10px;border-radius:18px;background:#171613;box-shadow:inset 0 0 0 1px rgba(242,238,230,.09),0 40px 80px -30px #000;transform-origin:50% 0;transform:perspective(900px) rotateX(-88deg);opacity:0;visibility:hidden;transition:transform .45s var(--expo),opacity .25s,visibility 0s .45s}
+.panel.open{transform:perspective(900px) rotateX(0);opacity:1;visibility:visible;transition:transform .6s var(--expo),opacity .2s}
+.panel nav{display:flex;flex-direction:column}
+.panel nav a{padding:13px 14px;border-radius:12px;font-size:17px;transition:background-color .2s}
+@media (hover:hover){.panel nav a:hover{background:rgba(242,238,230,.06)}}
+.panel .pill{width:100%;justify-content:center;margin-top:8px}
+
+/* ---------- apertura ---------- */
+.hn{position:relative;padding:96px 0 64px;min-height:100svh;display:flex;align-items:center;background:radial-gradient(120% 70% at 85% 0%,#1d1a15 0%,rgba(15,14,12,0) 60%)}
+.hn-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,6vw,110px);align-items:center}
+.board{--g:4px;position:relative;background:#0a0908;border-radius:14px;padding:14px;display:grid;gap:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.08),0 40px 80px -40px #000}
+.board::before{content:"";position:absolute;inset:6px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);pointer-events:none}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:var(--g)}
+.brow.s{--w:var(--sw,16px);--h:var(--sh,22px)}
+.brow.n{--w:var(--cw,30px);--h:var(--ch,42px);justify-content:flex-start}
+.tm{--fc:var(--yel)}
+.blamp{width:8px;height:8px;border-radius:50%;background:#34322d;margin-right:4px;transition:background-color .3s,box-shadow .3s}
+.blamp.on{background:var(--yel);box-shadow:0 0 10px rgba(244,194,68,.7);transition:none}
+.hn h1{font-size:clamp(42px,4.8vw,76px);line-height:1.03;letter-spacing:-.022em;margin-top:28px;max-width:13.5ch}
+.hn-say{color:#d2ccc1;font-size:18px;margin-top:18px;max-width:40ch}
+.hn-lbl{display:block;margin-top:30px;font-size:14px;color:var(--dim)}
+#hnName{display:block;width:min(100%,440px);height:56px;margin-top:10px;padding:0 18px;border-radius:14px;border:0;background:rgba(242,238,230,.06);box-shadow:inset 0 0 0 1px rgba(242,238,230,.14);font-size:19px;outline:none;transition:box-shadow .2s,background-color .2s}
+#hnName::placeholder{color:#77726a}
+#hnName:focus{box-shadow:inset 0 0 0 1.5px var(--yel);background:rgba(242,238,230,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{height:38px;padding:0 16px;border-radius:999px;font-size:14px;box-shadow:inset 0 0 0 1px rgba(242,238,230,.24);color:#d6d0c5;transition:background-color .2s,color .2s,transform 140ms var(--ease)}
+.chip:active{transform:scale(.96)}
+.chip[aria-checked="true"]{background:var(--ink);color:#12110f;box-shadow:none}
+.hn-copy .pill{margin-top:26px}
+.hn-phone{display:flex;flex-direction:column;align-items:center;gap:22px}
+.hn-send-m{display:none}
+.js .hn h1 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.js .hn h1 .wd>span{display:inline-block;transform:translateY(108%);transition:transform 1.1s var(--expo);transition-delay:calc(var(--i) * 45ms + 300ms)}
+.hn.go h1 .wd>span{transform:none}
+.js .hn .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform 1s var(--expo);transition-delay:var(--d,0ms)}
+.hn.go .rv{opacity:1;transform:none}
+.js .hn .hn-phone{opacity:0;transform:translateY(70px) rotate(2.5deg);transition:opacity 1s var(--ease) .55s,transform 1.5s var(--expo) .55s}
+.hn.go .hn-phone{opacity:1;transform:none}
+.js .hn .board{opacity:0;transform:translateY(-14px);transition:opacity .6s var(--ease),transform .9s var(--expo)}
+.hn.go .board{opacity:1;transform:none}
+
+/* telefono e sito d'esempio (come nel sito pubblicato) */
+.phone{position:relative;height:min(640px,76svh);aspect-ratio:390/845;border-radius:16%/7.4%;background:#050505;padding:10px;box-shadow:inset 0 0 0 1.5px #4a4a4e,inset 0 0 0 4px #1b1b1d,0 0 0 1px #000,0 60px 100px -36px rgba(0,0,0,.85);touch-action:pan-y}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2c2c2e}
+.phone::before{left:-3px;top:22%;height:7%}
+.phone::after{right:-3px;top:28%;height:11%}
+.screen{position:relative;height:100%;border-radius:12.6%/5.8%;overflow:hidden;background:#fff}
+.island{position:absolute;top:1.5%;left:50%;width:31%;height:3.6%;background:#000;border-radius:99px;transform:translateX(-50%);z-index:9}
+.demo-host{position:absolute;inset:0;container-type:inline-size}
+.demo{position:absolute;inset:0;background:#fff;color:#111;font-family:var(--sans);overflow:hidden;transition:opacity .35s ease,filter .35s ease;letter-spacing:-.01em}
+.demo.swap{opacity:.3;filter:blur(6px)}
+.demo .sb{position:absolute;top:0;left:0;right:0;height:13cqw;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:0 8cqw 0 9cqw;color:#fff;font-weight:600;font-size:3.9cqw}
+.demo .sb svg{height:3.4cqw;width:auto;margin-left:1.4cqw}
+.demo .ph{position:relative;height:56%}
+.demo .ph img{width:100%;height:100%;object-fit:cover}
+.demo .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 62%,rgba(0,0,0,.28))}
+.demo .nav{position:absolute;top:14cqw;left:5cqw;right:5cqw;z-index:3;display:flex;justify-content:space-between;align-items:center}
+.demo .mono{width:10cqw;height:10cqw;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-family:var(--serif);font-size:4.6cqw;color:#111}
+.demo .lang{height:8.4cqw;padding:0 3.4cqw;border-radius:99px;background:rgba(20,20,20,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:3.2cqw;font-weight:600;display:flex;align-items:center;gap:1.6cqw}
+.demo .dots{position:absolute;bottom:11cqw;left:0;right:0;display:flex;justify-content:center;gap:1.4cqw;z-index:3}
+.demo .dots i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:rgba(255,255,255,.5)}
+.demo .dots i:first-child{background:#fff;width:4.4cqw;border-radius:99px}
+.demo .sheet{position:absolute;left:0;right:0;top:calc(56% - 7cqw);bottom:0;background:#fff;border-radius:6cqw 6cqw 0 0;padding:6cqw 6cqw 0;z-index:2}
+.demo .nm{font-size:6.8cqw;font-weight:600;letter-spacing:-.025em;line-height:1.1;overflow-wrap:anywhere}
+.demo .mt{font-size:3.4cqw;color:#6f6f73;margin-top:1.2cqw}
+.demo .st{font-size:3.4cqw;margin-top:1.8cqw;color:#6f6f73}
+.demo .st b{color:#1b8a4a;font-weight:600}
+.demo .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;margin-top:4.4cqw}
+.demo .acts span{display:flex;flex-direction:column;align-items:center;gap:1.4cqw;padding:3cqw 0 2.6cqw;border-radius:3.6cqw;background:#f3f3f5;font-size:3cqw;font-weight:500;color:#111}
+.demo .acts svg{width:5.4cqw;height:5.4cqw;color:var(--ac)}
+.demo .lb{font-size:3.9cqw;font-weight:600;margin-top:5cqw}
+.demo .chips{display:flex;flex-wrap:nowrap;gap:2cqw;margin-top:2.4cqw;overflow:hidden}
+.demo .chips span{flex:0 0 auto;padding:2.6cqw 3.6cqw;border-radius:3cqw;border:.3cqw solid #e2e2e6;font-size:3.3cqw;font-weight:500;font-variant-numeric:tabular-nums}
+.demo .chips span:first-child{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,#fff)}
+.demo .bar{position:absolute;left:0;right:0;top:auto;bottom:0;pointer-events:none;z-index:5;display:flex;gap:2.4cqw;align-items:center;padding:3.4cqw 5cqw 7.6cqw;background:linear-gradient(rgba(255,255,255,0),#fff 22%)}
+.demo .bar .go{flex:1;height:12cqw;border-radius:99px;background:var(--ac);color:#fff;font-size:3.7cqw;font-weight:600;display:flex;align-items:center;justify-content:center;gap:2cqw}
+.demo .bar .go svg{width:4.4cqw;height:4.4cqw}
+.demo .bar .call{width:12cqw;height:12cqw;border-radius:50%;background:#f3f3f5;display:grid;place-items:center}
+.demo .bar .call svg{width:4.8cqw;height:4.8cqw}
+.demo .home{position:absolute;bottom:2cqw;left:50%;width:34%;height:1.3cqw;border-radius:9px;background:#111;transform:translateX(-50%);z-index:6}
+
+/* ---------- l'ora: la giornata che scorre ---------- */
+.ora{position:relative;height:440svh}
+.ora-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#050505}
+.ora-ph{position:absolute;inset:0;clip-path:inset(var(--cl,0%) 0 var(--cl,0%) 0)}
+.ora-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+.ora-ph img:first-child{opacity:1}
+.ora-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.1) 38%,rgba(0,0,0,.18) 62%,rgba(0,0,0,.66))}
+.ora-hinge{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(244,194,68,.6);transform:scaleX(var(--hx,0));opacity:var(--ho,0)}
+.ora-copy{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;padding:0 20px}
+.ora-copy::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,150vw);height:150%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,0));z-index:-1;pointer-events:none}
+.when{font-size:clamp(38px,6.2vw,104px);line-height:1.12;letter-spacing:-.02em;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+.when .fl{--fc:var(--yel);--r:4px;vertical-align:-.17em;margin:0 .1em;text-shadow:none}
+.ora-msg{font-size:clamp(24px,2.7vw,42px);line-height:1.2;text-shadow:0 2px 24px rgba(0,0,0,.55);margin:26px auto 0;max-width:22ch;opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform 1s var(--expo)}
+.ora-msg.on{opacity:1;transform:none}
+.loc{position:absolute;left:max(20px,4vw);bottom:clamp(58px,8.5vh,86px);font-size:14px;color:rgba(255,255,255,.85);transition:opacity .4s}
+.rail{position:absolute;left:max(20px,4vw);right:max(20px,4vw);bottom:clamp(30px,4.6vh,46px);height:9px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 1px,transparent 1px calc(100% / 24))}
+.rail::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.18)}
+.rail i{position:absolute;top:50%;left:var(--x,50%);width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 4px rgba(244,194,68,.2);transition:left 1.1s var(--expo);z-index:1}
+
+/* ---------- la saracinesca ---------- */
+.say{position:relative;height:270svh}
+.say-stage{position:sticky;top:0;height:100svh;width:min(1240px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:clamp(30px,6vw,110px)}
+.say-p{font-size:clamp(30px,3.5vw,56px);line-height:1.14;letter-spacing:-.015em}
+.say-p .w{opacity:.15;transition:opacity .35s linear}
+.say-p .w.on{opacity:1}
+.say-p .d{display:block;margin-top:.6em;color:var(--dim);font-size:.62em;line-height:1.3}
+.say-p .d .w{opacity:0;transform:translateY(10px);display:inline-block;transition:opacity .5s var(--ease),transform .7s var(--expo)}
+.say-p .d.on .w{opacity:1;transform:none}
+.shop{justify-self:center;width:min(430px,100%);position:relative}
+.sign{position:relative;margin:0 auto 18px;width:92%;padding:15px 12px 13px;text-align:center;border-radius:4px;background:radial-gradient(60% 120% at 22% -10%,rgba(255,226,160,.28),transparent 60%),radial-gradient(60% 120% at 78% -10%,rgba(255,226,160,.28),transparent 60%),linear-gradient(#173b2e,#0e2a20);box-shadow:inset 0 0 0 2px #c9a24e,inset 0 0 0 5px #0f2a20,inset 0 0 0 6px rgba(201,162,78,.45),0 18px 30px -14px rgba(0,0,0,.8)}
+.sign span{display:block;font:500 clamp(17px,1.9vw,25px)/1.15 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#e4c374;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lamp{position:absolute;top:-30px;width:34px;height:30px}
+.lamp.l{left:18%}.lamp.r{right:18%;transform:scaleX(-1)}
+.lamp::before{content:"";position:absolute;left:4px;top:0;width:22px;height:20px;border:2px solid #34312c;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.lamp::after{content:"";position:absolute;right:0;top:16px;width:16px;height:10px;background:#34312c;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);border-radius:2px}
+.win{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#111;box-shadow:0 0 0 10px #2b2621,0 0 0 11px rgba(255,255,255,.07),0 50px 90px -40px #000}
+.win img{width:100%;height:100%;object-fit:cover}
+.glow{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 70%,rgba(255,196,110,.22),transparent 70%);mix-blend-mode:screen}
+.shut{position:absolute;inset:0;transform:translateY(-100%);will-change:transform;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(255,255,255,.07) 28%,rgba(255,255,255,.12) 55%,rgba(0,0,0,.42)),repeating-linear-gradient(180deg,#9b9ea2 0,#c6c9cc 3px,#abaeb2 7px,#7f8286 11px,#56595d 12px,#8b8e92 13px)}
+.shut i{position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(#6d7074,#3e4144);box-shadow:0 8px 16px rgba(0,0,0,.5)}
+.shut i::after{content:"";position:absolute;left:50%;top:4px;width:46px;height:8px;margin-left:-23px;border-radius:4px;background:#26282a;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+
+/* ---------- prima e dopo ---------- */
+.ba{padding:clamp(110px,14vw,190px) 0 40px}
+.ba-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
+.ba-head p{color:var(--dim)}
+.ba-stage{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:52px}
+.tag{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:#d2ccc1}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#77726a}
+.tag.new::before{background:var(--yel);box-shadow:0 0 10px rgba(244,194,68,.6)}
+.ba .phone{--v:50%}
+.lay{position:absolute;inset:0}
+.fresh{z-index:1}
+.dead{z-index:3;background:#f2f2f7;color:#3c3c43;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;clip-path:inset(0 0 calc(100% - var(--v)) 0)}
+.sf-top{position:absolute;top:0;left:0;right:0;height:6%;display:flex;align-items:center;padding-left:11%;font-size:12px;font-weight:600;color:#111}
+.sf-msg{position:absolute;left:10%;right:10%;top:16%;text-align:center}
+.sf-msg svg{width:46px;height:46px;margin:0 auto 18px}
+.sf-msg b{display:block;font-size:17px;font-weight:600;color:#111;line-height:1.25}
+.sf-msg p{font-size:13px;margin-top:8px;color:#6c6c70;line-height:1.4}
+.sf-bar{position:absolute;left:4%;right:4%;bottom:5%;height:7%;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(0,0,0,.12);display:grid;place-items:center;font-size:13px;color:#111}
+.lift{position:absolute;left:0;right:0;top:var(--v);height:48px;margin-top:-24px;z-index:8;cursor:ns-resize;touch-action:none;display:grid;place-items:center;outline:none}
+.lift::before{content:"";position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;background:linear-gradient(#9a9da1,#62656a 55%,#404347);box-shadow:0 10px 18px rgba(0,0,0,.35)}
+.lift i{position:relative;width:54px;height:24px;border-radius:12px;background:#f2eee6;box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .2s var(--ease)}
+.lift i::before,.lift i::after{content:"";position:absolute;left:16px;right:16px;height:1.5px;background:#6a665f;border-radius:2px}
+.lift i::before{top:8.5px}.lift i::after{bottom:8.5px}
+.lift:focus-visible i{box-shadow:0 0 0 3px var(--yel),0 6px 18px rgba(0,0,0,.4)}
+.lift.drag i{transform:scale(1.08)}
+.ex{font-size:13px;color:var(--faint)}
+
+/* ---------- cosa ricevi: il tabellone delle partenze ---------- */
+.cosa{padding:clamp(120px,15vw,200px) 0 clamp(80px,10vw,140px)}
+.dep{list-style:none;margin-top:46px;background:#0a0908;border-radius:18px;padding:6px clamp(10px,2vw,24px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 60px 100px -60px #000;perspective:1400px}
+.dep li{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) auto;gap:clamp(14px,3vw,48px);align-items:baseline;padding:24px clamp(6px,1.4vw,16px);border-top:1px solid rgba(255,255,255,.07);transform-origin:50% 0}
+.dep li:first-child{border-top:0}
+.dep h3{font-weight:650;font-size:clamp(19px,1.9vw,27px);line-height:1.15;font-stretch:76%;text-transform:uppercase;letter-spacing:.015em}
+.dep p{color:var(--dim);max-width:50ch}
+.dep .lm{width:8px;height:8px;border-radius:50%;background:#34322d;align-self:center}
+.dep li.lit .lm{animation:lamp 1.3s steps(1) forwards}
+@keyframes lamp{0%{background:var(--yel)}20%{background:#34322d}40%{background:var(--yel)}60%{background:#34322d}80%,100%{background:var(--yel);box-shadow:0 0 12px rgba(244,194,68,.6)}}
+.dep.armed li{transform:rotateX(-92deg);opacity:0}
+.dep.armed li.in{transform:none;opacity:1;transition:transform .8s var(--expo) var(--dl,0ms),opacity .3s var(--dl,0ms)}
+
+/* ---------- lavori: le stampe in fila ---------- */
+.lav{position:relative;height:330svh}
+.lav-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 70% 40%,#1a1814,#0f0e0c 70%)}
+.lav-stage h2{position:absolute;left:max(20px,4vw);top:clamp(84px,13vh,130px);z-index:6}
+.hang{position:absolute;inset:0}
+.pr{--pw:min(54vw,780px);--o:1;position:absolute;left:50%;top:50%;width:var(--pw);aspect-ratio:16/10;margin:calc(var(--pw) * -.3125) 0 0 calc(var(--pw) * -.5);transform-style:preserve-3d;will-change:transform}
+.pr .cv{position:absolute;inset:0;overflow:hidden;background:#151412;opacity:var(--o);box-shadow:0 40px 70px -34px rgba(0,0,0,.85)}
+.pr .cv img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pr::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;opacity:var(--o);background:linear-gradient(#f3eadb,#d8c9ad);transform-origin:50% 0;transform:rotateX(-90deg)}
+.pr::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:16px;opacity:var(--o);background:linear-gradient(90deg,#d6c7aa,#b9a98a);transform-origin:0 50%;transform:rotateY(90deg)}
+.caps{position:absolute;left:max(20px,4vw);bottom:clamp(44px,9vh,96px);width:min(420px,calc(100% - 40px));height:210px;z-index:6}
+.cap{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(16px);transition:opacity .45s var(--ease),transform .8s var(--expo);pointer-events:none}
+.cap.on{opacity:1;transform:none;pointer-events:auto}
+.cap h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.2vw,50px);line-height:1.04;letter-spacing:-.015em}
+.cap p{color:#d2ccc1;margin-top:12px}
+.cap a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.count{position:absolute;right:max(20px,4vw);bottom:clamp(44px,9vh,96px);z-index:6;display:flex;gap:8px}
+.count i{width:26px;height:2px;background:rgba(242,238,230,.2);transition:background-color .4s}
+.count i.on{background:var(--yel)}
+
+/* ---------- come lavoro ---------- */
+.how{padding:clamp(120px,15vw,200px) 0 clamp(90px,11vw,150px)}
+.steps{--gap:clamp(24px,4vw,64px);display:grid;grid-template-columns:1fr 1.45fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;column-gap:var(--gap);margin-top:60px}
+.step{display:contents}
+.num{position:relative;grid-row:1;align-self:end;display:flex;align-items:flex-end;gap:14px;padding-bottom:22px}
+.num .fl{--w:58px;--h:84px;--g:5px;--r:5px}
+.num.lg .fl{--w:86px;--h:124px;--g:6px;--fc:var(--yel)}
+.num em{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--dim);padding-bottom:4px}
+.num::after{content:"";position:absolute;left:0;right:calc(-1 * var(--gap));bottom:0;height:1px;background:rgba(242,238,230,.28);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s linear calc(var(--i) * 1s)}
+.step:last-child .num::after{right:0}
+.steps.in .num::after{transform:scaleX(1)}
+.st-txt{grid-row:2;padding-top:24px}
+.st-txt h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.st-txt p{color:var(--dim);margin-top:10px;max-width:34ch}
+
+/* ---------- chi sono ---------- */
+.chi{padding:clamp(100px,12vw,170px) 0}
+.chi-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(36px,7vw,120px);align-items:center}
+.chi-pic{perspective:1200px}
+.chi .pr{--pw:100%;position:relative;left:auto;top:auto;margin:0;width:100%;aspect-ratio:1;transform:rotateY(var(--ry,-16deg)) rotateX(2deg);transform-style:preserve-3d}
+.chi .pr .cv img{object-position:center}
+.chi .lead{font-size:19px;color:#d2ccc1;margin-top:24px;max-width:44ch}
+.facts{list-style:none;margin-top:34px;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.facts span{color:var(--dim)}
+
+/* ---------- domande ---------- */
+.faq{padding:clamp(80px,10vw,140px) 0 clamp(120px,14vw,190px)}
+.qs{margin-top:40px;border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;text-align:left;font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);line-height:1.2}
+.q button i{position:relative;flex:0 0 auto;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(242,238,230,.22)}
+.q button i::before,.q button i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:currentColor;transition:transform .4s var(--ease)}
+.q button i::after{transform:rotate(90deg)}
+.q.open button i::after{transform:rotate(0)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--expo)}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{color:var(--dim);padding:0 0 26px;max-width:60ch;font-size:17px}
+
+/* ---------- piè di pagina ---------- */
+.foot{position:relative;overflow:hidden;isolation:isolate;padding:clamp(130px,16vw,210px) 0 28px;background:#0f0e0c}
+.ring{position:absolute;inset:0;z-index:-2;perspective:var(--pp,640px);pointer-events:none;opacity:.8}
+.wall{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;animation:spin 150s linear infinite;animation-play-state:paused}
+.foot.vis .wall{animation-play-state:running}
+@keyframes spin{to{transform:rotateY(-360deg)}}
+.tl{position:absolute;width:var(--tw);height:calc(var(--tw) * .66);margin:calc(var(--tw) * -.33) 0 0 calc(var(--tw) * -.5);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.tl img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+.foot::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 44%,rgba(6,6,5,.55),rgba(6,6,5,.92) 72%),linear-gradient(180deg,#0f0e0c,rgba(6,6,5,0) 22%,rgba(6,6,5,0) 70%,#060605)}
+.fboard{display:flex;flex-direction:column;align-items:center;gap:var(--g,5px)}
+.fboard .fl{--w:var(--fw,52px);--h:var(--fh,74px);--g:var(--fg,5px);--r:4px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.7fr);gap:40px;margin-top:clamp(70px,9vw,120px);align-items:start}
+.foot h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,48px);line-height:1.08;letter-spacing:-.015em;max-width:16ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.ghost{height:50px;display:inline-flex;align-items:center;padding:0 22px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(242,238,230,.25);font-weight:500}
+.col{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.col span{color:var(--dim);margin-bottom:4px}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(70px,9vw,110px);padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+
+/* bottone che resta */
+.dock{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:55;transform:translate(-50%,160%);transition:transform .6s var(--expo)}
+.dock.on{transform:translate(-50%,0)}
+.dock .pill{box-shadow:0 18px 40px -12px rgba(0,0,0,.7)}
+
+/* ---------- telefono ---------- */
+@media (max-width:900px){
+  .hn{padding:84px 0 48px;min-height:0}
+  .hn-grid{grid-template-columns:1fr;gap:44px}
+  .hn h1{margin-top:28px}
+  .hn-phone{justify-self:center}
+  .hn-copy .pill{display:none}
+  .hn-send-m{display:block}
+  .phone{height:min(600px,74svh)}
+  .say-stage{grid-template-columns:1fr;align-content:center;gap:34px}
+  .shop{width:min(300px,74vw);order:-1}
+  .win{aspect-ratio:1/1}
+  .say-p{font-size:clamp(27px,7.4vw,40px)}
+  .dep li{grid-template-columns:1fr auto;gap:8px 14px;padding:20px 6px}
+  .dep p{grid-column:1/-1;grid-row:2}
+  .dep .lm{grid-column:2;grid-row:1}
+  .pr{--pw:80vw}
+  .caps{bottom:clamp(96px,13vh,120px);height:190px}
+  .count{top:clamp(98px,15vh,140px);bottom:auto}
+  .steps{display:block;margin-top:44px}
+  .step{display:block;margin-bottom:46px}
+  .num{padding-bottom:16px}
+  .num::after{right:0;transition-delay:.1s}
+  .num .fl{--w:46px;--h:66px}
+  .num.lg .fl{--w:62px;--h:90px}
+  .st-txt{padding-top:18px}
+  .chi-grid{grid-template-columns:1fr}
+  .chi-pic{width:min(340px,82vw)}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:34px 20px}
+  .foot-grid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:420px){
+  .facts li{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
+  .ora,.say,.lav{height:auto}
+  .ora-stage,.say-stage,.lav-stage{position:relative}
+  .say-stage{height:auto;padding:110px 0}
+  .lav-stage{height:auto;padding:110px 0 90px;perspective:none}
+  .lav-stage h2{position:static;margin:0 max(20px,4vw)}
+  .hang{position:static;display:grid;gap:26px;padding:40px max(20px,4vw) 0}
+  .pr{position:relative;left:auto;top:auto;margin:0;--pw:100%;transform:none!important}
+  .pr::before,.pr::after{display:none}
+  .caps{position:static;height:auto;margin:30px max(20px,4vw) 0;width:auto}
+  .cap{position:static;opacity:1;transform:none;margin-bottom:22px;pointer-events:auto}
+  .count{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark chip-glass" href="#">Giuseppe Zuccaro</a>
+  <div class="bar-r">
+    <span class="clock chip-glass" aria-hidden="true"><span class="fl" id="clk"></span></span>
+    <button class="menu-btn chip-glass" id="menuBtn" aria-expanded="false" aria-controls="panel"><span id="menuLbl">Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+<div class="panel" id="panel">
+  <nav aria-label="Sezioni">
+    <a href="#prima">Prima e dopo</a><a href="#cosa">Cosa ricevi</a><a href="#lavori">Lavori</a><a href="#come">Come lavoro</a><a href="#chi">Chi sono</a>
+  </nav>
+  <a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+</div>
+
+<main>
+  <section class="hn" id="hn" aria-labelledby="hn-t">
+    <div class="wrap hn-grid">
+      <div class="hn-copy">
+        <div class="board" id="board" aria-hidden="true">
+          <div class="brow s"><span class="fl" id="bCity"></span><span class="fl tm" id="bTime"></span></div>
+          <div class="brow n"><span class="fl" id="bN1"></span></div>
+          <div class="brow n"><span class="fl" id="bN2"></span></div>
+          <div class="brow s"><span class="fl" id="bType"></span><i class="blamp" id="bLamp"></i></div>
+        </div>
+        <h1 class="serif" id="hn-t">Guarda il sito della tua attività prima di decidere.</h1>
+        <p class="hn-say rv" style="--d:700ms">Siti web per le attività della Versilia, online in 10 giorni lavorativi.</p>
+        <div class="rv" style="--d:850ms">
+          <label class="hn-lbl" for="hnName">Come si chiama la tua attività?</label>
+          <input id="hnName" type="text" maxlength="36" autocomplete="organization" placeholder="Trattoria da Mario">
+          <div class="chips" role="radiogroup" aria-label="Tipo di attività" id="hnChips">
+            <button class="chip" type="button" role="radio" aria-checked="true" data-t="ristorante">Ristorante</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-t="bagno">Bagno</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-t="bnb">B&amp;B</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-t="officina">Officina</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-t="salone">Parrucchiere</button>
+          </div>
+          <a class="pill" id="hnSend" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Mandami questo sito su WhatsApp <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+      <div class="hn-phone"><div class="phone"><div class="screen"><div class="island"></div><div class="demo-host" id="hnDemo" data-demo="ristorante"></div></div></div><div class="hn-send-m"><a class="pill" id="hnSend2" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Mandami questo sito su WhatsApp</a></div></div>
+    </div>
+  </section>
+
+  <section class="ora" id="ora" aria-labelledby="when">
+    <div class="ora-stage">
+      <div class="ora-ph" id="oraPh" aria-hidden="true"></div>
+      <div class="ora-hinge" id="hinge" aria-hidden="true"></div>
+      <div class="ora-copy">
+        <h2 class="serif when" id="when"><span class="sr" id="whenSr">Sono le 12:00 a Viareggio.</span><span aria-hidden="true">Sono le <span class="fl" id="whenFl"></span> a Viareggio.</span></h2>
+        <p class="serif ora-msg" id="oraMsg">Chi ti cerca adesso deve trovarti aperto.</p>
+      </div>
+      <p class="loc" id="loc">Viareggio</p>
+      <div class="rail" aria-hidden="true"><i id="railDot"></i></div>
+    </div>
+  </section>
+
+  <section class="say" id="say" aria-label="Il problema">
+    <div class="say-stage">
+      <p class="serif say-p" id="sayp">Un sito che non si apre è una saracinesca abbassata con la tua insegna sopra. <span class="d">Succede quando il dominio scade e nessuno se ne accorge.</span></p>
+      <div class="shop" aria-hidden="true">
+        <div class="sign"><i class="lamp l"></i><i class="lamp r"></i><span id="signTxt">La tua trattoria</span></div>
+        <div class="win"><img src="../../prototipo/img/foto/porta-1200.webp" alt="" loading="lazy"><div class="glow" id="glow"></div><div class="shut" id="shut"><i></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ba wrap" id="prima" aria-labelledby="ba-t">
+    <div class="ba-head">
+      <h2 class="h2 serif" id="ba-t">Prima e dopo. <span class="dim">Sul telefono di chi ti cerca.</span></h2>
+      <p>Trascina la linea per confrontare.</p>
+    </div>
+    <div class="ba-stage">
+      <span class="tag">Oggi</span>
+      <div class="phone" id="phone">
+        <div class="screen" id="baScreen">
+          <div class="island"></div>
+          <div class="lay fresh"><div class="demo-host" data-demo="bagno"></div></div>
+          <div class="lay dead" aria-hidden="true">
+            <div class="sf-top">9:41</div>
+            <div class="sf-msg"><svg viewBox="0 0 64 64" fill="none" stroke="#8e8e93" stroke-width="2.4"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c7 7 10 15 10 24s-3 17-10 24c-7-7-10-15-10-24s3-17 10-24z"/></svg><b>Safari non può aprire la pagina</b><p>Il server di iltuobagno.it non risponde.</p></div>
+            <div class="sf-bar"><span>iltuobagno.it</span></div>
+          </div>
+          <div class="lift" id="lift" role="slider" tabindex="0" aria-label="Confronta il sito di oggi con il sito nuovo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+        </div>
+      </div>
+      <span class="tag new">Il sito nuovo</span>
+      <p class="ex">Esempio con un nome di fantasia.</p>
+    </div>
+  </section>
+
+  <section class="cosa" id="cosa" aria-labelledby="cosa-t">
+    <div class="wrap">
+      <h2 class="h2 serif" id="cosa-t">Cosa ricevi.</h2>
+      <ul class="dep" id="dep">
+        <li><h3>Un sito fatto per il telefono</h3><p>Da tre a cinque pagine: chi siete, cosa offrite, orari, foto, dove trovarvi.</p><i class="lm" aria-hidden="true"></i></li>
+        <li><h3>WhatsApp e chiamata a un tocco</h3><p>Sempre in fondo allo schermo, con le indicazioni per arrivare.</p><i class="lm" aria-hidden="true"></i></li>
+        <li><h3>Il dominio intestato a te</h3><p>Se il vecchio è libero lo recupero. Il primo anno è compreso, poi si rinnova da solo: circa 10-15 euro l'anno.</p><i class="lm" aria-hidden="true"></i></li>
+        <li><h3>Google, Facebook e Instagram in ordine</h3><p>Sistemo il profilo Google e aggiorno il link ovunque.</p><i class="lm" aria-hidden="true"></i></li>
+        <li><h3>Il QR per la vetrina</h3><p>Chi passa davanti, anche a serranda abbassata, apre il sito con la fotocamera.</p><i class="lm" aria-hidden="true"></i></li>
+        <li><h3>Nessun canone</h3><p>Hosting gratuito e intestato a te. Il sito resta online anche senza di me.</p><i class="lm" aria-hidden="true"></i></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lav" id="lavori" aria-labelledby="lav-t">
+    <div class="lav-stage">
+      <h2 class="h2 serif" id="lav-t">Lavori.</h2>
+      <div class="hang" id="hang">
+        <figure class="pr"><div class="cv"><img src="../../prototipo/img/korteno-d.webp" width="1440" height="900" alt="Home di korteno.pl" loading="lazy"></div></figure>
+        <figure class="pr"><div class="cv"><img src="../../prototipo/img/suppor-d.webp" width="1440" height="900" alt="Home del sito di Alessandra Suppor Studio" loading="lazy"></div></figure>
+        <figure class="pr"><div class="cv"><img src="../../prototipo/img/vocario-d.webp" width="1440" height="900" alt="Home di vocario.ai" loading="lazy"></div></figure>
+      </div>
+      <div class="caps">
+        <article class="cap on"><h3>Korteno</h3><p>Varsavia. Prenotazioni e pagamenti online per una scuola di tennis, con la gestione dal telefono per l'allenatore. <a href="https://korteno.pl/it" target="_blank" rel="noopener">korteno.pl</a></p></article>
+        <article class="cap"><h3>Alessandra Suppor Studio</h3><p>Palermo. Il sito di uno studio di trucco permanente, con i lavori, le recensioni e le richieste su WhatsApp. In uscita.</p></article>
+        <article class="cap"><h3>Vocario</h3><p>Un'assistente vocale per agenzie immobiliari: risponde alle richieste e manda all'agente un riepilogo. In prova pubblica. <a href="https://vocario.ai/" target="_blank" rel="noopener">vocario.ai</a></p></article>
+      </div>
+      <div class="count" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="how" id="come" aria-labelledby="come-t">
+    <div class="wrap">
+      <h2 class="h2 serif" id="come-t">Come lavoro.</h2>
+      <div class="steps" id="steps">
+        <div class="step" style="--i:0"><div class="num" data-n="20"><span class="fl" aria-hidden="true"></span><span class="sr">20</span><em>minuti</em></div><div class="st-txt"><h3>Il primo incontro</h3><p>Ci vediamo nel tuo locale. Mi racconti cosa fai e mi passi le foto che hai già.</p></div></div>
+        <div class="step" style="--i:1"><div class="num lg" data-n="10"><span class="fl" aria-hidden="true"></span><span class="sr">10</span><em>giorni</em></div><div class="st-txt"><h3>Il sito online</h3><p>Lavorativi, da quando ho testi e foto. Metà all'inizio, metà a sito online. Se tardo, ti restituisco l'acconto.</p></div></div>
+        <div class="step" style="--i:2"><div class="num" data-n="30"><span class="fl" aria-hidden="true"></span><span class="sr">30</span><em>giorni</em></div><div class="st-txt"><h3>I ritocchi</h3><p>Compresi dopo la consegna. Poi ogni modifica ha un prezzo detto prima.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chi" id="chi" aria-labelledby="chi-t">
+    <div class="wrap chi-grid">
+      <div class="chi-pic"><figure class="pr" id="chiPr"><div class="cv"><img src="../../prototipo/img/giuseppe.webp" width="512" height="512" alt="Giuseppe Zuccaro" loading="lazy"></div></figure></div>
+      <div>
+        <h2 class="h2 serif" id="chi-t">Sono Giuseppe. <span class="dim">I siti li faccio io, dall'inizio alla fine.</span></h2>
+        <p class="lead">Vengo nel tuo locale, scriviamo i testi insieme e ti consegno il sito. Per qualsiasi cosa, scrivi a me.</p>
+        <ul class="facts">
+          <li><span>Titolo</span>Ingegnere gestionale, iscritto all'Ordine degli Ingegneri di Palermo</li>
+          <li><span>Studi</span>Doppia laurea magistrale tra Palermo e Lisbona</li>
+          <li><span>Lavoro</span>Sviluppo di nuovi prodotti</li>
+          <li><span>Zona</span>Viareggio, Torre del Lago, Lido di Camaiore, Massarosa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq wrap" aria-labelledby="dom-t">
+    <h2 class="h2 serif" id="dom-t">Domande.</h2>
+    <div class="qs">
+      <div class="q"><button type="button" aria-expanded="false">Quanto costa?<i aria-hidden="true"></i></button><div class="a"><div><p>Dipende da cosa ti serve. Te lo dico di persona, prima di cominciare.</p></div></div></div>
+      <div class="q"><button type="button" aria-expanded="false">Avevo già un dominio: lo perdo?<i aria-hidden="true"></i></button><div class="a"><div><p>Se è libero lo recupero e resta tuo. Altrimenti ne scegliamo uno nuovo e aggiorno i link su Google e sui social.</p></div></div></div>
+      <div class="q"><button type="button" aria-expanded="false">Si può avere anche in inglese?<i aria-hidden="true"></i></button><div class="a"><div><p>Sì, per i turisti si aggiunge la versione in inglese.</p></div></div></div>
+      <div class="q"><button type="button" aria-expanded="false">Le foto chi le fa?<i aria-hidden="true"></i></button><div class="a"><div><p>Si parte da quelle che hai già. Per foto nuove ti presento un fotografo, con il costo detto prima.</p></div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot" aria-labelledby="ft">
+  <div class="ring" id="ring" aria-hidden="true"><div class="wall" id="wall"></div></div>
+  <div class="wrap">
+    <p class="sr">Passo a trovarti</p>
+    <div class="fboard" id="fboard" aria-hidden="true"></div>
+    <div class="foot-grid">
+      <div>
+        <h3 id="ft">Scrivimi due righe e fissiamo un giorno.</h3>
+        <div class="cta"><a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="ghost" href="tel:+393928125451">392 812 5451</a></div>
+      </div>
+      <div class="col"><span>Contatti</span><a href="https://wa.me/393928125451">WhatsApp</a><a href="tel:+393928125451">Telefono</a><a href="mailto:giuseppezuccaro21@gmail.com">Email</a></div>
+      <div class="col"><span>Pagina</span><a href="#prima">Prima e dopo</a><a href="#cosa">Cosa ricevi</a><a href="#lavori">Lavori</a><a href="#chi">Chi sono</a></div>
+    </div>
+    <div class="legal"><span>Giuseppe Zuccaro, siti web per le attività della Versilia</span><span>Foto della Versilia da Unsplash</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp</a></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+  const $ = id => document.getElementById(id);
+  const F = '../../prototipo/img/foto/';
+  // solo le misure che esistono per tutte le foto della giornata
+  const set3 = n => [1600, 2400].map(w => `${F}${n}-${w}.webp ${w}w`).join(', ');
+  const up = s => s.toLocaleUpperCase('it-IT');
+  const fmt = o => new Intl.DateTimeFormat('it-IT', Object.assign({ timeZone: 'Europe/Rome', hourCycle: 'h23' }, o)).format(new Date());
+  const nowHM = () => fmt({ hour: '2-digit', minute: '2-digit' });
+
+  // siti d'esempio dentro i telefoni (nomi di fantasia, dichiarati nella pagina)
+  const DEMO = {
+    ristorante: { ac: '#8f2d1f', img: 'esempio-ristorante-700', name: 'La tua trattoria', meta: 'Trattoria, Viareggio', st: ['Aperto ora', 'chiude alle 22:30'], lb: 'Prenota per stasera', chips: ['19:30', '20:00', '20:30', '21:00', '21:30'], go: 'Prenota su WhatsApp' },
+    bagno: { ac: '#0b5d8c', img: 'bagno-ombrelloni-700', name: 'Il tuo bagno', meta: 'Stabilimento balneare, Viareggio', st: ['Aperto ora', 'fino alle 19:30'], lb: 'Ombrellone', chips: ['Giornata', 'Settimana', 'Mese', 'Stagione'], go: 'Chiedi un ombrellone' },
+    bnb: { ac: '#2f5d50', img: 'esempio-bnb-700', name: 'Il tuo B&B', meta: 'B&B a cinque minuti dal mare', st: ['Check-in', 'dalle 14:00'], lb: 'Le tue date', chips: ['12-14 giugno', '2 ospiti', 'Colazione'], go: 'Chiedi disponibilità' },
+    officina: { ac: '#2b2f36', img: 'esempio-officina-700', name: 'La tua officina', meta: 'Officina, Versilia', st: ['Aperto ora', 'chiude alle 18:30'], lb: 'Di cosa hai bisogno', chips: ['Tagliando', 'Gomme', 'Revisione', 'Clima'], go: 'Chiedi un preventivo' },
+    salone: { ac: '#5b3427', img: 'esempio-salone-700', name: 'Il tuo salone', meta: 'Parrucchiere, Lido di Camaiore', st: ['Aperto ora', 'chiude alle 19:00'], lb: 'Prenota oggi', chips: ['10:30', '11:15', '15:00', '16:30'], go: 'Prenota su WhatsApp' }
+  };
+  const ICON = {
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.2 18.6z"/></svg>',
+    route: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+    bars: '<svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>',
+    batt: '<svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.5" stroke="#fff" opacity=".5"/><rect x="2.5" y="2.5" width="17" height="7" rx="2" fill="#fff"/><rect x="25" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".5"/></svg>'
+  };
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const initial = n => { const w = n.split(/\s+/).filter(x => !/^(il|la|lo|i|le|gli|l'|tua|tuo|da|di|del|della)$/i.test(x)); return ((w[0] || n)[0] || 'A').toUpperCase(); };
+  function demo(host, type, name) {
+    const d = DEMO[type] || DEMO.bagno, nm = name || d.name;
+    host.innerHTML = `<div class="demo" style="--ac:${d.ac}" aria-hidden="true">
+      <div class="sb"><span>9:41</span><span>${ICON.bars}${ICON.batt}</span></div>
+      <div class="ph"><img src="${F}${d.img}.webp" alt=""><div class="nav"><span class="mono">${initial(nm)}</span><span class="lang">Menu</span></div><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+      <div class="sheet"><div class="nm">${esc(nm)}</div><div class="mt">${d.meta}</div><div class="st"><b>${d.st[0]}</b>, ${d.st[1]}</div>
+        <div class="acts"><span>${ICON.phone}Chiama</span><span>${ICON.chat}WhatsApp</span><span>${ICON.route}Indicazioni</span></div>
+        <div class="lb">${d.lb}</div><div class="chips">${d.chips.map(c => `<span>${c}</span>`).join('')}</div></div>
+      <div class="bar"><span class="go">${ICON.cal}${d.go}</span><span class="call">${ICON.phone}</span></div>
+      <div class="home"></div></div>`;
+  }
+  document.querySelectorAll('[data-demo]').forEach(h => demo(h, h.dataset.demo));
+
+  // ---------- palette: ogni casella gira come su un tabellone di stazione ----------
+  const DRUM = " ABCDEFGHIJKLMNOPQRSTUVWXYZÀÈÉÌÒÙ0123456789&'.,-:";
+  const DIG = '0123456789';
+  const FLIP = 86;
+  const CELL = '<span class="c"><span class="h t"><b> </b></span><span class="h b"><b> </b></span><span class="h ft"><b></b></span><span class="h fb"><b></b></span></span>';
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  class Cell {
+    constructor(el) {
+      const h = el.children; this.T = h[0].firstChild; this.B = h[1].firstChild; this.FT = h[2]; this.FB = h[3];
+      this.cur = ' '; this.target = ' '; this.busy = false;
+    }
+    set(ch) { this.cur = this.target = ch; this.T.textContent = this.B.textContent = ch; }
+    async to(ch, delay = 0, digits = false) {
+      this.target = ch;
+      if (reduce) { this.set(ch); return; }
+      if (this.busy || ch === this.cur) return;
+      this.busy = true;
+      if (delay) await wait(delay);
+      const pool = digits ? DIG : DRUM;
+      let n = 2 + Math.floor(Math.random() * 4);
+      while (this.cur !== this.target) {
+        let next = this.target;
+        if (n-- > 0) { next = pool[Math.floor(Math.random() * pool.length)]; if (next === this.cur || next === this.target) continue; }
+        await this.flip(next);
+      }
+      this.busy = false;
+    }
+    flip(next) {
+      const cur = this.cur, ft = this.FT, fb = this.FB;
+      this.T.textContent = next; this.B.textContent = cur; ft.firstChild.textContent = cur; fb.firstChild.textContent = next;
+      ft.style.visibility = fb.style.visibility = 'visible';
+      const a = ft.animate([{ transform: 'rotateX(0deg)', filter: 'brightness(1)' }, { transform: 'rotateX(-90deg)', filter: 'brightness(.5)' }], { duration: FLIP / 2, easing: 'cubic-bezier(.55,0,.9,.4)', fill: 'forwards' });
+      const b = fb.animate([{ transform: 'rotateX(90deg)', filter: 'brightness(1.7)' }, { transform: 'rotateX(0deg)', filter: 'brightness(1)' }], { duration: FLIP / 2, delay: FLIP / 2, easing: 'cubic-bezier(.1,.6,.45,1)', fill: 'forwards' });
+      return b.finished.catch(() => {}).then(() => { this.B.textContent = next; this.cur = next; ft.style.visibility = fb.style.visibility = 'hidden'; a.cancel(); b.cancel(); });
+    }
+  }
+  const row = (el, n) => { el.innerHTML = CELL.repeat(n); return [...el.children].map(c => new Cell(c)); };
+  const show = (cells, str, o = {}) => { const s = (str || '').padEnd(cells.length, ' ').slice(0, cells.length); cells.forEach((c, i) => o.instant ? c.set(s[i]) : c.to(s[i], (o.delay || 0) + i * (o.stagger ?? 26), o.digits)); };
+  const wrapLines = (t, cols, max) => {
+    const out = ['']; t.split(/\s+/).filter(Boolean).forEach(w => {
+      w = w.slice(0, cols); const k = out.length - 1;
+      if (!out[k]) out[k] = w; else if ((out[k] + ' ' + w).length <= cols) out[k] += ' ' + w; else out.push(w);
+    });
+    while (out.length < max) out.push('');
+    return out.slice(0, max);
+  };
+
+  // orologio nella barra
+  const clk = row($('clk'), 5); show(clk, nowHM(), { instant: true });
+
+  // ---------- apertura: il tabellone scrive il nome dell'attività ----------
+  const hn = $('hn'), board = $('board'), input = $('hnName'), host = $('hnDemo'), send = $('hnSend'), chips = [...document.querySelectorAll('#hnChips .chip')];
+  let type = 'ristorante', B = {}, started = false;
+  const label = () => chips.find(c => c.dataset.t === type).textContent;
+  const nameNow = () => input.value.trim() || DEMO[type].name;
+  function buildBoard() {
+    const cs = getComputedStyle(board), W = board.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const g = W > 520 ? 4 : 3, target = W > 520 ? 36 : 24;
+    const cols = clamp(Math.floor((W + g) / (target + g)), 11, 18);
+    const cw = (W - (cols - 1) * g) / cols, sw = Math.min(cw * .62, (W - 16 * g) / 15);
+    board.style.setProperty('--g', g + 'px');
+    board.style.setProperty('--cw', cw.toFixed(2) + 'px'); board.style.setProperty('--ch', (cw * 1.4).toFixed(2) + 'px');
+    board.style.setProperty('--sw', sw.toFixed(2) + 'px'); board.style.setProperty('--sh', (sw * 1.42).toFixed(2) + 'px');
+    B = { cols, city: row($('bCity'), 9), time: row($('bTime'), 5), n1: row($('bN1'), cols), n2: row($('bN2'), cols), type: row($('bType'), 12) };
+  }
+  const lamp = $('bLamp'); let lampT;
+  const blink = () => { lamp.classList.add('on'); clearTimeout(lampT); lampT = setTimeout(() => lamp.classList.remove('on'), 160); };
+  function paintName(o = {}) {
+    const [l1, l2] = wrapLines(up(nameNow()), B.cols, 2);
+    show(B.n1, l1, { stagger: 20, ...o }); show(B.n2, l2, { stagger: 20, ...o, delay: (o.delay || 0) + 90 });
+  }
+  function paintAll(instant) {
+    show(B.city, 'VIAREGGIO', { instant, delay: 0 });
+    show(B.time, nowHM(), { instant, delay: 160, digits: true });
+    paintName({ instant, delay: 260 });
+    show(B.type, up(label()), { instant, delay: 520 });
+  }
+  buildBoard();
+  const sign = $('signTxt');
+  const update = () => {
+    const n = input.value.trim();
+    const nm = host.querySelector('.nm'); if (nm) nm.textContent = n || DEMO[type].name;
+    const mo = host.querySelector('.mono'); if (mo) mo.textContent = initial(n || DEMO[type].name);
+    sign.textContent = n || DEMO[type].name;
+    send.href = $('hnSend2').href = 'https://wa.me/393928125451?text=' + encodeURIComponent(`Ciao Giuseppe, vorrei un sito come questo per ${n || 'la mia attività'} (${label().toLowerCase()}).`);
+  };
+  let typeT;
+  input.addEventListener('input', () => { update(); clearTimeout(typeT); typeT = setTimeout(() => { if (started) { paintName(); blink(); } }, 70); });
+  chips.forEach(c => c.addEventListener('click', () => {
+    if (c.dataset.t === type) return;
+    type = c.dataset.t; chips.forEach(x => x.setAttribute('aria-checked', x === c ? 'true' : 'false'));
+    const old = host.querySelector('.demo');
+    const swap = () => { demo(host, type, input.value.trim()); update(); };
+    if (old && !reduce) { old.classList.add('swap'); setTimeout(swap, 220); } else swap();
+    if (started) { show(B.type, up(label()), { stagger: 22 }); if (!input.value.trim()) paintName({ delay: 60 }); blink(); }
+  }));
+  update();
+  // il titolo entra parola per parola
+  const h1 = $('hn-t'), words = h1.textContent.trim().split(/\s+/);
+  h1.innerHTML = words.map((w, i) => `<span class="wd"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  const go = () => { if (started) return; started = true; hn.classList.add('go'); setTimeout(() => paintAll(false), 120); };
+  if (reduce) { started = true; hn.classList.add('go'); paintAll(true); }
+  else Promise.race([document.fonts.ready, wait(900)]).then(() => requestAnimationFrame(go));
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) < 2) return; lastW = innerWidth; buildBoard(); if (started) paintAll(true); sizeWhen(); buildFoot(true); if (ringOn) buildRing(); });
+
+  // ---------- l'ora: la giornata a Viareggio scorre con lo scroll ----------
+  const SL = [
+    { k: 'bagno-ombrelloni', t: '08:30', loc: 'Un bagno a Viareggio' },
+    { k: 'viareggio-spiaggia-apuane', t: '13:00', loc: 'Viareggio' },
+    { k: 'pontile-tramonto', t: '19:40', loc: 'Lido di Camaiore' },
+    { k: 'versilia-notte', t: '23:15', loc: 'La Versilia di notte' }
+  ];
+  const Hn = +fmt({ hour: '2-digit' });
+  const ni = Hn >= 6 && Hn < 10 ? 0 : Hn >= 10 && Hn < 17 ? 1 : Hn >= 17 && Hn < 20 ? 2 : 3;
+  const seq = [0, 1, 2, 3].map(j => SL[(ni + j) % 4]);
+  const oraPh = $('oraPh');
+  oraPh.innerHTML = seq.map((s, j) => `<img src="${F}${s.k}-1600.webp" srcset="${set3(s.k)}" sizes="100vw" alt="" decoding="async">`).join('');
+  const layers = [...oraPh.children];
+  // a notte la prima foto è già la Versilia dall'alto: le altre seguono l'ordine della giornata
+  const ora = $('ora'), whenFl = $('whenFl'), whenSr = $('whenSr'), whenH = $('when'), msg = $('oraMsg'), loc = $('loc'), railDot = $('railDot'), hinge = $('hinge');
+  const wcells = row(whenFl, 5);
+  function sizeWhen() { const fs = parseFloat(getComputedStyle(whenH).fontSize); whenFl.style.setProperty('--h', (fs * 1.02).toFixed(1) + 'px'); whenFl.style.setProperty('--w', (fs * .6).toFixed(1) + 'px'); whenFl.style.setProperty('--g', Math.max(2, fs * .05).toFixed(1) + 'px'); }
+  sizeWhen();
+  const toHour = t => { const [h, m] = t.split(':').map(Number); return h + m / 60; };
+  let beat = -1;
+  function setBeat(b, instant) {
+    if (b === beat) return; beat = b;
+    const s = seq[b === 4 ? 0 : b];
+    const t = b === 0 || b === 4 ? nowHM() : s.t;
+    show(wcells, t, { digits: true, stagger: 45, instant });
+    whenSr.textContent = `Sono le ${t} a Viareggio.`;
+    loc.textContent = s.loc;
+    railDot.style.setProperty('--x', (toHour(t) / 24 * 100).toFixed(2) + '%');
+    msg.classList.toggle('on', b === 4);
+  }
+  setBeat(0, true);
+  const S = [0, .17, .37, .57, .77];
+  function oraFrame() {
+    const r = ora.getBoundingClientRect(), vh = innerHeight;
+    if (r.bottom < -vh || r.top > vh * 1.5) return;
+    if (reduce) { setBeat(4, true); return; }
+    // ingresso: la foto si apre dalla linea di mezzo, come una paletta
+    const q = clamp((vh - r.top) / vh), e = ease(clamp((q - .15) / .85));
+    oraPh.style.setProperty('--cl', ((1 - e) * 50).toFixed(2) + '%');
+    hinge.style.setProperty('--hx', clamp(q * 2.2).toFixed(3)); hinge.style.setProperty('--ho', (q < .98 ? 1 - e * e : 0).toFixed(3));
+    const P = clamp(-r.top / (r.height - vh));
+    const upv = s => smooth((P - (s - .05)) / .1);
+    const op = [1, upv(S[1]) * (1 - upv(S[2] + .07)), upv(S[2]) * (1 - upv(S[3] + .07)), upv(S[3]) * (1 - upv(S[4]))];
+    layers.forEach((im, i) => {
+      im.style.opacity = op[i].toFixed(3);
+      const k = i === 0 ? clamp(P / .2) : clamp((P - S[i] + .05) / .32);
+      im.style.transform = `scale(${(1.1 - .1 * ease(k)).toFixed(4)})`;
+    });
+    setBeat(P < S[1] ? 0 : P < S[2] ? 1 : P < S[3] ? 2 : P < S[4] ? 3 : 4);
+  }
+
+  // ---------- la saracinesca scende mentre si legge ----------
+  const sayp = $('sayp'), say = $('say'), shut = $('shut'), glow = $('glow');
+  {
+    const dimSpan = sayp.querySelector('.d'), first = sayp.firstChild.textContent, full = sayp.textContent.replace(/\s+/g, ' ').trim();
+    const wrap = t => t.trim().split(/\s+/).map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+    sayp.innerHTML = wrap(first) + ' <span class="d">' + wrap(dimSpan.textContent) + '</span>';
+    sayp.setAttribute('aria-label', full);
+    [...sayp.querySelectorAll('.d .w')].forEach((w, i) => w.style.transitionDelay = (i * 40) + 'ms');
+  }
+  const sw = [...sayp.querySelectorAll(':scope > .w')], sd = sayp.querySelector('.d');
+  function sayFrame() {
+    const r = say.getBoundingClientRect(), vh = innerHeight;
+    if (r.bottom < -vh || r.top > vh * 1.5) return;
+    if (reduce) { sw.forEach(w => w.classList.add('on')); sd.classList.add('on'); shut.style.transform = 'translateY(-12%)'; glow.style.opacity = 0; return; }
+    const P = clamp(-r.top / (r.height - vh));
+    const lit = Math.floor(clamp((P - .02) / .5) * (sw.length + 1));
+    sw.forEach((w, i) => w.classList.toggle('on', i < lit));
+    const s = smooth((P - .1) / .58);
+    shut.style.transform = `translateY(${((s - 1) * 100).toFixed(2)}%)`;
+    glow.style.opacity = (1 - s).toFixed(3);
+    sd.classList.toggle('on', P > .72);
+  }
+
+  // ---------- prima e dopo: si alza la serranda ----------
+  const phone = $('phone'), baScreen = $('baScreen'), lift = $('lift');
+  let v = 50, tw = null, touched = false;
+  const setV = x => { v = clamp(x, 0, 100); phone.style.setProperty('--v', v.toFixed(2) + '%'); lift.setAttribute('aria-valuenow', Math.round(v)); };
+  const tween = (to, d = 420) => { cancelAnimationFrame(tw); const from = v, t0 = performance.now(); const st = t => { const k = clamp((t - t0) / d); setV(from + (to - from) * ease(k)); if (k < 1) tw = requestAnimationFrame(st); }; tw = requestAnimationFrame(st); };
+  const yToV = e => { const r = baScreen.getBoundingClientRect(); return (e.clientY - r.top) / r.height * 100; };
+  lift.addEventListener('pointerdown', e => { e.preventDefault(); touched = true; cancelAnimationFrame(tw); lift.setPointerCapture(e.pointerId); lift.classList.add('drag'); });
+  lift.addEventListener('pointermove', e => { if (lift.hasPointerCapture(e.pointerId)) setV(yToV(e)); });
+  const end = e => { lift.classList.remove('drag'); try { lift.releasePointerCapture(e.pointerId); } catch (_) {} };
+  lift.addEventListener('pointerup', end); lift.addEventListener('pointercancel', end);
+  baScreen.addEventListener('click', e => { if (e.target.closest('.lift')) return; touched = true; reduce ? setV(yToV(e)) : tween(yToV(e)); });
+  lift.addEventListener('keydown', e => {
+    const k = { ArrowUp: -5, ArrowLeft: -5, ArrowDown: 5, ArrowRight: 5, PageUp: -20, PageDown: 20 }[e.key];
+    if (k || e.key === 'Home' || e.key === 'End') { touched = true; cancelAnimationFrame(tw); }
+    if (k) { e.preventDefault(); setV(v + k); } else if (e.key === 'Home') { e.preventDefault(); setV(0); } else if (e.key === 'End') { e.preventDefault(); setV(100); }
+  });
+  if (!reduce) new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return; o.disconnect();
+    // un accenno: la serranda si alza e torna giù, a meno che non l'abbia già toccata chi guarda
+    setTimeout(() => { if (touched) return; tween(18, 900); setTimeout(() => { if (!touched) tween(50, 1000); }, 1050); }, 350);
+  }), { threshold: .6 }).observe(phone);
+
+  // ---------- cosa ricevi: le righe arrivano come sul tabellone ----------
+  const dep = $('dep'), rows = [...dep.children];
+  const SCR = 'ABCDEFGHILMNOPRSTUVZ';
+  const scramble = h => {
+    const txt = h.textContent, t0 = performance.now(), d = 520;
+    h.setAttribute('aria-label', txt);
+    const st = t => {
+      const k = clamp((t - t0) / d), lock = Math.floor(k * txt.length);
+      h.textContent = txt.split('').map((ch, i) => i < lock || ch === ' ' ? ch : SCR[Math.floor(Math.random() * SCR.length)]).join('');
+      if (k < 1) requestAnimationFrame(st); else { h.textContent = txt; h.removeAttribute('aria-label'); }
+    };
+    requestAnimationFrame(st);
+  };
+  if (!reduce) {
+    dep.classList.add('armed');
+    const rio = new IntersectionObserver(es => {
+      let n = 0;
+      es.forEach(e => {
+        if (!e.isIntersecting) return; rio.unobserve(e.target);
+        const li = e.target, dl = n++ * 110; li.style.setProperty('--dl', dl + 'ms'); li.classList.add('in');
+        setTimeout(() => { scramble(li.querySelector('h3')); li.classList.add('lit'); }, dl + 300);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    rows.forEach(li => rio.observe(li));
+  } else rows.forEach(li => li.classList.add('lit'));
+
+  // ---------- lavori: le stampe avanzano in fila ----------
+  const lav = $('lavori'), prs = [...document.querySelectorAll('#hang .pr')], caps = [...document.querySelectorAll('.cap')], dots = [...document.querySelectorAll('.count i')];
+  const ent = prs.map(() => reduce ? 1 : 0);
+  if (!reduce) new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return; o.disconnect();
+    const t0 = performance.now();
+    const st = t => { let done = true; ent.forEach((_, i) => { const k = clamp((t - t0 - i * 170) / 1100); ent[i] = ease(k); if (k < 1) done = false; }); lavFrame(); if (!done) requestAnimationFrame(st); };
+    requestAnimationFrame(st);
+  }), { threshold: .15 }).observe(lav);
+  let act = 0;
+  function lavFrame() {
+    if (reduce) return;
+    const r = lav.getBoundingClientRect(), vh = innerHeight, vw = innerWidth / 100, vhh = vh / 100;
+    if (r.bottom < -vh || r.top > vh * 1.5) return;
+    const P = clamp(-r.top / (r.height - vh)), c = -.2 + P * 2.4;
+    const mob = innerWidth < 760;
+    const X = mob ? 17 * vw : 20 * vw, Y = mob ? 9 * vhh : 15 * vhh, Z = mob ? 430 : 640;
+    const x0 = mob ? 2 * vw : 9 * vw, y0 = mob ? -3 * vhh : 3 * vhh, ry = mob ? -24 : -30;
+    prs.forEach((el, i) => {
+      const d = i - c, e = ent[i];
+      const x = x0 + d * X, y = y0 - d * Y + (1 - e) * 70 * vhh, z = -d * Z;
+      let o = d < 0 ? clamp(1 + d * 2.4) : clamp(1 - (d - 1.5) * .9);
+      el.style.setProperty('--o', (o * clamp(e * 1.6)).toFixed(3));
+      // prospettiva propria di ogni stampa e ordine esplicito: regge anche dove il 3D condiviso si appiattisce
+      el.style.zIndex = 100 - Math.round(d * 10);
+      el.style.transform = `perspective(1400px) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry}deg) rotateX(${((1 - e) * 38).toFixed(2)}deg)`;
+    });
+    const a = Math.round(clamp(c, 0, prs.length - 1));
+    if (a !== act) { act = a; caps.forEach((cp, i) => cp.classList.toggle('on', i === a)); dots.forEach((d, i) => d.classList.toggle('on', i === a)); }
+  }
+
+  // ---------- come lavoro: i numeri girano fino al valore ----------
+  const steps = $('steps'), nums = [...steps.querySelectorAll('.num')];
+  const ncells = nums.map(n => row(n.querySelector('.fl'), 2));
+  ncells.forEach(c => show(c, '00', { instant: true }));
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return; o.disconnect(); steps.classList.add('in');
+    nums.forEach((n, i) => setTimeout(() => show(ncells[i], n.dataset.n, { digits: true, stagger: 90, instant: reduce }), reduce ? 0 : i * 1000));
+  }), { rootMargin: '0px 0px -18% 0px' }).observe(steps);
+  // sul telefono ogni passo parte quando arriva
+  if (matchMedia('(max-width: 900px)').matches) {
+    const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { sio.unobserve(e.target); const i = nums.indexOf(e.target); show(ncells[i], nums[i].dataset.n, { digits: true, stagger: 90, instant: reduce }); } }), { rootMargin: '0px 0px -20% 0px' });
+    nums.forEach(n => sio.observe(n));
+  }
+
+  // ---------- chi sono: la stampa si raddrizza ----------
+  const chiPr = $('chiPr'), chi = $('chi');
+  function chiFrame() {
+    const r = chi.getBoundingClientRect(), vh = innerHeight;
+    if (r.bottom < 0 || r.top > vh) return;
+    const q = clamp((vh - r.top) / (vh + r.height * .4));
+    chiPr.style.setProperty('--ry', (reduce ? -6 : -22 + 18 * ease(q)).toFixed(2) + 'deg');
+  }
+
+  // ---------- piè di pagina: "Passo a trovarti" sul tabellone, la Versilia che gira intorno ----------
+  const foot = $('foot'), fboard = $('fboard');
+  let frows = [], footShown = false;
+  function buildFoot(instant) {
+    const W = fboard.clientWidth, mob = W < 640;
+    const lines = mob ? ['PASSO A', 'TROVARTI'] : ['PASSO A TROVARTI'];
+    const cols = mob ? 8 : 16, g = mob ? 4 : 5;
+    const fw = Math.min(mob ? 46 : 64, (W - (cols - 1) * g) / cols);
+    fboard.style.setProperty('--fw', fw.toFixed(1) + 'px'); fboard.style.setProperty('--fh', (fw * 1.42).toFixed(1) + 'px'); fboard.style.setProperty('--fg', g + 'px');
+    fboard.innerHTML = lines.map(() => '<span class="fl"></span>').join('');
+    frows = [...fboard.children].map(el => row(el, cols));
+    const pad = l => { const s = Math.floor((cols - l.length) / 2); return ' '.repeat(s) + l; };
+    frows.forEach((cells, i) => footShown ? show(cells, pad(lines[i]), { instant: true }) : null);
+    fboard._lines = lines.map(pad);
+  }
+  buildFoot();
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return; o.disconnect(); footShown = true;
+    frows.forEach((cells, i) => show(cells, fboard._lines[i], { delay: i * 260, stagger: 40, instant: reduce }));
+  }), { rootMargin: '0px 0px -25% 0px' }).observe(fboard);
+
+  const wall = $('wall'), ring = $('ring');
+  const RING_IMG = ['ombrelloni-gialli-400', 'liberty-600', 'viareggio-canale-600', 'pontile-tramonto-600', 'bagno-ombrelloni-700', 'viareggio-spiaggia-apuane-800', 'versilia-notte-800', 'porta-1200', 'bagno-nettuno-1200', 'principe-di-piemonte-1200', 'ombrelloni-chiusi-1200'];
+  function buildRing() {
+    const mob = innerWidth < 700, cols = mob ? 10 : 12, rows_ = mob ? 6 : 5, R = mob ? 430 : 720;
+    const tw = 2 * Math.PI * R / cols * .9, th = tw * .66;
+    ring.style.setProperty('--pp', (mob ? 360 : 620) + 'px');
+    wall.style.setProperty('--tw', tw.toFixed(1) + 'px');
+    let html = '', k = 0;
+    for (let r = 0; r < rows_; r++) for (let c = 0; c < cols; c++) {
+      const a = c * 360 / cols + (r % 2) * 180 / cols, y = (r - (rows_ - 1) / 2) * th * 1.14;
+      html += `<div class="tl" style="transform:rotateY(${a.toFixed(2)}deg) translate3d(0,${y.toFixed(1)}px,${-R}px)"><img src="${F}${RING_IMG[k++ % RING_IMG.length]}.webp" alt="" decoding="async"></div>`;
+    }
+    wall.innerHTML = html;
+  }
+  // il muro si costruisce quando il piè di pagina si avvicina, così le foto non pesano all'apertura
+  let ringOn = false;
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !ringOn) { ringOn = true; buildRing(); o.disconnect(); } }), { rootMargin: '900px 0px' }).observe(foot);
+  if (!reduce) new IntersectionObserver(es => es.forEach(e => foot.classList.toggle('vis', e.isIntersecting))).observe(foot);
+
+  // ---------- menu ----------
+  const panel = $('panel'), btn = $('menuBtn'), lbl = $('menuLbl');
+  const setMenu = open => { panel.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); lbl.textContent = open ? 'Chiudi' : 'Menu'; };
+  btn.addEventListener('click', e => { e.stopPropagation(); setMenu(!panel.classList.contains('open')); });
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', e => { if (!panel.contains(e.target)) setMenu(false); });
+
+  // ---------- domande ----------
+  document.querySelectorAll('.q button').forEach(b => b.addEventListener('click', () => {
+    const q = b.parentElement, open = !q.classList.contains('open'); q.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+  }));
+
+  // ---------- l'ora vera continua a girare ----------
+  let lastHM = nowHM();
+  setInterval(() => {
+    const t = nowHM(); if (t === lastHM) return; lastHM = t;
+    show(clk, t, { digits: true, stagger: 40, instant: reduce });
+    if (started) show(B.time, t, { digits: true, stagger: 40, instant: reduce });
+    if (beat === 0 || beat === 4) { show(wcells, t, { digits: true, stagger: 45, instant: reduce }); whenSr.textContent = `Sono le ${t} a Viareggio.`; }
+  }, 5000);
+
+  // ---------- un solo giro di scroll per tutto ----------
+  const dock = $('dock');
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    oraFrame(); sayFrame(); lavFrame(); chiFrame();
+    const hr = hn.getBoundingClientRect();
+    const nearEnd = document.documentElement.scrollHeight - scrollY - innerHeight < foot.offsetHeight * .8;
+    // durante le due sezioni fissate il bottone si fa da parte
+    const inFilm = [ora, lav].some(s => { const r = s.getBoundingClientRect(); return r.top < innerHeight * .5 && r.bottom > innerHeight * .5; });
+    dock.classList.toggle('on', hr.bottom < innerHeight * .3 && !nearEnd && !inFilm);
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame);
+  addEventListener('load', frame);
+  frame();
+})();
+</script>
+<!--
+Riferimenti usati (regola "il meglio del meglio", 10/12/2026)
+- scrolltide.co, template Diurne (https://www.scrolltide.co/templates/diurne): l'ora del giorno che guida la scena, il cielo che cambia a ogni ora e il tabellone a palette che gira. Qui diventano la giornata a Viareggio che scorre con lo scroll (mattina, mezzogiorno, tramonto, notte) e il tabellone che scrive nome e ora.
+- motionin.design, sezione Morph (https://motionin.design/gallery/morph): stampe grandi in fila su una linea che va lontano, con il bordo del telaio color osso e l'ingresso "si appende una stampa alla volta". Qui per i lavori, con la didascalia che cambia a ogni stampa, e per la foto di Giuseppe.
+- shotreel.app (https://shotreel.app): Iso Cascade (le carte in prospettiva diagonale) a sostegno della fila di stampe, e Sphere Wall (il muro curvo di immagini che gira) per il piè di pagina con le foto della Versilia intorno a "Passo a trovarti".
+- wedoflow.com (https://www.wedoflow.com): il titolo che si accende parola per parola, dal grigio al pieno. Qui la frase della saracinesca si accende mentre si scorre.
+- Filtri: impeccable.style, taste-skill (Leonxlnx), emil-design-eng: un solo colore d'accento (giallo binario), niente etichette sopra i titoli, animazioni solo transform e opacity, prefers-reduced-motion, il telefono prima.
+-->
+</body>
+</html>

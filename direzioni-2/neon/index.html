@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giuseppe Zuccaro, siti web in Versilia</title>
+<meta name="description" content="Siti web per le attività della Versilia, online in 10 giorni lavorativi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0c0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Tilt+Neon&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Insegna: la sera in Versilia, l'insegna al neon col nome dell'attività. Tilt Neon per i tubi, Bricolage Grotesque per tutto il resto. */
+:root{
+  color-scheme:dark;
+  --bg:#0f0c0b; --bg2:#171311; --ink:#f5efe8; --dim:#a39a92; --faint:#62594f; --line:rgba(245,239,232,.1);
+  --neon:#ff5a47; --core:#fff3ee; --blue:#62cbff;
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --tube:"Tilt Neon","Bricolage Grotesque",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --expo:cubic-bezier(.16,1,.3,1); --inout:cubic-bezier(.76,0,.24,1);
+  --pad:max(20px,env(safe-area-inset-left,0px));
+  --glow:0 0 .03em #fff,0 0 .09em #ffb4a6,0 0 .2em var(--neon),0 0 .45em var(--neon),0 0 .9em rgba(255,72,52,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.wrap{width:min(1240px,100% - 2*var(--pad));margin:0 auto}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.h2{font-weight:600;font-size:clamp(34px,4.4vw,64px);line-height:1.02;letter-spacing:-.032em;max-width:16ch}
+.h2 .dim{color:var(--dim)}
+.wall-noise::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* tubi al neon: sotto il vetro spento, sopra la luce */
+.sign{position:relative;font-family:var(--tube);font-weight:400;font-size:var(--fs,64px);line-height:1.04;letter-spacing:.004em}
+.sign .layer{display:block;overflow-wrap:normal}
+.sign .unl{color:rgba(255,160,140,.13)}
+.sign .on{position:absolute;inset:0}
+.sign .on span{color:var(--core);text-shadow:var(--glow)}
+.sign.off .on{opacity:0}
+.sign .on span.ig{animation:ign .95s steps(1,end) both}
+.sign .on span.hum{animation:hum .26s steps(1,end) 1}
+@keyframes ign{0%{opacity:0}9%{opacity:1}13%{opacity:.12}21%{opacity:1}25%{opacity:0}33%{opacity:.85}37%{opacity:.25}45%,100%{opacity:1}}
+@keyframes hum{0%{opacity:.3}40%{opacity:1}70%{opacity:.55}100%{opacity:1}}
+
+/* barra e menu */
+.bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);pointer-events:none}
+.bar::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;background:linear-gradient(rgba(15,12,11,.9),rgba(15,12,11,0));opacity:0;transition:opacity .35s}
+.bar.sc::before{opacity:1}
+.bar>*{pointer-events:auto}
+.mark{font-weight:600;font-size:16px;letter-spacing:-.01em}
+.mbtn{height:42px;padding:0 16px 0 18px;border-radius:99px;background:rgba(22,18,16,.62);border:1px solid rgba(245,239,232,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:15px;font-weight:500;display:flex;align-items:center;gap:12px;transition:transform .16s var(--ease)}
+.mbtn:active{transform:scale(.96)}
+.mbtn i{position:relative;width:14px;height:8px}
+.mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0;width:100%;height:1.6px;border-radius:2px;background:currentColor;transition:transform .45s var(--ease),top .45s var(--ease)}
+.mbtn i::before{top:0}.mbtn i::after{top:6.4px}
+.menu-open .mbtn i::before{top:3.2px;transform:rotate(45deg)}
+.menu-open .mbtn i::after{top:3.2px;transform:rotate(-45deg)}
+.msheet{position:fixed;inset:0;z-index:35;background:#0b0908;display:flex;flex-direction:column;justify-content:center;gap:40px;padding:90px var(--pad) 40px;clip-path:circle(0px at calc(100% - 52px) 35px);visibility:hidden;transition:clip-path .75s var(--inout),visibility 0s .75s}
+.menu-open .msheet{clip-path:circle(160% at calc(100% - 52px) 35px);visibility:visible;transition:clip-path .75s var(--inout),visibility 0s}
+.msheet nav{display:flex;flex-direction:column}
+.msheet nav a{font-family:var(--tube);font-size:clamp(40px,7vw,86px);line-height:1.14;color:var(--core);text-shadow:var(--glow);width:max-content;max-width:100%}
+.menu-open .msheet nav a{animation:ign .9s steps(1,end) both;animation-delay:calc(var(--i) * 80ms + 300ms)}
+.msheet .pill{align-self:flex-start}
+
+/* pulsanti */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 24px;border-radius:99px;background:var(--ink);color:#120f0e;font-weight:600;font-size:16px;letter-spacing:-.005em;transition:transform .16s var(--ease),box-shadow .3s var(--ease)}
+.pill svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.pill:active{transform:scale(.97)}
+@media (hover:hover){.pill:hover{box-shadow:0 0 0 5px rgba(245,239,232,.12)}.pill:hover svg{transform:translateX(3px)}}
+.ghost{display:inline-flex;align-items:center;height:54px;padding:0 22px;border-radius:99px;border:1px solid rgba(245,239,232,.25);font-weight:500;transition:border-color .25s}
+@media (hover:hover){.ghost:hover{border-color:rgba(245,239,232,.6)}}
+
+/* telefoni */
+.phone{position:relative;height:min(620px,72svh);aspect-ratio:390/845;border-radius:16%/7.4%;background:#050505;padding:10px;box-shadow:inset 0 0 0 1.5px #4a4a4e,inset 0 0 0 4px #1b1b1d,0 0 0 1px #000,-24px -10px 60px -34px rgba(255,90,71,.55),0 60px 100px -36px rgba(0,0,0,.9);touch-action:pan-y}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2c2c2e}
+.phone::before{left:-3px;top:22%;height:7%}
+.phone::after{right:-3px;top:28%;height:11%}
+.screen{position:relative;height:100%;border-radius:12.6%/5.8%;overflow:hidden;background:#fff}
+.island{position:absolute;top:1.5%;left:50%;width:31%;height:3.6%;background:#000;border-radius:99px;transform:translateX(-50%);z-index:8}
+.demo-host{position:absolute;inset:0;container-type:inline-size}
+.demo{position:absolute;inset:0;background:#fff;color:#111;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;transition:opacity .35s ease,filter .35s ease;letter-spacing:-.01em}
+.demo.swap{opacity:.3;filter:blur(6px)}
+.demo .sb{position:absolute;top:0;left:0;right:0;height:13cqw;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:0 8cqw 0 9cqw;color:#fff;font-weight:600;font-size:3.9cqw}
+.demo .sb svg{height:3.4cqw;width:auto;margin-left:1.4cqw}
+.demo .ph{position:relative;height:56%}
+.demo .ph img{width:100%;height:100%;object-fit:cover}
+.demo .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 62%,rgba(0,0,0,.28))}
+.demo .nav{position:absolute;top:14cqw;left:5cqw;right:5cqw;z-index:3;display:flex;justify-content:space-between;align-items:center}
+.demo .mono{width:10cqw;height:10cqw;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-family:Georgia,serif;font-size:4.6cqw;color:#111}
+.demo .lang{height:8.4cqw;padding:0 3.4cqw;border-radius:99px;background:rgba(20,20,20,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:3.2cqw;font-weight:600;display:flex;align-items:center}
+.demo .dots{position:absolute;bottom:11cqw;left:0;right:0;display:flex;justify-content:center;gap:1.4cqw;z-index:3}
+.demo .dots i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:rgba(255,255,255,.5)}
+.demo .dots i:first-child{background:#fff;width:4.4cqw;border-radius:99px}
+.demo .sheet{position:absolute;left:0;right:0;top:calc(56% - 7cqw);bottom:0;background:#fff;border-radius:6cqw 6cqw 0 0;padding:6cqw 6cqw 0;z-index:2}
+.demo .nm{font-size:6.8cqw;font-weight:600;letter-spacing:-.025em;line-height:1.1;overflow-wrap:anywhere}
+.demo .mt{font-size:3.4cqw;color:#6f6f73;margin-top:1.2cqw}
+.demo .st{font-size:3.4cqw;margin-top:1.8cqw;color:#6f6f73}
+.demo .st b{color:#1b8a4a;font-weight:600}
+.demo .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;margin-top:4.4cqw}
+.demo .acts span{display:flex;flex-direction:column;align-items:center;gap:1.4cqw;padding:3cqw 0 2.6cqw;border-radius:3.6cqw;background:#f3f3f5;font-size:3cqw;font-weight:500;color:#111}
+.demo .acts svg{width:5.4cqw;height:5.4cqw;color:var(--ac)}
+.demo .lb{font-size:3.9cqw;font-weight:600;margin-top:5cqw}
+.demo .chips{display:flex;flex-wrap:nowrap;gap:2cqw;margin-top:2.4cqw;overflow:hidden}
+.demo .chips span{flex:0 0 auto;padding:2.6cqw 3.6cqw;border-radius:3cqw;border:.3cqw solid #e2e2e6;font-size:3.3cqw;font-weight:500;font-variant-numeric:tabular-nums}
+.demo .chips span:first-child{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,#fff)}
+.demo .bar2{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;gap:2.4cqw;align-items:center;padding:3.4cqw 5cqw 7.6cqw;background:linear-gradient(rgba(255,255,255,0),#fff 22%)}
+.demo .bar2 .go{flex:1;height:12cqw;border-radius:99px;background:var(--ac);color:#fff;font-size:3.7cqw;font-weight:600;display:flex;align-items:center;justify-content:center;gap:2cqw}
+.demo .bar2 .go svg{width:4.4cqw;height:4.4cqw}
+.demo .bar2 .call{width:12cqw;height:12cqw;border-radius:50%;background:#f3f3f5;display:grid;place-items:center}
+.demo .bar2 .call svg{width:4.8cqw;height:4.8cqw}
+.demo .home{position:absolute;bottom:2cqw;left:50%;width:34%;height:1.3cqw;border-radius:9px;background:#111;transform:translateX(-50%);z-index:6}
+
+/* apertura: il muro, l'insegna, il telefono */
+.hn{position:relative;min-height:100svh;padding:96px 0 64px;overflow:hidden;isolation:isolate}
+.wall{position:absolute;inset:0;z-index:-2;background:radial-gradient(110% 80% at 26% 18%,#1f1816 0,#120e0d 52%,var(--bg) 100%)}
+.hn-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:center;min-height:calc(100svh - 160px)}
+.hn-copy{position:relative}
+.spill{position:absolute;left:-18%;top:-34%;width:120%;height:86%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,84,62,.3),rgba(255,84,62,.1) 52%,rgba(255,84,62,0));opacity:0}
+.hn.on .spill{animation:ign .95s steps(1,end) both}
+.hn.on .spill{opacity:1}
+#sign{min-height:2.08em}
+.hn h1{font-weight:600;font-size:clamp(30px,3.3vw,48px);line-height:1.07;letter-spacing:-.028em;max-width:17ch;margin-top:26px}
+.hn-say{color:var(--dim);margin-top:14px;max-width:44ch}
+.hn-lbl{display:block;margin-top:30px;font-size:14px;color:var(--dim)}
+#hnName{display:block;width:min(100%,440px);margin-top:8px;height:56px;padding:0 18px;border-radius:14px;background:rgba(245,239,232,.05);border:1px solid rgba(245,239,232,.14);font-size:18px;transition:border-color .2s,background .2s,box-shadow .2s}
+#hnName:focus{outline:none;border-color:rgba(255,90,71,.7);background:rgba(255,90,71,.06);box-shadow:0 0 0 4px rgba(255,90,71,.12)}
+#hnName::placeholder{color:#6e655d}
+.chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chip{height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(245,239,232,.14);font-size:15px;color:#d9d1c9;transition:transform .16s var(--ease),border-color .2s,color .2s,background .2s,box-shadow .3s}
+.chip:active{transform:scale(.96)}
+.chip[aria-checked=true]{border-color:var(--neon);color:#fff;background:rgba(255,90,71,.12);box-shadow:0 0 18px rgba(255,90,71,.25),inset 0 0 10px rgba(255,90,71,.15)}
+#hnSend{margin-top:26px}
+.hn-phone{display:flex;flex-direction:column;align-items:center;gap:18px}
+.hn .screen::after{content:"";position:absolute;inset:0;background:#000;z-index:9;transition:opacity 1.1s var(--ease) .5s;pointer-events:none}
+.hn.on .screen::after{opacity:0}
+.hn [data-in]{opacity:0;transform:translateY(18px)}
+.hn.on [data-in]{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--expo);transition-delay:calc(var(--d,0) * 1ms + 650ms)}
+.hn-send-m{display:none}
+
+/* l'ora: un volo tra le foto fino a quella di adesso */
+.when{position:relative;height:340svh}
+.when .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
+.fly{position:absolute;inset:0;perspective:900px;perspective-origin:50% 50%}
+.fly-in{position:absolute;inset:0;transform-style:preserve-3d}
+.t,.final{position:absolute;will-change:transform,opacity;backface-visibility:hidden}
+.t{left:50%;top:50%;border-radius:6px;overflow:hidden;background:#1a1513}
+.t img,.final img{width:100%;height:100%;object-fit:cover}
+.t i,.final i{position:absolute;inset:0;background:var(--bg);opacity:var(--d,0)}
+.final{inset:0}
+.clock{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:0 var(--pad);pointer-events:none}
+.clock h2{font-weight:600;font-size:clamp(42px,7.6vw,120px);line-height:1;letter-spacing:-.04em;max-width:11ch;text-shadow:0 2px 40px rgba(0,0,0,.55)}
+.clock .tm{font-family:var(--tube);font-weight:400;letter-spacing:0;color:var(--core);text-shadow:var(--glow);white-space:nowrap}
+.over{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) max(60px,9svh);background:linear-gradient(0deg,rgba(0,0,0,.66),rgba(0,0,0,0) 58%);opacity:0;transition:opacity .7s var(--ease)}
+.over.on{opacity:1}
+.over h2{font-weight:600;font-size:clamp(34px,5.4vw,84px);line-height:1.02;letter-spacing:-.032em;max-width:13ch;width:min(1240px,100%);margin:0 auto 0 max(0px,calc((100% - 1240px)/2))}
+.loc{margin:14px auto 0 max(0px,calc((100% - 1240px)/2));color:rgba(255,255,255,.82);font-size:15px}
+.aperto{position:absolute;right:max(22px,6vw);top:max(92px,15svh);font-family:var(--tube);font-size:clamp(26px,3.6vw,56px);letter-spacing:.07em;line-height:1}
+.aperto b{display:block;font-weight:400;padding:.3em .62em .36em;border-radius:.48em;border:.07em solid rgba(98,203,255,.2);color:rgba(255,160,140,.16)}
+.aperto .gl{position:absolute;inset:0;border-color:#e5f7ff;color:var(--core);text-shadow:var(--glow);box-shadow:0 0 .08em #c7ecff,0 0 .28em var(--blue),0 0 .7em rgba(98,203,255,.55),inset 0 0 .28em rgba(98,203,255,.55);opacity:0}
+.over.on .aperto .gl{animation:ign 1.1s steps(1,end) .35s both}
+
+/* la frase: la serranda scende sotto l'insegna */
+.say{position:relative;height:250svh}
+.say .stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:6vw;width:min(1240px,100% - 2*var(--pad));margin:0 auto}
+.say p{font-weight:500;font-size:clamp(28px,3.3vw,50px);line-height:1.12;letter-spacing:-.026em;max-width:20ch}
+.say .w{opacity:.13;transition:opacity .35s var(--ease)}
+.say .w.on{opacity:1}
+.say .w.d.on{opacity:.5}
+.shop{justify-self:center;width:min(100%,400px)}
+#shopSign{text-align:center;margin:0 auto 20px;min-height:1.1em}
+.door{position:relative;aspect-ratio:3/4;border-radius:8px 8px 3px 3px;overflow:hidden;box-shadow:0 0 0 10px #1d1917,0 0 0 11px rgba(255,255,255,.06),0 40px 80px -30px #000}
+.door img{width:100%;height:100%;object-fit:cover;filter:brightness(.68) saturate(.9)}
+.door::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(255,90,71,.3),rgba(255,90,71,0) 45%);mix-blend-mode:screen}
+.shutter{position:absolute;left:0;right:0;top:0;height:100%;z-index:2;transform:translateY(calc((var(--s,0) - 1) * 100%));background:repeating-linear-gradient(180deg,#8f9297 0,#c8cbcf 2px,#a2a5aa 5px,#6c6f74 10px,#515459 12px);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.shutter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(#45474b,#2e3033);border-top:1px solid #6c6f74}
+.shutter::before{content:"";position:absolute;left:50%;bottom:4px;width:34px;height:8px;margin-left:-17px;border-radius:3px;background:#1b1c1e;z-index:1}
+.say.shut .shutter{animation:thud .5s var(--ease)}
+@keyframes thud{0%{transform:translateY(-3%)}55%{transform:translateY(0)}75%{transform:translateY(-1.2%)}100%{transform:translateY(0)}}
+
+/* prima e dopo: tieni premuto e il sito si accende */
+.ba{padding:clamp(100px,14vw,170px) 0}
+.ba-stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:56px;row-gap:22px;margin-top:52px}
+.ba-stage .phone{grid-column:2;grid-row:1}
+.ba-stage .hold{grid-column:3;grid-row:1;justify-self:start}
+.ba-stage .ex{grid-column:2;text-align:center}
+.ba .phone{height:min(580px,66svh);transition:transform .3s var(--ease)}
+.lay{position:absolute;inset:0}
+.dead{background:#f2f2f7;color:#3c3c43;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.sf-top{position:absolute;top:0;left:0;right:0;height:6%;display:flex;align-items:center;padding-left:11%;font-size:12px;font-weight:600;color:#111}
+.sf-msg{position:absolute;left:10%;right:10%;top:34%;text-align:center}
+.sf-msg svg{width:46px;height:46px;margin:0 auto 18px}
+.sf-msg b{display:block;font-size:17px;font-weight:600;color:#111;line-height:1.25}
+.sf-msg p{font-size:13px;margin-top:8px;color:#6c6c70;line-height:1.4;overflow-wrap:anywhere}
+.sf-bar{position:absolute;left:4%;right:4%;bottom:5%;height:7%;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(0,0,0,.12);display:grid;place-items:center;font-size:13px;color:#111;padding:0 14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fresh{clip-path:circle(0% at 50% 50%);transition:clip-path .8s var(--expo)}
+.ba.lit .fresh{clip-path:circle(150% at 50% 50%)}
+.charge{position:absolute;inset:0;z-index:7;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,.4) 40%,rgba(255,255,255,0) 70%);opacity:var(--k,0)}
+.charge.flash{animation:flash .7s var(--ease) both}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.hold{display:flex;align-items:center;gap:18px}
+.hold-btn{position:relative;flex:none;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:rgba(245,239,232,.05);border:1px solid rgba(245,239,232,.1);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .25s var(--ease),background .3s}
+.hold-btn.press{transform:scale(.93);background:rgba(255,90,71,.08)}
+.hold-btn .r{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(-90deg)}
+.r circle{fill:none;stroke-width:2.6}
+.r .trk{stroke:rgba(245,239,232,.08)}
+.r .prg{stroke:var(--neon);stroke-linecap:round;stroke-dasharray:226.2;stroke-dashoffset:226.2;filter:drop-shadow(0 0 4px var(--neon))}
+.pw{width:26px;height:26px;color:#d9d1c9;transition:color .3s,filter .3s}
+.ba.lit .pw{color:#ffd9d2;filter:drop-shadow(0 0 3px var(--neon)) drop-shadow(0 0 8px var(--neon))}
+.hold p{font-size:16px;max-width:22ch;line-height:1.35}
+.ex{color:var(--faint);font-size:13px}
+
+/* cosa ricevi: icone al neon che si accendono */
+.gets{padding:clamp(70px,10vw,130px) 0}
+.g-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;margin-top:56px}
+.g-list li{padding:34px 0 40px;border-top:1px solid var(--line)}
+.g-ic{position:relative;display:block;width:60px;height:60px}
+.g-ic svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.g-ic .u{stroke:rgba(255,160,140,.16)}
+.g-ic .l{stroke:#ffe3dc;filter:drop-shadow(0 0 1.5px var(--neon)) drop-shadow(0 0 6px var(--neon));opacity:0}
+.g-list li.on .g-ic .l{animation:ign 1s steps(1,end) both;animation-delay:calc(var(--c,0) * 140ms)}
+@media (hover:hover){.g-list li:hover .g-ic .l{filter:drop-shadow(0 0 2px var(--neon)) drop-shadow(0 0 10px var(--neon))}}
+.g-list h3{font-weight:600;font-size:22px;line-height:1.2;letter-spacing:-.015em;margin-top:22px;max-width:18ch}
+.g-list p{color:var(--dim);margin-top:8px;font-size:16px;max-width:34ch}
+
+/* lavori: riquadri grandi che vengono avanti dal buio */
+.works{padding:clamp(70px,10vw,130px) 0}
+.w-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:64px 28px;margin-top:56px}
+.wk{grid-column:span 7}
+.wk:nth-child(2){grid-column:9 / span 4;margin-top:170px}
+.wk:nth-child(3){grid-column:3 / span 7}
+.wk .im{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:16/10;background:#1a1614;transform:translateY(var(--ty,0))}
+.wk:nth-child(2) .im{aspect-ratio:4/5}
+.wk .im img{width:100%;height:100%;object-fit:cover;object-position:top;transform:scale(var(--sc,1.1));transform-origin:50% 30%}
+.wk .im i{position:absolute;inset:0;background:var(--bg);opacity:var(--dk,0);pointer-events:none}
+.wk .hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
+.wk h3{font-weight:700;font-size:clamp(24px,2.5vw,38px);line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+.wk .mt{font-size:13px;color:var(--dim);text-align:right;flex:none}
+.wk p{color:var(--dim);margin-top:10px;font-size:16px;max-width:50ch}
+.wk p a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(245,239,232,.35);text-underline-offset:3px}
+
+/* come lavoro: i numeri come finestre sulla Versilia */
+.how{padding:clamp(70px,10vw,130px) 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px}
+.num{display:flex;align-items:flex-end;gap:12px}
+.num b{display:block;font-weight:800;font-size:clamp(150px,16vw,240px);line-height:.82;letter-spacing:-.065em;padding-right:.04em;background-size:cover;background-position:50% var(--py,50%);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(100% 0 -10% 0);transition:clip-path 1.2s var(--expo)}
+.step.in .num b{clip-path:inset(-12% -4% -12% 0)}
+.num small{font-size:16px;color:var(--dim);padding-bottom:.5em}
+.step h3{font-weight:600;font-size:22px;letter-spacing:-.015em;margin-top:24px}
+.step p{color:var(--dim);margin-top:8px;font-size:16px;max-width:34ch}
+
+/* chi sono */
+.about{padding:clamp(70px,10vw,130px) 0}
+.about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
+.pic{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,90,71,.34),rgba(255,90,71,0) 46%);mix-blend-mode:screen}
+.lead{font-size:clamp(18px,1.5vw,21px);color:#d8d0c8;margin-top:18px;max-width:46ch}
+.facts{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.facts span{color:var(--dim)}
+
+/* domande */
+.faq{padding:clamp(60px,9vw,120px) 0}
+.qs{margin-top:40px;border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:clamp(19px,1.8vw,24px);font-weight:500;text-align:left;letter-spacing:-.012em}
+.q i{position:relative;width:18px;height:18px;flex:none}
+.q i::before,.q i::after{content:"";position:absolute;left:0;top:50%;width:100%;height:2px;margin-top:-1px;border-radius:2px;background:#d9d1c9;transition:transform .4s var(--ease),background .3s,box-shadow .3s}
+.q i::after{transform:rotate(90deg)}
+.q.open i::after{transform:rotate(0)}
+.q.open i::before,.q.open i::after{background:#ffd9d2;box-shadow:0 0 4px var(--neon),0 0 10px var(--neon)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.q.open .a{grid-template-rows:1fr}
+.a>div{overflow:hidden}
+.a p{color:var(--dim);padding-bottom:24px;max-width:60ch}
+
+/* piè di pagina */
+.foot{position:relative;overflow:hidden;padding:clamp(120px,15vw,200px) 0 28px;isolation:isolate}
+.foot .bgp{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat}
+.foot .bgp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgba(15,12,11,.7) 32%,rgba(15,12,11,.88) 100%)}
+#fSign{font-size:clamp(54px,10vw,150px)}
+.foot h3{font-weight:600;font-size:clamp(26px,2.6vw,38px);line-height:1.12;letter-spacing:-.022em;max-width:20ch}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.7fr);gap:40px;align-items:end;margin-top:56px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+.col{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.col span{color:var(--dim);margin-bottom:4px}
+.col a{width:max-content}
+@media (hover:hover){.col a:hover{color:#fff;text-shadow:0 0 10px rgba(255,90,71,.6)}}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+
+.dock{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:flex;justify-content:center;transform:translateY(160%);transition:transform .55s var(--ease);pointer-events:none}
+.dock.on{transform:none}
+.dock .pill{pointer-events:auto;box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.2)}
+
+/* telefono e tablet */
+@media (max-width:900px){
+  .hn{padding-top:84px}
+  .hn-grid{grid-template-columns:1fr;gap:44px;min-height:0}
+  .hn h1{margin-top:20px}
+  #hnSend{display:none}
+  .hn-send-m{display:block}
+  .hn .phone{height:min(560px,68svh)}
+  .ba-stage{display:flex;flex-direction:column;align-items:center;gap:26px}
+  .say .stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:30px}
+  .shop{width:min(64vw,290px);order:-1}
+  .say p{font-size:clamp(24px,6.4vw,34px)}
+  .g-list{grid-template-columns:1fr}
+  .g-list li{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:20px;padding:26px 0 28px}
+  .g-list h3{margin-top:2px;font-size:20px}
+  .w-grid{grid-template-columns:1fr;gap:56px}
+  .wk,.wk:nth-child(2),.wk:nth-child(3){grid-column:1 / -1;margin-top:0}
+  .wk:nth-child(2) .im{aspect-ratio:16/10}
+  .steps{grid-template-columns:1fr;gap:56px}
+  .num b{font-size:clamp(130px,44vw,200px)}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  .pic{max-width:420px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid>div:first-child{grid-column:1 / -1}
+  .aperto{top:max(84px,12svh)}
+  .over{padding-bottom:max(112px,14svh)}
+  .ba .phone{height:min(520px,60svh)}
+}
+@media (max-width:420px){
+  .facts li{grid-template-columns:84px minmax(0,1fr)}
+}
+
+/* movimento ridotto: tutto fermo e leggibile */
+.rm .when{height:auto}
+.rm .when .stage{position:relative;height:100svh}
+.rm .say{height:auto}
+.rm .say .stage{position:relative;height:auto;padding:110px 0}
+.rm .say .w{opacity:1}.rm .say .w.d{opacity:.5}
+.rm .hn [data-in]{opacity:1;transform:none}
+.rm .hn .screen::after{display:none}
+.rm .num b{clip-path:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="mark" href="#">Giuseppe Zuccaro</a>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="msheet"><span id="mlbl">Menu</span><i aria-hidden="true"></i></button>
+</header>
+<div class="msheet" id="msheet">
+  <nav aria-label="Sezioni">
+    <a href="#prima" style="--i:0">Prima e dopo</a><a href="#cosa" style="--i:1">Cosa ricevi</a><a href="#lavori" style="--i:2">Lavori</a><a href="#come" style="--i:3">Come lavoro</a><a href="#chi" style="--i:4">Chi sono</a>
+  </nav>
+  <a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+</div>
+
+<main>
+  <section class="hn" id="hn" aria-labelledby="hn-t">
+    <div class="wall wall-noise" aria-hidden="true"></div>
+    <div class="wrap hn-grid">
+      <div class="hn-copy">
+        <div class="spill" aria-hidden="true"></div>
+        <div class="sign off" id="sign" aria-hidden="true"><span class="layer unl"></span><span class="layer on"></span></div>
+        <h1 id="hn-t" data-in style="--d:0">Guarda il sito della tua attività prima di decidere.</h1>
+        <p class="hn-say" data-in style="--d:90">Siti web per le attività della Versilia, online in 10 giorni lavorativi.</p>
+        <div data-in style="--d:180">
+          <label class="hn-lbl" for="hnName">Come si chiama la tua attività?</label>
+          <input id="hnName" type="text" maxlength="36" autocomplete="organization" placeholder="Trattoria da Mario">
+          <div class="chips" role="radiogroup" aria-label="Tipo di attività" id="hnChips">
+            <button class="chip" type="button" role="radio" aria-checked="true" data-t="ristorante">Ristorante</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-t="bagno">Bagno</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-t="bnb">B&amp;B</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-t="officina">Officina</button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-t="salone">Parrucchiere</button>
+          </div>
+          <a class="pill" id="hnSend" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Mandami questo sito su WhatsApp <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+      <div class="hn-phone" data-in style="--d:120">
+        <div class="phone"><div class="screen"><div class="island"></div><div class="demo-host" id="hnDemo" data-demo="ristorante"></div></div></div>
+        <div class="hn-send-m"><a class="pill" id="hnSend2" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Mandami questo sito su WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="when" id="when" aria-labelledby="whenT">
+    <div class="stage" id="whenStage">
+      <div class="fly" aria-hidden="true"><div class="fly-in" id="flyIn">
+        <div class="final" id="final"><img id="finalImg" src="../../prototipo/img/foto/viareggio-spiaggia-apuane-1600.webp" sizes="100vw" alt="" decoding="async"><i></i></div>
+      </div></div>
+      <div class="clock" id="clock"><h2 id="whenT">Sono le <span class="tm" id="tm">12:00</span> a Viareggio.</h2></div>
+      <div class="over" id="over">
+        <div class="aperto" aria-hidden="true"><b>APERTO</b><b class="gl">APERTO</b></div>
+        <h2>Chi ti cerca adesso deve trovarti aperto.</h2>
+        <p class="loc" id="loc">Viareggio</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="say" id="say" aria-label="Il problema">
+    <div class="stage">
+      <p id="sayp">Un sito che non si apre è una saracinesca abbassata con la tua insegna sopra. <span class="d">Succede quando il dominio scade e nessuno se ne accorge.</span></p>
+      <div class="shop" aria-hidden="true">
+        <div class="sign" id="shopSign"><span class="layer unl"></span><span class="layer on"></span></div>
+        <div class="door"><img src="../../prototipo/img/foto/porta-1200.webp" alt="" loading="lazy"><div class="shutter" id="shutter"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ba wrap" id="prima" aria-labelledby="ba-t">
+    <h2 class="h2" id="ba-t">Prima e dopo. <span class="dim">Sul telefono di chi ti cerca.</span></h2>
+    <div class="ba-stage">
+      <div class="phone" id="baPhone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="lay dead" aria-hidden="true">
+            <div class="sf-top">9:41</div>
+            <div class="sf-msg"><svg viewBox="0 0 64 64" fill="none" stroke="#8e8e93" stroke-width="2.4"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c7 7 10 15 10 24s-3 17-10 24c-7-7-10-15-10-24s3-17 10-24z"/></svg><b>Safari non può aprire la pagina</b><p>Il server di <span id="deadHost">latuatrattoria.it</span> non risponde.</p></div>
+            <div class="sf-bar" id="deadBar">latuatrattoria.it</div>
+          </div>
+          <div class="lay fresh" id="fresh"><div class="demo-host" id="baDemo" data-demo="ristorante"></div></div>
+          <div class="charge" id="charge"></div>
+        </div>
+      </div>
+      <div class="hold">
+        <button class="hold-btn" id="holdBtn" type="button" aria-pressed="false" aria-describedby="holdLbl">
+          <svg class="r" viewBox="0 0 80 80" aria-hidden="true"><circle class="trk" cx="40" cy="40" r="36"/><circle class="prg" id="ring" cx="40" cy="40" r="36"/></svg>
+          <svg class="pw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg>
+          <span class="sr" id="holdName">Accendi il sito</span>
+        </button>
+        <p id="holdLbl">Tieni premuto per accendere il sito.</p>
+      </div>
+      <p class="ex" id="baEx">Esempio con un nome di fantasia.</p>
+    </div>
+  </section>
+
+  <section class="gets" id="cosa" aria-labelledby="cosa-t">
+    <div class="wrap">
+      <h2 class="h2" id="cosa-t">Cosa ricevi.</h2>
+      <ul class="g-list" id="gList">
+        <li><span class="g-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="19" y="6" width="26" height="52" rx="6"/><path d="M28 12h8"/><path d="M27 50h10"/></svg></span><div><h3>Un sito fatto per il telefono</h3><p>Da tre a cinque pagine: chi siete, cosa offrite, orari, foto, dove trovarvi.</p></div></li>
+        <li><span class="g-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 52l3.6-10.4A22 22 0 1 1 22 49.6z"/><path d="M25 25c0 8 6 14 14 14l3-4-5-3-2 2c-2-1-4-3-5-5l2-2-3-5z"/></svg></span><div><h3>WhatsApp e chiamata a un tocco</h3><p>Sempre in fondo allo schermo, con le indicazioni per arrivare.</p></div></li>
+        <li><span class="g-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="22" cy="32" r="11"/><circle cx="22" cy="32" r="3.5"/><path d="M33 32h24"/><path d="M50 32v8"/><path d="M43 32v6"/></svg></span><div><h3>Il dominio intestato a te</h3><p>Se il vecchio è libero lo recupero. Il primo anno è compreso, poi si rinnova da solo: circa 10-15 euro l'anno.</p></div></li>
+        <li><span class="g-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 58s-17-15-17-28a17 17 0 0 1 34 0c0 13-17 28-17 28z"/><path d="M32 20l3 6.2 6.8 1-4.9 4.7 1.2 6.7-6.1-3.2-6.1 3.2 1.2-6.7-4.9-4.7 6.8-1z"/></svg></span><div><h3>Google, Facebook e Instagram in ordine</h3><p>Sistemo il profilo Google e aggiorno il link ovunque.</p></div></li>
+        <li><span class="g-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="8" y="8" width="18" height="18" rx="3"/><rect x="38" y="8" width="18" height="18" rx="3"/><rect x="8" y="38" width="18" height="18" rx="3"/><path d="M38 38h6v6h-6zM50 38h6M38 50h6v6M50 50h6v6h-6"/></svg></span><div><h3>Il QR per la vetrina</h3><p>Chi passa davanti, anche a serranda abbassata, apre il sito con la fotocamera.</p></div></li>
+        <li><span class="g-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M38 23.5a10 10 0 1 0 0 17"/><path d="M21 29h13M21 35h13"/><path d="M15 49L49 15"/></svg></span><div><h3>Nessun canone</h3><p>Hosting gratuito e intestato a te. Il sito resta online anche senza di me.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="works" id="lavori" aria-labelledby="lav-t">
+    <div class="wrap">
+      <h2 class="h2" id="lav-t">Lavori.</h2>
+      <div class="w-grid">
+        <article class="wk"><div class="im"><img src="../../prototipo/img/korteno-d.webp" width="1440" height="900" alt="Home di korteno.pl" loading="lazy"><i></i></div><div class="hd"><h3>Korteno</h3><span class="mt">Varsavia</span></div><p>Prenotazioni e pagamenti online per una scuola di tennis, con la gestione dal telefono per l'allenatore. <a href="https://korteno.pl/it" target="_blank" rel="noopener">korteno.pl</a></p></article>
+        <article class="wk"><div class="im"><img src="../../prototipo/img/suppor-d.webp" width="1440" height="900" alt="Home del sito di Alessandra Suppor Studio" loading="lazy"><i></i></div><div class="hd"><h3>Alessandra Suppor Studio</h3><span class="mt">Palermo, in uscita</span></div><p>Il sito di uno studio di trucco permanente, con i lavori, le recensioni e le richieste su WhatsApp.</p></article>
+        <article class="wk"><div class="im"><img src="../../prototipo/img/vocario-d.webp" width="1440" height="900" alt="Home di vocario.ai" loading="lazy"><i></i></div><div class="hd"><h3>Vocario</h3><span class="mt">In prova pubblica</span></div><p>Un'assistente vocale per agenzie immobiliari: risponde alle richieste e manda all'agente un riepilogo. <a href="https://vocario.ai/" target="_blank" rel="noopener">vocario.ai</a></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="come" aria-labelledby="come-t">
+    <div class="wrap">
+      <h2 class="h2" id="come-t">Come lavoro.</h2>
+      <div class="steps">
+        <div class="step"><div class="num"><b style="background-image:url(../../prototipo/img/foto/ombrelloni-chiusi-1600.webp)">20</b><small>minuti</small></div><h3>Il primo incontro</h3><p>Ci vediamo nel tuo locale. Mi racconti cosa fai e mi passi le foto che hai già.</p></div>
+        <div class="step"><div class="num"><b style="background-image:url(../../prototipo/img/foto/bagno-ombrelloni-1600.webp)">10</b><small>giorni</small></div><h3>Il sito online</h3><p>Lavorativi, da quando ho testi e foto. Metà all'inizio, metà a sito online. Se tardo, ti restituisco l'acconto.</p></div>
+        <div class="step"><div class="num"><b style="background-image:url(../../prototipo/img/foto/pontile-tramonto-1600.webp)">30</b><small>giorni</small></div><h3>I ritocchi</h3><p>Compresi dopo la consegna. Poi ogni modifica ha un prezzo detto prima.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="chi" aria-labelledby="chi-t">
+    <div class="wrap about-grid">
+      <div class="pic"><img src="../../prototipo/img/giuseppe.webp" width="512" height="512" alt="Giuseppe Zuccaro" loading="lazy"></div>
+      <div>
+        <h2 class="h2" id="chi-t">Sono Giuseppe. <span class="dim">I siti li faccio io, dall'inizio alla fine.</span></h2>
+        <p class="lead">Vengo nel tuo locale, scriviamo i testi insieme e ti consegno il sito. Per qualsiasi cosa, scrivi a me.</p>
+        <ul class="facts">
+          <li><span>Titolo</span>Ingegnere gestionale, iscritto all'Ordine degli Ingegneri di Palermo</li>
+          <li><span>Studi</span>Doppia laurea magistrale tra Palermo e Lisbona</li>
+          <li><span>Lavoro</span>Sviluppo di nuovi prodotti</li>
+          <li><span>Zona</span>Viareggio, Torre del Lago, Lido di Camaiore, Massarosa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq wrap" aria-labelledby="dom-t">
+    <h2 class="h2" id="dom-t">Domande.</h2>
+    <div class="qs">
+      <div class="q"><button type="button" aria-expanded="false">Quanto costa?<i aria-hidden="true"></i></button><div class="a"><div><p>Dipende da cosa ti serve. Te lo dico di persona, prima di cominciare.</p></div></div></div>
+      <div class="q"><button type="button" aria-expanded="false">Avevo già un dominio: lo perdo?<i aria-hidden="true"></i></button><div class="a"><div><p>Se è libero lo recupero e resta tuo. Altrimenti ne scegliamo uno nuovo e aggiorno i link su Google e sui social.</p></div></div></div>
+      <div class="q"><button type="button" aria-expanded="false">Si può avere anche in inglese?<i aria-hidden="true"></i></button><div class="a"><div><p>Sì, per i turisti si aggiunge la versione in inglese.</p></div></div></div>
+      <div class="q"><button type="button" aria-expanded="false">Le foto chi le fa?<i aria-hidden="true"></i></button><div class="a"><div><p>Si parte da quelle che hai già. Per foto nuove ti presento un fotografo, con il costo detto prima.</p></div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" aria-labelledby="ft">
+  <div class="bgp" id="footBg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sign off" id="fSign" aria-hidden="true"><span class="layer unl"></span><span class="layer on"></span></div>
+    <div class="foot-grid">
+      <div>
+        <h3 id="ft">Scrivimi due righe e fissiamo un giorno.</h3>
+        <div class="cta"><a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="ghost" href="tel:+393928125451">392 812 5451</a></div>
+      </div>
+      <div class="col"><span>Contatti</span><a href="https://wa.me/393928125451">WhatsApp</a><a href="tel:+393928125451">Telefono</a><a href="mailto:giuseppezuccaro21@gmail.com">Email</a></div>
+      <div class="col"><span>Pagina</span><a href="#prima">Prima e dopo</a><a href="#cosa">Cosa ricevi</a><a href="#lavori">Lavori</a><a href="#chi">Chi sono</a></div>
+    </div>
+    <div class="legal"><span>Giuseppe Zuccaro, siti web per le attività della Versilia</span><span>Foto della Versilia da Unsplash</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="pill" href="https://wa.me/393928125451?text=Ciao%20Giuseppe%2C%20ti%20scrivo%20per%20il%20sito">Scrivimi su WhatsApp</a></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  if (reduce) root.classList.add('rm');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const $ = id => document.getElementById(id);
+  const F = '../../prototipo/img/foto/';
+  const WA = 'https://wa.me/393928125451?text=';
+
+  // siti di esempio nei telefoni (nomi di fantasia, dichiarati nella pagina)
+  const DEMO = {
+    ristorante: { ac: '#8f2d1f', img: 'esempio-ristorante-700', name: 'La tua trattoria', meta: 'Trattoria, Viareggio', st: ['Aperto ora', 'chiude alle 22:30'], lb: 'Prenota per stasera', chips: ['19:30', '20:00', '20:30', '21:00', '21:30'], go: 'Prenota su WhatsApp' },
+    bagno: { ac: '#0b5d8c', img: 'bagno-ombrelloni-700', name: 'Il tuo bagno', meta: 'Stabilimento balneare, Viareggio', st: ['Aperto ora', 'fino alle 19:30'], lb: 'Ombrellone', chips: ['Giornata', 'Settimana', 'Mese', 'Stagione'], go: 'Chiedi un ombrellone' },
+    bnb: { ac: '#2f5d50', img: 'esempio-bnb-700', name: 'Il tuo B&B', meta: 'B&B a cinque minuti dal mare', st: ['Check-in', 'dalle 14:00'], lb: 'Le tue date', chips: ['12-14 giugno', '2 ospiti', 'Colazione'], go: 'Chiedi disponibilità' },
+    officina: { ac: '#2b2f36', img: 'esempio-officina-700', name: 'La tua officina', meta: 'Officina, Versilia', st: ['Aperto ora', 'chiude alle 18:30'], lb: 'Di cosa hai bisogno', chips: ['Tagliando', 'Gomme', 'Revisione', 'Clima'], go: 'Chiedi un preventivo' },
+    salone: { ac: '#5b3427', img: 'esempio-salone-700', name: 'Il tuo salone', meta: 'Parrucchiere, Lido di Camaiore', st: ['Aperto ora', 'chiude alle 19:00'], lb: 'Prenota oggi', chips: ['10:30', '11:15', '15:00', '16:30'], go: 'Prenota su WhatsApp' }
+  };
+  const ICON = {
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.2 18.6z"/></svg>',
+    route: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+    bars: '<svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>',
+    batt: '<svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.5" stroke="#fff" opacity=".5"/><rect x="2.5" y="2.5" width="17" height="7" rx="2" fill="#fff"/><rect x="25" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".5"/></svg>'
+  };
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const initial = n => { const w = n.split(/\s+/).filter(x => !/^(il|la|lo|i|le|gli|l'|tua|tuo|da|di|del|della)$/i.test(x)); return ((w[0] || n)[0] || 'A').toUpperCase(); };
+  function demo(host, type, name) {
+    const d = DEMO[type] || DEMO.ristorante, nm = name || d.name;
+    host.innerHTML = `<div class="demo" style="--ac:${d.ac}" aria-hidden="true">
+      <div class="sb"><span>9:41</span><span>${ICON.bars}${ICON.batt}</span></div>
+      <div class="ph"><img src="${F}${d.img}.webp" alt=""><div class="nav"><span class="mono">${initial(nm)}</span><span class="lang">Menu</span></div><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+      <div class="sheet"><div class="nm">${esc(nm)}</div><div class="mt">${d.meta}</div><div class="st"><b>${d.st[0]}</b>, ${d.st[1]}</div>
+        <div class="acts"><span>${ICON.phone}Chiama</span><span>${ICON.chat}WhatsApp</span><span>${ICON.route}Indicazioni</span></div>
+        <div class="lb">${d.lb}</div><div class="chips">${d.chips.map(c => `<span>${c}</span>`).join('')}</div></div>
+      <div class="bar2"><span class="go">${ICON.cal}${d.go}</span><span class="call">${ICON.phone}</span></div>
+      <div class="home"></div></div>`;
+  }
+
+  // insegne al neon: sotto i tubi spenti, sopra quelli accesi; le lettere nuove si accendono a scatti
+  function tubes(el, text, spread) {
+    const unl = el.querySelector('.unl'), on = el.querySelector('.on');
+    const prev = [...(el._t || '')], chars = [...text];
+    const span = (c, cls, d) => c === ' ' ? ' ' : `<span${cls ? ` class="${cls}" style="animation-delay:${d}ms"` : ''}>${esc(c)}</span>`;
+    unl.innerHTML = chars.map(c => span(c)).join('');
+    on.innerHTML = chars.map((c, i) => span(c, spread && c !== prev[i] ? 'ig' : '', Math.round(Math.random() * spread))).join('');
+    el._t = text;
+  }
+  function fit(el, text, min, max, lines) {
+    const w = el.clientWidth || 300;
+    const lw = Math.max(1, ...text.split(/\s+/).map(x => x.length));
+    let fs = Math.min(max, w / (lw * .55), w * lines / (Math.max(text.length, 1) * .55));
+    el.style.setProperty('--fs', Math.max(min, fs).toFixed(1) + 'px');
+    const l = el.querySelector('.unl');
+    for (let n = 0; n < 14 && l.scrollWidth > el.clientWidth + 1; n++) el.style.setProperty('--fs', (parseFloat(getComputedStyle(el).fontSize) * .93).toFixed(1) + 'px');
+  }
+
+  // stato condiviso: il nome scritto in alto torna nell'insegna, nella serranda e nel prima e dopo
+  const state = { name: '', type: 'ristorante' };
+  const sign = $('sign'), shopSign = $('shopSign');
+  const signText = () => state.name || DEMO[state.type].name;
+  const slug = t => (t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '') || 'latuaattivita') + '.it';
+  function paint(spread) {
+    const t = signText();
+    tubes(sign, t, sign.classList.contains('off') ? 0 : spread);
+    fit(sign, t, 34, innerWidth < 700 ? 74 : 112, 3);
+    tubes(shopSign, t, reduce ? 0 : spread);
+    fit(shopSign, t, 20, 54, 2);
+    const host = slug(t); $('deadHost').textContent = host; $('deadBar').textContent = host;
+  }
+
+  // apertura
+  const hn = $('hn');
+  {
+    const input = $('hnName'), host = $('hnDemo'), send = $('hnSend'), chips = [...document.querySelectorAll('#hnChips .chip')];
+    const label = () => chips.find(c => c.dataset.t === state.type).textContent.toLowerCase();
+    const update = () => {
+      state.name = input.value.trim();
+      const nm = host.querySelector('.nm'); if (nm) nm.textContent = state.name || DEMO[state.type].name;
+      const mo = host.querySelector('.mono'); if (mo) mo.textContent = initial(state.name || DEMO[state.type].name);
+      send.href = $('hnSend2').href = WA + encodeURIComponent(`Ciao Giuseppe, vorrei un sito come questo per ${state.name || 'la mia attività'} (${label()}).`);
+      baSync();
+    };
+    input.addEventListener('input', () => { update(); paint(reduce ? 0 : 160); });
+    chips.forEach(c => c.addEventListener('click', () => {
+      if (c.dataset.t === state.type) return;
+      state.type = c.dataset.t; chips.forEach(x => x.setAttribute('aria-checked', x === c ? 'true' : 'false'));
+      const old = host.querySelector('.demo');
+      const swap = () => { demo(host, state.type, input.value.trim()); update(); };
+      if (old && !reduce) { old.classList.add('swap'); setTimeout(swap, 220); } else swap();
+      paint(reduce ? 0 : 420);
+    }));
+    demo(host, state.type, '');
+    window.__update = update;
+  }
+
+  // prima e dopo: il telefono mostra la pagina morta, poi il sito col nome scritto in alto
+  const ba = $('prima'), baDemo = $('baDemo');
+  function baSync() {
+    demo(baDemo, state.type, state.name);
+    $('baEx').textContent = state.name ? 'Esempio con il nome che hai scritto.' : 'Esempio con un nome di fantasia.';
+  }
+  baSync();
+  paint(0);
+  window.__update();
+
+  // accensione dell'insegna all'arrivo
+  const ignite = () => {
+    hn.classList.add('on');
+    sign.classList.remove('off');
+    if (!reduce) { sign._t = ''; tubes(sign, signText(), 650); }
+  };
+  if (reduce) ignite();
+  else Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 800))]).then(() => { paint(0); setTimeout(ignite, 280); });
+  // ogni tanto un tubo sfarfalla, come le insegne vere
+  if (!reduce) {
+    let hnVisible = true;
+    new IntersectionObserver(es => es.forEach(e => hnVisible = e.isIntersecting)).observe(hn);
+    setInterval(() => {
+      if (!hnVisible || document.hidden) return;
+      const s = [...sign.querySelectorAll('.on span:not(.ig)')]; if (!s.length) return;
+      const el = s[Math.floor(Math.random() * s.length)];
+      el.classList.remove('hum'); void el.offsetWidth; el.classList.add('hum');
+    }, 4200);
+  }
+
+  // l'ora vera a Viareggio sceglie la foto di arrivo
+  const fmt = o => new Intl.DateTimeFormat('it-IT', Object.assign({ timeZone: 'Europe/Rome', hourCycle: 'h23' }, o)).format(new Date());
+  const hour = +fmt({ hour: '2-digit' });
+  const DAY = [['viareggio-spiaggia-apuane', 'Viareggio', [800, 1600, 2400]], ['bagno-ombrelloni', 'Un bagno a Viareggio', [700, 1600, 2400]], ['pontile-tramonto', 'Lido di Camaiore', [600, 1600, 2400]], ['versilia-notte', 'La Versilia di notte', [800, 1600, 2400]]];
+  const pick = hour >= 6 && hour < 10 ? DAY[1] : hour >= 10 && hour < 17 ? DAY[0] : hour >= 17 && hour < 20 ? DAY[2] : DAY[3];
+  const fi = $('finalImg');
+  fi.srcset = pick[2].map(w => `${F}${pick[0]}-${w}.webp ${w}w`).join(', ');
+  fi.src = `${F}${pick[0]}-1600.webp`;
+  $('loc').textContent = pick[1];
+  $('footBg').style.backgroundImage = `url(${F}${pick[0] === 'versilia-notte' ? 'viareggio-spiaggia-apuane' : 'versilia-notte'}-1600.webp)`;
+  const tick = () => $('tm').textContent = fmt({ hour: '2-digit', minute: '2-digit' });
+  tick(); setInterval(tick, 20000);
+
+  // le foto del volo: posizioni nello spazio, la più vicina parte da 500 px dietro lo schermo
+  const POOL = ['liberty-600', 'bagno-ombrelloni-700', 'viareggio-canale-600', 'principe-di-piemonte-1200', 'pontile-tramonto-600', 'ombrelloni-gialli-400', 'bagno-nettuno-1200', 'viareggio-spiaggia-apuane-800', 'ombrelloni-chiusi-1200', 'versilia-notte-800'].filter(n => !n.startsWith(pick[0]));
+  const LAY = [
+    { x: -.3, y: -.2, z: -500, w: .19, ar: .8 }, { x: .31, y: .17, z: -850, w: .21, ar: 1.42 }, { x: -.25, y: .27, z: -1200, w: .17, ar: 1.25 },
+    { x: .24, y: -.27, z: -1550, w: .19, ar: .76 }, { x: -.36, y: 0, z: -1900, w: .18, ar: 1.5 }, { x: .36, y: -.02, z: -2250, w: .17, ar: .8 },
+    { x: -.15, y: -.33, z: -2600, w: .16, ar: 1.3 }, { x: .17, y: .33, z: -2950, w: .19, ar: 1 }, { x: .02, y: -.37, z: -3300, w: .15, ar: 1.4 }
+  ];
+  const flyIn = $('flyIn'), fin = $('final');
+  const tiles = LAY.slice(0, POOL.length).map((L, i) => {
+    const el = document.createElement('div'); el.className = 't';
+    el.innerHTML = `<img src="${F}${POOL[i]}.webp" alt="" loading="lazy" decoding="async"><i></i>`;
+    flyIn.appendChild(el);
+    return { el, L, x: 0, y: 0 };
+  });
+  const when = $('when'), stage = $('whenStage'), clock = $('clock'), over = $('over');
+  let SW = innerWidth, SH = innerHeight;
+  function layout() {
+    SW = stage.clientWidth; SH = stage.clientHeight;
+    const mob = SW < 700;
+    tiles.forEach(t => {
+      const w = (mob ? t.L.w * 2.1 : t.L.w) * SW, h = w / t.L.ar;
+      Object.assign(t.el.style, { width: w + 'px', height: h + 'px', marginLeft: -w / 2 + 'px', marginTop: -h / 2 + 'px' });
+      t.x = t.L.x * SW * (mob ? .95 : 1.15); t.y = t.L.y * SH * (mob ? 1.05 : 1);
+    });
+  }
+  const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  const CAM = 4000, ZF = 2900;
+  function flight() {
+    const r = when.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = reduce ? 1 : clamp(-r.top / (r.height - innerHeight));
+    const cam = p * CAM;
+    tiles.forEach(t => {
+      const z = t.L.z + cam;
+      const vis = z < 650;
+      t.el.style.visibility = vis ? 'visible' : 'hidden';
+      if (!vis) return;
+      const a = clamp((z + 3700) / 700) * (1 - clamp((z - 300) / 350));
+      t.el.style.opacity = a.toFixed(3);
+      t.el.style.setProperty('--d', (clamp(-z / 3700) * .8).toFixed(3));
+      t.el.style.transform = `translate3d(${t.x.toFixed(1)}px,${t.y.toFixed(1)}px,${z.toFixed(1)}px)`;
+    });
+    const k = clamp(p / .8), zf = -ZF * (1 - ease(k));
+    fin.style.transform = `translate3d(0,0,${zf.toFixed(1)}px)`;
+    fin.style.setProperty('--d', ((1 - k) * .65).toFixed(3));
+    clock.style.opacity = reduce ? 0 : (1 - clamp((p - .2) / .2)).toFixed(3);
+    clock.style.transform = `translateY(${(-p * 70).toFixed(1)}px)`;
+    over.classList.toggle('on', p > .84);
+  }
+
+  // la frase: le parole si accendono mentre la serranda scende
+  const say = $('say'), sayp = $('sayp'), shutter = $('shutter');
+  {
+    const label = sayp.textContent.replace(/\s+/g, ' ').trim();
+    const dimText = sayp.querySelector('.d').textContent.trim();
+    const firstText = sayp.firstChild.textContent.trim();
+    const wrap = (t, d) => t.split(/\s+/).map(w => `<span class="w${d ? ' d' : ''}" aria-hidden="true">${w}</span>`).join(' ');
+    sayp.innerHTML = wrap(firstText) + ' ' + wrap(dimText, true);
+    sayp.setAttribute('aria-label', label);
+  }
+  const words = [...sayp.querySelectorAll('.w')];
+  let shut = false;
+  function shutterFrame() {
+    const r = say.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > innerHeight + 100) return;
+    const p = reduce ? 1 : clamp(-r.top / (r.height - innerHeight));
+    const s = clamp((p - .06) / .6);
+    shutter.style.setProperty('--s', s.toFixed(4));
+    const n = Math.round(clamp(p / .78) * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < n));
+    if (s >= 1 && !shut) { shut = true; if (!reduce) { say.classList.add('shut'); const l = [...shopSign.querySelectorAll('.on span')]; l.forEach(x => { x.classList.remove('hum'); void x.offsetWidth; x.classList.add('hum'); }); } }
+    if (s < .95 && shut) { shut = false; say.classList.remove('shut'); }
+  }
+
+  // tieni premuto: l'anello si riempie, poi il sito si accende
+  const holdBtn = $('holdBtn'), ring = $('ring'), charge = $('charge'), holdLbl = $('holdLbl'), baPhone = $('baPhone');
+  const C = 226.2, DUR = 1100;
+  let k = 0, holding = false, lit = false, raf = 0, justLit = false, t0 = 0, kr = 0, tr = 0, timer = 0;
+  const OFF_TXT = reduce ? 'Tocca per accendere il sito.' : 'Tieni premuto per accendere il sito.';
+  const ON_TXT = 'Acceso. Tocca per tornare a prima.';
+  holdLbl.textContent = OFF_TXT;
+  const draw = () => {
+    ring.style.strokeDashoffset = (C * (1 - k)).toFixed(1);
+    charge.style.setProperty('--k', (k * k * .8).toFixed(3));
+    baPhone.style.transform = k ? `scale(${(1 - k * .02).toFixed(4)})` : '';
+  };
+  const setLit = on => {
+    lit = on; ba.classList.toggle('lit', on); holdBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('holdName').textContent = on ? 'Torna alla pagina di prima' : 'Accendi il sito';
+    holdLbl.textContent = on ? ON_TXT : OFF_TXT;
+  };
+  // il tempo conta dal momento della pressione, così l'anello segue l'orologio anche se lo schermo rallenta
+  function complete() {
+    clearTimeout(timer); holding = false; justLit = true; k = 0; holdBtn.classList.remove('press');
+    setLit(true); charge.classList.remove('flash'); void charge.offsetWidth; charge.classList.add('flash');
+    if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(12);
+    draw();
+  }
+  function loop() {
+    const now = performance.now();
+    if (holding) { k = clamp((now - t0) / DUR); if (k >= 1) { complete(); raf = 0; return; } }
+    else k = Math.max(0, kr - (now - tr) / 320);
+    draw();
+    raf = (holding || k > 0) ? requestAnimationFrame(loop) : 0;
+  }
+  const startHold = () => {
+    if (lit || reduce || holding) return;
+    holding = true; holdBtn.classList.add('press'); t0 = performance.now() - k * DUR;
+    clearTimeout(timer); timer = setTimeout(() => { if (holding) complete(); }, DUR * (1 - k) + 20);
+    if (!raf) raf = requestAnimationFrame(loop);
+  };
+  const endHold = () => {
+    if (!holding) return;
+    if (performance.now() - t0 >= DUR) { complete(); return; }
+    clearTimeout(timer); holding = false; holdBtn.classList.remove('press');
+    kr = k; tr = performance.now();
+    if (!raf) raf = requestAnimationFrame(loop);
+  };
+  holdBtn.addEventListener('pointerdown', e => { if (e.button) return; try { holdBtn.setPointerCapture(e.pointerId); } catch (_) {} startHold(); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => holdBtn.addEventListener(ev, endHold));
+  holdBtn.addEventListener('contextmenu', e => e.preventDefault());
+  holdBtn.addEventListener('click', () => {
+    if (justLit) { justLit = false; return; }
+    if (lit) { setLit(false); charge.classList.remove('flash'); return; }
+    if (reduce) { setLit(true); return; }
+    holdBtn.animate([{ transform: 'scale(1)' }, { transform: 'scale(.95)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
+  });
+  holdBtn.addEventListener('keydown', e => {
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    e.preventDefault(); if (e.repeat) return;
+    if (lit) { setLit(false); return; }
+    if (reduce) { setLit(true); return; }
+    startHold();
+  });
+  holdBtn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); endHold(); justLit = false; } });
+
+  // cosa ricevi: due copie di ogni icona, una spenta e una accesa
+  document.querySelectorAll('.g-ic').forEach(ic => { const s = ic.querySelector('svg'); s.classList.add('u'); const l = s.cloneNode(true); l.setAttribute('class', 'l'); ic.appendChild(l); });
+  const gItems = [...document.querySelectorAll('#gList li')];
+  const setCols = () => { const cols = innerWidth > 900 ? 3 : 1; gItems.forEach((li, i) => li.style.setProperty('--c', i % cols)); };
+  setCols();
+  const gio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); gio.unobserve(e.target); } }), { rootMargin: '0px 0px -22% 0px' });
+  gItems.forEach(li => reduce ? li.classList.add('on') : gio.observe(li));
+
+  // come lavoro: i numeri salgono, la foto dentro scorre piano
+  const steps = [...document.querySelectorAll('.step')];
+  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); sio.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
+  steps.forEach(s => reduce ? s.classList.add('in') : sio.observe(s));
+  const nums = [...document.querySelectorAll('.num b')];
+
+  // lavori: i riquadri vengono avanti dal buio
+  const wks = [...document.querySelectorAll('.wk .im')];
+
+  // barra, menu, pulsante in basso
+  const bar = $('bar'), dock = $('dock'), mbtn = $('mbtn'), mlbl = $('mlbl'), msheet = $('msheet');
+  const setMenu = open => {
+    root.classList.toggle('menu-open', open); mbtn.setAttribute('aria-expanded', open); mlbl.textContent = open ? 'Chiudi' : 'Menu';
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) setTimeout(() => msheet.querySelector('nav a').focus({ preventScroll: true }), 350);
+  };
+  mbtn.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+  msheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); mbtn.focus(); } });
+
+  // domande
+  document.querySelectorAll('.q button').forEach(b => b.addEventListener('click', () => {
+    const q = b.parentElement, open = !q.classList.contains('open'); q.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+  }));
+
+  // insegna del piè di pagina
+  const fSign = $('fSign');
+  tubes(fSign, 'Passo a trovarti', 0);
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return; o.disconnect();
+    fSign.classList.remove('off'); if (!reduce) { fSign._t = ''; tubes(fSign, 'Passo a trovarti', 700); }
+  }), { rootMargin: '0px 0px -20% 0px' }).observe(fSign);
+
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    bar.classList.toggle('sc', scrollY > 40);
+    const hb = hn.getBoundingClientRect().bottom;
+    const hr = holdBtn.getBoundingClientRect();
+    const nearHold = hr.top < innerHeight && hr.bottom > innerHeight - 170;
+    dock.classList.toggle('on', hb < innerHeight * .3 && root.scrollHeight - scrollY - innerHeight > 700 && !nearHold && !root.classList.contains('menu-open'));
+    flight();
+    shutterFrame();
+    if (!reduce) {
+      wks.forEach(im => {
+        const r = im.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return;
+        const q = clamp((innerHeight - r.top) / (innerHeight * .75));
+        im.style.setProperty('--sc', (1.14 - .14 * q).toFixed(4));
+        im.style.setProperty('--dk', (.62 * (1 - q)).toFixed(3));
+        im.style.setProperty('--ty', ((1 - q) * 40).toFixed(1) + 'px');
+      });
+      nums.forEach(b => {
+        const r = b.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        const q = clamp((innerHeight - r.top) / (innerHeight + r.height));
+        b.style.setProperty('--py', (20 + q * 60).toFixed(1) + '%');
+      });
+    }
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', () => { layout(); setCols(); paint(0); frame(); });
+  layout(); frame();
+  addEventListener('load', () => { layout(); paint(0); frame(); });
+})();
+</script>
+</body>
+</html>
+<!--
+Riferimenti usati per Insegna (10/12/2026, regola REGOLA-ISPIRAZIONE.md)
+- godly.website, oggi recent.design/websites: Podium (https://podium.global/). Preso: i riquadri sospesi a profondità diverse, più scuri quando sono lontani, e i titoli dei lavori grossi in maiuscolo con la riga piccola a destra. Usato nel volo dell'ora e nella griglia dei lavori.
+- inspora.design/websites: KODE Immersive (https://kodeimmersive.com/). Preso: il buio iniziale che si apre su un colore pieno e l'oggetto davanti a un titolo gigante. Qui diventa l'insegna che si accende sul muro buio prima del resto della pagina.
+- inspora.design, sezione interazioni (Hold to delete, Lift to pay): il gesto del tenere premuto con l'anello che si riempie, rovesciato in "tieni premuto per accendere il sito" nel prima e dopo.
+- theinternetdesigns.com: le micro interazioni tattili (pollice, cestino, barra di avanzamento) con risposta immediata al tocco. Preso: la pressione del pulsante, la vibrazione su Android, le icone che reagiscono.
+- wonderlist.design: la lettera gigante usata come finestra nell'apertura. Qui i numeri 20, 10 e 30 sono finestre sulle foto della Versilia.
+- Filtri di qualità: impeccable.style, taste-skill (Leonxlnx) ed emil-design-eng: niente etichette sopra i titoli, niente numerazioni, schede diverse tra loro, animazioni solo su transform e opacity, movimento ridotto rispettato.
+-->
